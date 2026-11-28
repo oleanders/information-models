@@ -11,6 +11,7 @@ on:
       - 'linkml/**/*.yml'
       - 'mkdocs.yaml'
       - 'preview/**'
+      - 'reactodia/**'
       - '.github/ontology-explorer-assets.txt'
       - .github/workflows/ontology-preview.yml
       - .github/workflows/actions.lock
@@ -46,7 +47,7 @@ jobs:
           export LINKML_DOCS_DIR="$RUNNER_TEMP/linkml-docs"
           mkdir -p "$LINKML_DOCS_DIR"
           index="$LINKML_DOCS_DIR/index.md"
-          printf '# LinkML-modeller\n\n[Åpne alle modellene i Ontology Explorer](../viewer/)\n\n| Dokumentasjon | OWL | Visning |\n| --- | --- | --- |\n' > "$index"
+          printf '# LinkML-modeller\n\nSe alle modellene i [Ontology Explorer](../viewer/) eller [Reactodia](../reactodia/).\n\n| Dokumentasjon | OWL | Ontology Explorer | Reactodia |\n| --- | --- | --- | --- |\n' > "$index"
           shopt -s globstar nullglob
           schemas=(linkml/**/*.{yaml,yml})
           if (( ${#schemas[@]} == 0 )); then
@@ -64,13 +65,22 @@ jobs:
             linkml generate doc --render-imports --subfolder-type-separation -d "$LINKML_DOCS_DIR/$module" "$schema"
             linkml generate owl "$schema" > "$LINKML_DOCS_DIR/$module.ttl"
             generated_ttl+=("/site/linkml/$module.ttl")
-            printf '| [%s](<%s/index.md>) | [Turtle](<%s.ttl>) | [Ontology Explorer](<../viewer/?src=../linkml/%s.ttl>) |\n' \
-              "$module" "$module" "$module" "$module" >> "$index"
+            printf '| [%s](<%s/index.md>) | [Turtle](<%s.ttl>) | [Ontology Explorer](<../viewer/?src=../linkml/%s.ttl>) | [Classic Workspace](<../reactodia/?model=%s.ttl>) |\n' \
+              "$module" "$module" "$module" "$module" "$module" >> "$index"
           done
+          printf '%s\n' "${generated_ttl[@]#/site/linkml/}" > "$LINKML_DOCS_DIR/models.txt"
           mkdocs build --strict -d "$PWD/preview/linkml"
 
           docker run --rm --user "$(id -u):$(id -g)" -v "$PWD/preview:/site" "$EXPLORER_IMAGE" \
             build --title 'Informasjonsmodeller' -o /site/model.json -- "${generated_ttl[@]}"
+
+      - name: Bygg Reactodia Classic Workspace
+        if: github.event.action != 'closed'
+        working-directory: reactodia
+        run: |
+          npm ci
+          npm test
+          npm run build
 
       - name: Klargjør Ontology Explorer
         if: github.event.action != 'closed'
@@ -117,7 +127,7 @@ jobs:
         if: github.event_name == 'push' || (github.event.action != 'closed' && github.event.pull_request.head.repo.full_name == github.repository)
         run: |
           base_url="https://samt-x.github.io/information-models${PAGES_DIR:+/$PAGES_DIR}"
-          echo "GitHub Pages bygger [LinkML-dokumentasjonen]($base_url/) og [Ontology Explorer]($base_url/viewer/)." > "$RUNNER_TEMP/deploy-report.md"
+          echo "GitHub Pages bygger [LinkML-dokumentasjonen]($base_url/) med [Ontology Explorer]($base_url/viewer/) og [Reactodia]($base_url/reactodia/)." > "$RUNNER_TEMP/deploy-report.md"
 
       - name: Rapporter resultatet
         if: ${{ !cancelled() }}

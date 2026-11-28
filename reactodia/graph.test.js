@@ -1,0 +1,21 @@
+import assert from 'node:assert/strict';
+import test from 'node:test';
+import { loadGraph } from './graph.js';
+
+test('OWL-restriksjoner gir diagramkanter mellom klasser', async t => {
+  const ns = 'https://modell.samt-bu.no/opplaring/';
+  t.mock.method(globalThis, 'fetch', async () => new Response(`
+    @prefix : <${ns}> .
+    @prefix owl: <http://www.w3.org/2002/07/owl#> .
+    @prefix rdfs: <http://www.w3.org/2000/01/rdf-schema#> .
+    :Deltaker a owl:Class ; rdfs:subClassOf
+      [ a owl:Restriction ; owl:onProperty :oppnar ; owl:allValuesFrom :Resultat ],
+      [ a owl:Restriction ; owl:onProperty :navn ; owl:allValuesFrom rdfs:Literal ] .
+    :Resultat a owl:Class .
+  `));
+
+  const { graph, initial } = await loadGraph(['opplaring.ttl']);
+  assert.deepEqual(initial, new Set([ns + 'Deltaker', ns + 'Resultat']));
+  assert.equal(graph.countQuads(ns + 'Deltaker', ns + 'oppnar', ns + 'Resultat', null), 1);
+  assert.equal(graph.countQuads(ns + 'Deltaker', ns + 'navn', null, null), 0);
+});
