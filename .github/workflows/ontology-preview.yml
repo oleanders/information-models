@@ -9,10 +9,7 @@ on:
     paths:
       - 'linkml/**/*.yaml'
       - 'linkml/**/*.yml'
-      - 'mkdocs.yaml'
       - 'preview/**'
-      - 'reactodia/**'
-      - '.github/ontology-explorer-assets.txt'
       - .github/workflows/ontology-preview.yml
       - .github/workflows/actions.lock
 
@@ -45,7 +42,8 @@ jobs:
           source "$RUNNER_TEMP/linkml-venv/bin/activate"
           python -m pip install linkml==1.9.5 linkml-runtime==1.9.5 mkdocs==1.6.1 mkdocs-material==9.6.22
           export LINKML_DOCS_DIR="$RUNNER_TEMP/linkml-docs"
-          mkdir -p "$LINKML_DOCS_DIR"
+          mkdir -p "$LINKML_DOCS_DIR" public
+          cp preview/.nojekyll preview/index.html public/
           index="$LINKML_DOCS_DIR/index.md"
           printf '# LinkML-modeller\n\nSe alle modellene i [Ontology Explorer](../viewer/) eller [Reactodia](../reactodia/).\n\n| Dokumentasjon | OWL | Ontology Explorer | Reactodia |\n| --- | --- | --- | --- |\n' > "$index"
           shopt -s globstar nullglob
@@ -69,14 +67,14 @@ jobs:
               "$module" "$module" "$module" "$module" "$module" >> "$index"
           done
           printf '%s\n' "${generated_ttl[@]#/site/linkml/}" > "$LINKML_DOCS_DIR/models.txt"
-          mkdocs build --strict -d "$PWD/preview/linkml"
+          mkdocs build --strict -f preview/linkml-docs/mkdocs-config.yaml -d "$PWD/public/linkml"
 
-          docker run --rm --user "$(id -u):$(id -g)" -v "$PWD/preview:/site" "$EXPLORER_IMAGE" \
+          docker run --rm --user "$(id -u):$(id -g)" -v "$PWD/public:/site" "$EXPLORER_IMAGE" \
             build --title 'Informasjonsmodeller' -o /site/model.json -- "${generated_ttl[@]}"
 
       - name: Bygg Reactodia Classic Workspace
         if: github.event.action != 'closed'
-        working-directory: reactodia
+        working-directory: preview/reactodia
         run: |
           npm ci
           npm test
@@ -86,31 +84,32 @@ jobs:
         if: github.event.action != 'closed'
         run: |
           shared_module="https://samt-x.github.io/information-models/viewer/assets/ontology-explorer.js"
-          mkdir -p preview/viewer/assets
+          mkdir -p public/viewer/assets
+          cp preview/ontology-explorer/index.html public/viewer/
           if [[ "$GITHUB_EVENT_NAME" == pull_request ]] && curl --fail --silent --head "$shared_module" > /dev/null; then
-            printf 'import "%s";\n' "$shared_module" > preview/viewer/assets/ontology-explorer.js
+            printf 'import "%s";\n' "$shared_module" > public/viewer/assets/ontology-explorer.js
           else
             container=$(docker run --rm -d --read-only -p 127.0.0.1::8080 "$EXPLORER_IMAGE")
             trap 'docker stop "$container" > /dev/null' EXIT
             server="http://$(docker port "$container" 8080/tcp)"
             while read -r asset; do
               curl --fail --silent --show-error --retry 5 --retry-all-errors \
-                "$server/assets/$asset" -o "preview/viewer/assets/$asset"
-            done < .github/ontology-explorer-assets.txt
-            mv preview/viewer/assets/index-*.js preview/viewer/assets/ontology-explorer.js
-            docker cp "$container:/usr/share/doc/ontology-explorer/." preview/viewer/
+                "$server/assets/$asset" -o "public/viewer/assets/$asset"
+            done < preview/ontology-explorer/assets.txt
+            mv public/viewer/assets/index-*.js public/viewer/assets/ontology-explorer.js
+            docker cp "$container:/usr/share/doc/ontology-explorer/." public/viewer/
           fi
 
       - name: Klargjør tom mappe for å fjerne en lukket PR
         if: github.event.action == 'closed'
-        run: mkdir -p empty-preview
+        run: mkdir -p public
 
       - name: Oppdater gh-pages
         if: github.event_name == 'push' || github.event.pull_request.head.repo.full_name == github.repository
         uses: JamesIves/github-pages-deploy-action@v4.9.0
         with:
           branch: gh-pages
-          folder: ${{ github.event.action == 'closed' && 'empty-preview' || 'preview' }}
+          folder: public
           target-folder: ${{ env.PAGES_DIR }}
           clean-exclude: /pr-preview/
           force: false
