@@ -7,8 +7,7 @@ on:
   push:
     branches: [main]
     paths:
-      - '**/*.ttl'
-      - '**/*.yaml'
+      - 'linkml/**/*.yaml'
       - 'linkml/**/*.yml'
       - 'scripts/linkml-mkdocs.yml'
       - 'preview/**'
@@ -38,7 +37,7 @@ jobs:
         with:
           persist-credentials: false
 
-      - name: Generer dokumentasjon og OWL fra LinkML
+      - name: Bygg dokumentasjon og Explorer-modell fra LinkML
         if: github.event.action != 'closed'
         run: |
           python3 -m venv "$RUNNER_TEMP/linkml-venv"
@@ -54,6 +53,7 @@ jobs:
             echo 'Fant ingen LinkML-skjemaer under linkml/.' >&2
             exit 1
           fi
+          generated_ttl=()
           for schema in "${schemas[@]}"; do
             module=${schema#linkml/}
             module=${module%.*}
@@ -63,42 +63,14 @@ jobs:
             fi
             gen-doc --render-imports --subfolder-type-separation -d "$LINKML_DOCS_DIR/$module" "$schema"
             linkml generate owl "$schema" > "$LINKML_DOCS_DIR/$module.ttl"
+            generated_ttl+=("/site/linkml/$module.ttl")
             printf '| [%s](<%s/index.md>) | [Turtle](<%s.ttl>) | [Ontology Explorer](<../viewer/?src=../linkml/%s.ttl>) |\n' \
               "$module" "$module" "$module" "$module" >> "$index"
           done
           mkdocs build --strict -f scripts/linkml-mkdocs.yml -d "$PWD/preview/linkml"
 
-      - name: Valider TTL-filene og bygg modellen
-        if: github.event.action != 'closed'
-        run: |
-          docker pull "$EXPLORER_IMAGE"
-          explorer() {
-            docker run --rm --user "$(id -u):$(id -g)" \
-              -v "$PWD:/data:ro" -v "$PWD/preview:/site" "$EXPLORER_IMAGE" "$@"
-          }
-
-          shopt -s globstar nullglob
-          valid_files=(./preview/linkml/**/*.ttl)
-          errors="$RUNNER_TEMP/ttl-errors.md"
-          while IFS= read -r -d '' file; do
-            if explorer stats -- "./$file" > /dev/null 2> "$RUNNER_TEMP/parser-error"; then
-              valid_files+=("./$file")
-            else
-              status=$?
-              if (( status != 1 )); then
-                cat "$RUNNER_TEMP/parser-error" >&2
-                exit "$status"
-              fi
-              { printf '%s\n' "$file"; cat "$RUNNER_TEMP/parser-error"; } | sed 's/^/    /' >> "$errors"
-              echo >> "$errors"
-            fi
-          done < <(git ls-files -z -- '*.ttl')
-
-          if (( ${#valid_files[@]} == 0 )); then
-            echo 'Ingen gyldige TTL-filer å publisere.' > "$RUNNER_TEMP/deploy-report.md"
-            exit 1
-          fi
-          explorer build --title 'Informasjonsmodeller' -o /site/model.json -- "${valid_files[@]}"
+          docker run --rm --user "$(id -u):$(id -g)" -v "$PWD/preview:/site" "$EXPLORER_IMAGE" \
+            build --title 'Informasjonsmodeller' -o /site/model.json -- "${generated_ttl[@]}"
 
       - name: Klargjør Ontology Explorer
         if: github.event.action != 'closed'
@@ -151,14 +123,6 @@ jobs:
         if: ${{ !cancelled() }}
         run: |
           report="$RUNNER_TEMP/deploy-report.md"
-          if [[ -s "$RUNNER_TEMP/ttl-errors.md" ]]; then
-            {
-              echo
-              echo 'Disse TTL-filene ble utelatt:'
-              echo
-              cat "$RUNNER_TEMP/ttl-errors.md"
-            } >> "$report"
-          fi
           if [[ -s "$report" ]]; then
             cat "$report" >> "$GITHUB_STEP_SUMMARY"
           fi
