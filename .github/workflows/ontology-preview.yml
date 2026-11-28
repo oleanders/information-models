@@ -45,7 +45,7 @@ jobs:
           mkdir -p "$LINKML_DOCS_DIR" public
           cp preview/.nojekyll preview/index.html public/
           index="$LINKML_DOCS_DIR/index.md"
-          printf '# LinkML-modeller\n\nSe alle modellene i [Ontology Explorer](../viewer/) eller [Reactodia](../reactodia/).\n\n| Dokumentasjon | OWL | Ontology Explorer | Reactodia |\n| --- | --- | --- | --- |\n' > "$index"
+          printf '# LinkML-modeller\n\nSe alle modellene i [Ontology Explorer](../ontology-explorer/) eller [Reactodia](../reactodia/).\n\n| Dokumentasjon | OWL | Ontology Explorer | Reactodia |\n| --- | --- | --- | --- |\n' > "$index"
           shopt -s globstar nullglob
           schemas=(linkml/**/*.{yaml,yml})
           if (( ${#schemas[@]} == 0 )); then
@@ -63,7 +63,7 @@ jobs:
             linkml generate doc --render-imports --subfolder-type-separation -d "$LINKML_DOCS_DIR/$module" "$schema"
             linkml generate owl "$schema" > "$LINKML_DOCS_DIR/$module.ttl"
             generated_ttl+=("/site/linkml/$module.ttl")
-            printf '| [%s](<%s/index.md>) | [%s.ttl](<%s.ttl>) | [Ontology Explorer: %s.ttl](<../viewer/?src=../linkml/%s.ttl>) | [Reactodia: %s.ttl](<../reactodia/?model=%s.ttl>) |\n' \
+            printf '| [%s](<%s/index.md>) | [%s.ttl](<%s.ttl>) | [Ontology Explorer: %s.ttl](<../ontology-explorer/?src=../linkml/%s.ttl>) | [Reactodia: %s.ttl](<../reactodia/?model=%s.ttl>) |\n' \
               "$module" "$module" "$module" "$module" "$module" "$module" "$module" "$module" >> "$index"
           done
           printf '%s\n' "${generated_ttl[@]#/site/linkml/}" > "$LINKML_DOCS_DIR/models.txt"
@@ -83,21 +83,21 @@ jobs:
       - name: Klargjør Ontology Explorer
         if: github.event.action != 'closed'
         run: |
-          shared_module="https://samt-x.github.io/information-models/viewer/assets/ontology-explorer.js"
-          mkdir -p public/viewer/assets
-          cp preview/ontology-explorer/index.html public/viewer/
+          shared_module="https://samt-x.github.io/information-models/ontology-explorer/assets/ontology-explorer.js"
+          mkdir -p public/ontology-explorer/assets
+          cp preview/ontology-explorer/index.html public/ontology-explorer/
           if [[ "$GITHUB_EVENT_NAME" == pull_request ]] && curl --fail --silent --head "$shared_module" > /dev/null; then
-            printf 'import "%s";\n' "$shared_module" > public/viewer/assets/ontology-explorer.js
+            printf 'import "%s";\n' "$shared_module" > public/ontology-explorer/assets/ontology-explorer.js
           else
             container=$(docker run --rm -d --read-only -p 127.0.0.1::8080 "$EXPLORER_IMAGE")
             trap 'docker stop "$container" > /dev/null' EXIT
             server="http://$(docker port "$container" 8080/tcp)"
             while read -r asset; do
               curl --fail --silent --show-error --retry 5 --retry-all-errors \
-                "$server/assets/$asset" -o "public/viewer/assets/$asset"
+                "$server/assets/$asset" -o "public/ontology-explorer/assets/$asset"
             done < preview/ontology-explorer/assets.txt
-            mv public/viewer/assets/index-*.js public/viewer/assets/ontology-explorer.js
-            docker cp "$container:/usr/share/doc/ontology-explorer/." public/viewer/
+            mv public/ontology-explorer/assets/index-*.js public/ontology-explorer/assets/ontology-explorer.js
+            docker cp "$container:/usr/share/doc/ontology-explorer/." public/ontology-explorer/
           fi
 
       - name: Klargjør tom mappe for å fjerne en lukket PR
@@ -126,7 +126,7 @@ jobs:
         if: github.event_name == 'push' || (github.event.action != 'closed' && github.event.pull_request.head.repo.full_name == github.repository)
         run: |
           base_url="https://samt-x.github.io/information-models${PAGES_DIR:+/$PAGES_DIR}"
-          echo "GitHub Pages bygger [LinkML-dokumentasjonen]($base_url/) med [Ontology Explorer]($base_url/viewer/) og [Reactodia]($base_url/reactodia/)." > "$RUNNER_TEMP/deploy-report.md"
+          echo "GitHub Pages bygger [LinkML-dokumentasjonen]($base_url/) med [Ontology Explorer]($base_url/ontology-explorer/) og [Reactodia]($base_url/reactodia/)." > "$RUNNER_TEMP/deploy-report.md"
 
       - name: Rapporter resultatet
         if: ${{ !cancelled() }}
