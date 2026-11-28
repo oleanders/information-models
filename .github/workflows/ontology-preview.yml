@@ -9,9 +9,9 @@ on:
     paths:
       - 'linkml/**/*.yaml'
       - 'linkml/**/*.yml'
-      - 'scripts/linkml-mkdocs.yml'
+      - 'mkdocs.yaml'
       - 'preview/**'
-      - 'scripts/ontology-explorer-assets.txt'
+      - '.github/ontology-explorer-assets.txt'
       - .github/workflows/ontology-preview.yml
       - .github/workflows/actions.lock
 
@@ -61,13 +61,13 @@ jobs:
               echo "Flere skjemaer har samme publiseringssti: $module" >&2
               exit 1
             fi
-            gen-doc --render-imports --subfolder-type-separation -d "$LINKML_DOCS_DIR/$module" "$schema"
+            linkml generate doc --render-imports --subfolder-type-separation -d "$LINKML_DOCS_DIR/$module" "$schema"
             linkml generate owl "$schema" > "$LINKML_DOCS_DIR/$module.ttl"
             generated_ttl+=("/site/linkml/$module.ttl")
             printf '| [%s](<%s/index.md>) | [Turtle](<%s.ttl>) | [Ontology Explorer](<../viewer/?src=../linkml/%s.ttl>) |\n' \
               "$module" "$module" "$module" "$module" >> "$index"
           done
-          mkdocs build --strict -f scripts/linkml-mkdocs.yml -d "$PWD/preview/linkml"
+          mkdocs build --strict -d "$PWD/preview/linkml"
 
           docker run --rm --user "$(id -u):$(id -g)" -v "$PWD/preview:/site" "$EXPLORER_IMAGE" \
             build --title 'Informasjonsmodeller' -o /site/model.json -- "${generated_ttl[@]}"
@@ -86,7 +86,7 @@ jobs:
             while read -r asset; do
               curl --fail --silent --show-error --retry 5 --retry-all-errors \
                 "$server/assets/$asset" -o "preview/viewer/assets/$asset"
-            done < scripts/ontology-explorer-assets.txt
+            done < .github/ontology-explorer-assets.txt
             mv preview/viewer/assets/index-*.js preview/viewer/assets/ontology-explorer.js
             docker cp "$container:/usr/share/doc/ontology-explorer/." preview/viewer/
           fi
