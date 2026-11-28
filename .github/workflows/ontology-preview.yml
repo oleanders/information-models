@@ -63,8 +63,8 @@ jobs:
             linkml generate doc --render-imports --subfolder-type-separation -d "$LINKML_DOCS_DIR/$module" "$schema"
             linkml generate owl "$schema" > "$LINKML_DOCS_DIR/$module.ttl"
             generated_ttl+=("/site/linkml/$module.ttl")
-            printf '| [%s](<%s/index.md>) | [Turtle](<%s.ttl>) | [Ontology Explorer](<../viewer/?src=../linkml/%s.ttl>) | [Classic Workspace](<../reactodia/?model=%s.ttl>) |\n' \
-              "$module" "$module" "$module" "$module" "$module" >> "$index"
+            printf '| [%s](<%s/index.md>) | [%s.ttl](<%s.ttl>) | [Ontology Explorer: %s.ttl](<../viewer/?src=../linkml/%s.ttl>) | [Reactodia: %s.ttl](<../reactodia/?model=%s.ttl>) |\n' \
+              "$module" "$module" "$module" "$module" "$module" "$module" "$module" "$module" >> "$index"
           done
           printf '%s\n' "${generated_ttl[@]#/site/linkml/}" > "$LINKML_DOCS_DIR/models.txt"
           mkdocs build --strict -f preview/linkml-docs/mkdocs-config.yaml -d "$PWD/public/linkml"
