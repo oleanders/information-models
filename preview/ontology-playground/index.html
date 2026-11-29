@@ -1,0 +1,24 @@
+<!doctype html>
+<html lang="nb">
+  <head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>Microsoft Ontology Playground · Informasjonsmodeller</title>
+  </head>
+  <body>
+    <p role="status">Åpner Microsoft Ontology Playground …</p>
+    <a href="../linkml/">Til modelloversikten</a>
+    <script type="module">
+      try {
+        const response = await fetch('models.json');
+        if (!response.ok) throw new Error('Kunne ikke laste modellisten.');
+        const models = await response.json();
+        const model = new URLSearchParams(location.search).get('model') || '';
+        if (!Object.hasOwn(models, model)) throw new Error('Fant ikke modellen. Velg en modell fra oversikten.');
+        location.replace('./app/#/catalogue/' + models[model]);
+      } catch (error) {
+        document.querySelector('[role="status"]').textContent = error.message;
+      }
+    </script>
+  </body>
+</html>

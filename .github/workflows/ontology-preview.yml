@@ -45,7 +45,7 @@ jobs:
           mkdir -p "$LINKML_DOCS_DIR" public
           cp preview/.nojekyll preview/index.html public/
           index="$LINKML_DOCS_DIR/index.md"
-          printf '# LinkML-modeller\n\nSe alle modellene i [Ontology Explorer](../ontology-explorer/) eller [Reactodia](../reactodia/).\n\n| Dokumentasjon | OWL | Ontology Explorer | Reactodia |\n| --- | --- | --- | --- |\n' > "$index"
+          printf '# LinkML-modeller\n\nSe alle modellene i [Ontology Explorer](../ontology-explorer/), [Reactodia](../reactodia/) eller [Microsoft Ontology Playground](../ontology-playground/).\n\n| Dokumentasjon | Turtle | RDF/XML | Ontology Explorer | Reactodia | Microsoft Ontology Playground |\n| --- | --- | --- | --- | --- | --- |\n' > "$index"
           shopt -s globstar nullglob
           schemas=(linkml/**/*.{yaml,yml})
           if (( ${#schemas[@]} == 0 )); then
@@ -62,15 +62,41 @@ jobs:
             fi
             linkml generate doc --render-imports --subfolder-type-separation -d "$LINKML_DOCS_DIR/$module" "$schema"
             linkml generate owl "$schema" > "$LINKML_DOCS_DIR/$module.ttl"
-            generated_ttl+=("/site/linkml/$module.ttl")
-            printf '| [%s](<%s/index.md>) | [%s.ttl](<%s.ttl>) | [Ontology Explorer: %s.ttl](<../ontology-explorer/?src=../linkml/%s.ttl>) | [Reactodia: %s.ttl](<../reactodia/?model=%s.ttl>) |\n' \
-              "$module" "$module" "$module" "$module" "$module" "$module" "$module" "$module" >> "$index"
+            rdfpipe -i turtle -o xml "$LINKML_DOCS_DIR/$module.ttl" > "$LINKML_DOCS_DIR/$module.rdf"
+            generated_ttl+=("$module.ttl")
+            printf '| [%s](<%s/index.md>) | [%s.ttl](<%s.ttl>) | [%s.rdf](<%s.rdf>) | [Ontology Explorer: %s.ttl](<../ontology-explorer/?src=../linkml/%s.ttl>) | [Reactodia: %s.ttl](<../reactodia/?model=%s.ttl>) | [Playground](<../ontology-playground/?model=%s.ttl>) |\n' \
+              "$module" "$module" "$module" "$module" "$module" "$module" "$module" "$module" "$module" "$module" "$module" >> "$index"
           done
-          printf '%s\n' "${generated_ttl[@]#/site/linkml/}" > "$LINKML_DOCS_DIR/models.txt"
+          printf '%s\n' "${generated_ttl[@]}" > "$LINKML_DOCS_DIR/models.txt"
+          mkdir -p public/ontology-playground
+          cp preview/ontology-playground/index.html public/ontology-playground/
+          (cd "$LINKML_DOCS_DIR" && rdfpipe -i turtle -o xml "${generated_ttl[@]}") > public/ontology-playground/all.rdf
           mkdocs build --strict -f preview/linkml-docs/mkdocs-config.yaml -d "$PWD/public/linkml"
 
-          docker run --rm --user "$(id -u):$(id -g)" -v "$PWD/public:/site" "$EXPLORER_IMAGE" \
+          docker run --rm --user "$(id -u):$(id -g)" -v "$PWD/public:/site" -w /site/linkml "$EXPLORER_IMAGE" \
             build --title 'Informasjonsmodeller' -o /site/model.json -- "${generated_ttl[@]}"
+
+      - name: Bygg Microsoft Ontology Playground
+        if: github.event.action != 'closed'
+        env:
+          PLAYGROUND_REV: 7bf7acb427424ce68f917fa26f484fb06ca42051
+        run: |
+          app="$RUNNER_TEMP/ontology-playground"
+          mkdir -p "$app"
+          curl --fail --silent --show-error --location --retry 3 "https://codeload.github.com/microsoft/Ontology-Playground/tar.gz/$PLAYGROUND_REV" |
+            tar -xz --strip-components=1 -C "$app"
+          base="/information-models${PAGES_DIR:+/$PAGES_DIR}"
+          source "$RUNNER_TEMP/linkml-venv/bin/activate"
+          python -m unittest discover -s preview/ontology-playground
+          python preview/ontology-playground/catalogue.py public "$app/catalogue" "https://samt-x.github.io$base"
+          (
+            cd "$app"
+            npm ci --ignore-scripts --no-audit --no-fund
+            VITE_BASE_PATH="$base/ontology-playground/app/" npm run build
+          )
+          mkdir -p public/ontology-playground/app
+          cp -R "$app/build/." public/ontology-playground/app/
+          cp "$app/LICENSE" public/ontology-playground/app/
 
       - name: Bygg Reactodia Classic Workspace
         if: github.event.action != 'closed'
@@ -126,7 +152,7 @@ jobs:
         if: github.event_name == 'push' || (github.event.action != 'closed' && github.event.pull_request.head.repo.full_name == github.repository)
         run: |
           base_url="https://samt-x.github.io/information-models${PAGES_DIR:+/$PAGES_DIR}"
-          echo "GitHub Pages bygger [LinkML-dokumentasjonen]($base_url/) med [Ontology Explorer]($base_url/ontology-explorer/) og [Reactodia]($base_url/reactodia/)." > "$RUNNER_TEMP/deploy-report.md"
+          echo "GitHub Pages bygger [LinkML-dokumentasjonen]($base_url/) med [Ontology Explorer]($base_url/ontology-explorer/), [Reactodia]($base_url/reactodia/) og [Microsoft Ontology Playground]($base_url/ontology-playground/)." > "$RUNNER_TEMP/deploy-report.md"
 
       - name: Rapporter resultatet
         if: ${{ !cancelled() }}

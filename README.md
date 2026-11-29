@@ -10,16 +10,19 @@ Modellene er skrevet i LinkML-format. OWL-modeller og dokumentasjon blir generer
 - [Kjerne](linkml/kjerne.yaml)
 - [Opplæring](linkml/opplaring.yaml)
 
-### OWL
+### Ontologier
 
-OWL-modellene genereres automatisk fra LinkML-modellene. Du finner dem her:
+Hver LinkML-modell eksporteres som en OWL-ontologi i to formater.
 
-- [kjerne.ttl](https://samt-x.github.io/information-models/linkml/kjerne.ttl)
-- [opplæring.ttl](https://samt-x.github.io/information-models/linkml/opplaring.ttl)
+| Modell | Turtle | RDF/XML |
+| --- | --- | --- |
+| Kjerne | [kjerne.ttl](https://samt-x.github.io/information-models/linkml/kjerne.ttl) | [kjerne.rdf](https://samt-x.github.io/information-models/linkml/kjerne.rdf) |
+| Opplæring | [opplaring.ttl](https://samt-x.github.io/information-models/linkml/opplaring.ttl) | [opplaring.rdf](https://samt-x.github.io/information-models/linkml/opplaring.rdf) |
 
 ## Verktøy
 
 [LinkML-dokumentasjon](https://samt-x.github.io/information-models/) genereres direkte fra LinkML-modellene. De eksporterte OWL-modellene blir også publisert til følgende verktøy:
 
-- [Ontology Explorer](https://samt-x.github.io/information-models/ontology-explorer/)
-- [Reactodia](https://samt-x.github.io/information-models/reactodia/)
+- [Ontology Explorer](https://samt-x.github.io/information-models/ontology-explorer/) – _Slå opp en klasse og les om egenskapene dens._
+- [Reactodia](https://samt-x.github.io/information-models/reactodia/) – _Utforsk modellen som et diagram og følg relasjonene fra klasse til klasse._
+- [Microsoft Ontology Playground](https://samt-x.github.io/information-models/ontology-playground/) – _Undersøk feltene i en klasse, eller bruk stifinneren til å se hvordan klasser henger sammen._
