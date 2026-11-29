@@ -1,0 +1,43 @@
+PREFIX owl:  <http://www.w3.org/2002/07/owl#>
+PREFIX rdfs: <http://www.w3.org/2000/01/rdf-schema#>
+PREFIX skos: <http://www.w3.org/2004/02/skos/core#>
+PREFIX dct:  <http://purl.org/dc/terms/>
+PREFIX meta: <https://microsoft.github.io/Ontology-Playground/ns/metadata#>
+
+CONSTRUCT {
+  <urn:samt-bu:playground:model> a owl:Ontology ; rdfs:label ?modelTitle .
+  ?class a owl:Class ; rdfs:label ?classLabel ; rdfs:comment ?definition ; rdfs:subClassOf ?parent .
+  ?edge a ?kind ; rdfs:domain ?class ; rdfs:range ?target ; rdfs:seeAlso ?slot ;
+        rdfs:label ?name ; rdfs:comment ?slotDefinition ; meta:cardinality ?cardinality .
+}
+WHERE {
+  { <urn:samt-bu:playground:model> rdfs:label ?modelTitle }
+  UNION {
+    ?class a owl:Class . FILTER(isIRI(?class))
+    OPTIONAL { ?class rdfs:label ?classLabel }
+    OPTIONAL { ?class skos:definition ?definition }
+    OPTIONAL { ?class rdfs:subClassOf ?parent . ?parent a owl:Class . FILTER(isIRI(?parent)) }
+  }
+  UNION {
+    ?class a owl:Class ; rdfs:subClassOf [ a owl:Restriction ; owl:onProperty ?slot ; owl:allValuesFrom ?target ] .
+    FILTER(isIRI(?class) && isIRI(?slot) && isIRI(?target))
+    BIND(EXISTS { ?target a owl:Class } AS ?object)
+    FILTER(?object || STRSTARTS(STR(?target), "http://www.w3.org/2001/XMLSchema#"))
+    BIND(IF(?object, owl:ObjectProperty, owl:DatatypeProperty) AS ?kind)
+
+    # Ett felt kan ha ulike måltyper på ulike klasser.
+    BIND(SHA256(CONCAT(STR(?class), "\n", STR(?slot), "\n", STR(?target))) AS ?key)
+    BIND(IRI(CONCAT("urn:samt-bu:playground#", ?key)) AS ?edge)
+    OPTIONAL { ?slot dct:title ?title }
+    OPTIONAL { ?slot rdfs:label ?slotLabel }
+    OPTIONAL { ?slot skos:definition ?slotDefinition }
+    BIND(COALESCE(?title, ?slotLabel, REPLACE(STR(?slot), "^.*[/#]", "")) AS ?name)
+
+    BIND(EXISTS {
+      ?class rdfs:subClassOf ?rule .
+      ?rule a owl:Restriction ; owl:onProperty ?slot ; owl:cardinality|owl:maxCardinality ?limit .
+      FILTER(?limit <= 1)
+    } AS ?single)
+    BIND(IF(?object, IF(?single, "many-to-one", "many-to-many"), ?unbound) AS ?cardinality)
+  }
+}

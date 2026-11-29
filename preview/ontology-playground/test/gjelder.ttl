@@ -1,0 +1,15 @@
+@prefix : <https://modell.samt-bu.no/test/> .
+@prefix owl: <http://www.w3.org/2002/07/owl#> .
+@prefix rdfs: <http://www.w3.org/2000/01/rdf-schema#> .
+@prefix xsd: <http://www.w3.org/2001/XMLSchema#> .
+
+<urn:samt-bu:playground:model> rdfs:label "Test" .
+:Rolle a owl:Class .
+:Deltaker a owl:Class ; rdfs:subClassOf :Rolle .
+:Tilbud a owl:Class .
+:Resultat a owl:Class ; rdfs:subClassOf
+  [ a owl:Restriction ; owl:onProperty :gjelder ; owl:allValuesFrom :Tilbud ],
+  [ a owl:Restriction ; owl:onProperty :gjelder ; owl:maxCardinality 1 ] .
+:Dokumentasjon a owl:Class ; rdfs:subClassOf
+  [ a owl:Restriction ; owl:onProperty :gjelder ; owl:allValuesFrom :Deltaker ],
+  [ a owl:Restriction ; owl:onProperty :navn ; owl:allValuesFrom xsd:string ] .

@@ -26,8 +26,7 @@ jobs:
   preview:
     runs-on: ubuntu-latest
     env:
-      EXPLORER_IMAGE: ghcr.io/matdata-eu/ontology-explorer@sha256:658388bc15286e18b97106c1cf5df5d6fa009784a272a34bf758650a38bf55a9
-      PR_NUMBER: ${{ github.event.pull_request.number }}
+      PAGES_ROOT: https://samt-x.github.io/information-models
       PAGES_DIR: ${{ github.event_name == 'pull_request' && format('pr-preview/pr-{0}', github.event.number) || '' }}
     steps:
       - name: Hent modellene
@@ -35,96 +34,9 @@ jobs:
         with:
           persist-credentials: false
 
-      - name: Bygg dokumentasjon og Explorer-modell fra LinkML
+      - name: Bygg nettstedet
         if: github.event.action != 'closed'
-        run: |
-          python3 -m venv "$RUNNER_TEMP/linkml-venv"
-          source "$RUNNER_TEMP/linkml-venv/bin/activate"
-          python -m pip install linkml==1.9.5 linkml-runtime==1.9.5 mkdocs==1.6.1 mkdocs-material==9.6.22
-          export LINKML_DOCS_DIR="$RUNNER_TEMP/linkml-docs"
-          mkdir -p "$LINKML_DOCS_DIR" public
-          cp preview/.nojekyll preview/index.html public/
-          index="$LINKML_DOCS_DIR/index.md"
-          printf '# LinkML-modeller\n\nSe alle modellene i [Ontology Explorer](../ontology-explorer/), [Reactodia](../reactodia/) eller [Microsoft Ontology Playground](../ontology-playground/).\n\n| Dokumentasjon | Turtle | RDF/XML | Ontology Explorer | Reactodia | Microsoft Ontology Playground |\n| --- | --- | --- | --- | --- | --- |\n' > "$index"
-          shopt -s globstar nullglob
-          schemas=(linkml/**/*.{yaml,yml})
-          if (( ${#schemas[@]} == 0 )); then
-            echo 'Fant ingen LinkML-skjemaer under linkml/.' >&2
-            exit 1
-          fi
-          generated_ttl=()
-          for schema in "${schemas[@]}"; do
-            module=${schema#linkml/}
-            module=${module%.*}
-            if [[ -e "$LINKML_DOCS_DIR/$module.ttl" ]]; then
-              echo "Flere skjemaer har samme publiseringssti: $module" >&2
-              exit 1
-            fi
-            linkml generate doc --render-imports --subfolder-type-separation -d "$LINKML_DOCS_DIR/$module" "$schema"
-            linkml generate owl "$schema" > "$LINKML_DOCS_DIR/$module.ttl"
-            rdfpipe -i turtle -o xml "$LINKML_DOCS_DIR/$module.ttl" > "$LINKML_DOCS_DIR/$module.rdf"
-            generated_ttl+=("$module.ttl")
-            printf '| [%s](<%s/index.md>) | [%s.ttl](<%s.ttl>) | [%s.rdf](<%s.rdf>) | [Ontology Explorer: %s.ttl](<../ontology-explorer/?src=../linkml/%s.ttl>) | [Reactodia: %s.ttl](<../reactodia/?model=%s.ttl>) | [Playground](<../ontology-playground/?model=%s.ttl>) |\n' \
-              "$module" "$module" "$module" "$module" "$module" "$module" "$module" "$module" "$module" "$module" "$module" >> "$index"
-          done
-          printf '%s\n' "${generated_ttl[@]}" > "$LINKML_DOCS_DIR/models.txt"
-          mkdir -p public/ontology-playground
-          cp preview/ontology-playground/index.html public/ontology-playground/
-          (cd "$LINKML_DOCS_DIR" && rdfpipe -i turtle -o xml "${generated_ttl[@]}") > public/ontology-playground/all.rdf
-          mkdocs build --strict -f preview/linkml-docs/mkdocs-config.yaml -d "$PWD/public/linkml"
-
-          docker run --rm --user "$(id -u):$(id -g)" -v "$PWD/public:/site" -w /site/linkml "$EXPLORER_IMAGE" \
-            build --title 'Informasjonsmodeller' -o /site/model.json -- "${generated_ttl[@]}"
-
-      - name: Bygg Microsoft Ontology Playground
-        if: github.event.action != 'closed'
-        env:
-          PLAYGROUND_REV: 7bf7acb427424ce68f917fa26f484fb06ca42051
-        run: |
-          app="$RUNNER_TEMP/ontology-playground"
-          mkdir -p "$app"
-          curl --fail --silent --show-error --location --retry 3 "https://codeload.github.com/microsoft/Ontology-Playground/tar.gz/$PLAYGROUND_REV" |
-            tar -xz --strip-components=1 -C "$app"
-          base="/information-models${PAGES_DIR:+/$PAGES_DIR}"
-          source "$RUNNER_TEMP/linkml-venv/bin/activate"
-          python -m unittest discover -s preview/ontology-playground
-          python preview/ontology-playground/catalogue.py public "$app/catalogue" "https://samt-x.github.io$base"
-          (
-            cd "$app"
-            npm ci --ignore-scripts --no-audit --no-fund
-            VITE_BASE_PATH="$base/ontology-playground/app/" npm run build
-          )
-          mkdir -p public/ontology-playground/app
-          cp -R "$app/build/." public/ontology-playground/app/
-          cp "$app/LICENSE" public/ontology-playground/app/
-
-      - name: Bygg Reactodia Classic Workspace
-        if: github.event.action != 'closed'
-        working-directory: preview/reactodia
-        run: |
-          npm ci
-          npm test
-          npm run build
-
-      - name: Klargjør Ontology Explorer
-        if: github.event.action != 'closed'
-        run: |
-          shared_module="https://samt-x.github.io/information-models/ontology-explorer/assets/ontology-explorer.js"
-          mkdir -p public/ontology-explorer/assets
-          cp preview/ontology-explorer/index.html public/ontology-explorer/
-          if [[ "$GITHUB_EVENT_NAME" == pull_request ]] && curl --fail --silent --head "$shared_module" > /dev/null; then
-            printf 'import "%s";\n' "$shared_module" > public/ontology-explorer/assets/ontology-explorer.js
-          else
-            container=$(docker run --rm -d --read-only -p 127.0.0.1::8080 "$EXPLORER_IMAGE")
-            trap 'docker stop "$container" > /dev/null' EXIT
-            server="http://$(docker port "$container" 8080/tcp)"
-            while read -r asset; do
-              curl --fail --silent --show-error --retry 5 --retry-all-errors \
-                "$server/assets/$asset" -o "public/ontology-explorer/assets/$asset"
-            done < preview/ontology-explorer/assets.txt
-            mv public/ontology-explorer/assets/index-*.js public/ontology-explorer/assets/ontology-explorer.js
-            docker cp "$container:/usr/share/doc/ontology-explorer/." public/ontology-explorer/
-          fi
+        run: bash preview/build.sh "$PAGES_ROOT${PAGES_DIR:+/$PAGES_DIR}"
 
       - name: Klargjør tom mappe for å fjerne en lukket PR
         if: github.event.action == 'closed'
@@ -140,34 +52,26 @@ jobs:
           clean-exclude: /pr-preview/
           force: false
 
-      - name: Start publisering på GitHub Pages
+      - name: Start Pages-bygget og rapporter lenken
         if: github.event_name == 'push' || github.event.pull_request.head.repo.full_name == github.repository
         env:
           GH_TOKEN: ${{ github.token }}
+          PR_NUMBER: ${{ github.event.pull_request.number }}
+          EVENT_ACTION: ${{ github.event.action }}
         run: |
-          # Push med GITHUB_TOKEN utløser ikke automatisk et Pages-bygg.
+          # En push med GITHUB_TOKEN starter ikke et Pages-bygg.
           gh api --method POST "repos/$GITHUB_REPOSITORY/pages/builds" --silent
+          [[ "$EVENT_ACTION" != closed ]] || exit 0
+          message="GitHub Pages bygger [modelloversikten]($PAGES_ROOT${PAGES_DIR:+/$PAGES_DIR}/)."
+          echo "$message" >> "$GITHUB_STEP_SUMMARY"
+          [[ -n "$PR_NUMBER" ]] || exit 0
 
-      - name: Lag lenker til modellene
-        if: github.event_name == 'push' || (github.event.action != 'closed' && github.event.pull_request.head.repo.full_name == github.repository)
-        run: |
-          base_url="https://samt-x.github.io/information-models${PAGES_DIR:+/$PAGES_DIR}"
-          echo "GitHub Pages bygger [LinkML-dokumentasjonen]($base_url/) med [Ontology Explorer]($base_url/ontology-explorer/), [Reactodia]($base_url/reactodia/) og [Microsoft Ontology Playground]($base_url/ontology-playground/)." > "$RUNNER_TEMP/deploy-report.md"
-
-      - name: Rapporter resultatet
-        if: ${{ !cancelled() }}
-        run: |
-          report="$RUNNER_TEMP/deploy-report.md"
-          if [[ -s "$report" ]]; then
-            cat "$report" >> "$GITHUB_STEP_SUMMARY"
-          fi
-
-      - name: Kommenter i PR-en
-        if: ${{ !cancelled() && github.event_name == 'pull_request' && github.event.pull_request.head.repo.full_name == github.repository }}
-        env:
-          GH_TOKEN: ${{ github.token }}
-        run: |
-          report="$RUNNER_TEMP/deploy-report.md"
-          if [[ -s "$report" ]]; then
-            gh pr comment "$PR_NUMBER" --repo "$GITHUB_REPOSITORY" --body-file "$report"
+          issues="repos/$GITHUB_REPOSITORY/issues"
+          comments="$issues/$PR_NUMBER/comments"
+          id=$(gh api --paginate --slurp "$comments" --jq 'first(.[][] | select(.user.login == "github-actions[bot]" and (.body | endswith("<!-- ontology-preview -->"))) | .id) // empty')
+          body="$message <!-- ontology-preview -->"
+          if [[ -n "$id" ]]; then
+            gh api --method PATCH "$issues/comments/$id" -f body="$body" --silent
+          else
+            gh api --method POST "$comments" -f body="$body" --silent
           fi
