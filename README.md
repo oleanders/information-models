@@ -21,7 +21,11 @@ Hver LinkML-modell eksporteres som en OWL-ontologi i to formater.
 
 ## Verktøy
 
-[LinkML-dokumentasjon](https://samt-x.github.io/information-models/) genereres direkte fra LinkML-modellene. De eksporterte OWL-modellene blir også publisert til følgende verktøy:
+Åpne `linkml/` med **Open Local Folder** i [LinkML Modeler](https://samt-x.github.io/information-models/linkml-modeler/). Gi nettleseren skrivetilgang for å lagre endringer i de lokale YAML-filene med **Save**.
+
+[LinkML-dokumentasjon](https://samt-x.github.io/information-models/) genereres direkte fra LinkML-modellene. 
+
+De eksporterte OWL-modellene blir også publisert til følgende verktøy:
 
 - [Ontology Explorer](https://samt-x.github.io/information-models/ontology-explorer/) – _Slå opp en klasse og les om egenskapene dens._
 - [Reactodia](https://samt-x.github.io/information-models/reactodia/) – _Utforsk modellen som et diagram og følg relasjonene fra klasse til klasse._

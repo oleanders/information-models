@@ -106,6 +106,7 @@ add_playground_model "$site/ontology-playground/all.rdf" all "Alle modeller" ont
 mkdocs build --strict -f preview/linkml-docs/mkdocs-config.yaml -d "$site/linkml"
 
 build_explorer
+bash preview/linkml-modeler/build.sh "$site"
 (cd preview/reactodia && npm ci && npm test && npm run build -- --outDir "$site/reactodia")
 (cd "$app" && npm ci --ignore-scripts --no-audit --no-fund && VITE_BASE_PATH="$app_path" npm run build)
 cp -R "$app/build" "$site/ontology-playground/app"
