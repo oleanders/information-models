@@ -5,14 +5,14 @@
 
 ## Modeller
 
-Modellene er skrevet i LinkML-format. OWL-modeller og dokumentasjon blir generert med GitHub Actions automatisk ved endringer. Nå finnes følgende modeller:
+Modellene er skrevet i LinkML-format. Nå finnes følgende modeller:
 
 - [Kjerne](linkml/kjerne.yaml)
 - [Opplæring](linkml/opplaring.yaml)
 
 ### Ontologier
 
-Hver LinkML-modell eksporteres som en OWL-ontologi i to formater.
+OWL-modeller og dokumentasjon blir generert med GitHub Actions automatisk ved endringer. Hver LinkML-modell eksporteres som en OWL-ontologi i to formater:
 
 | Modell | Turtle | RDF/XML |
 | --- | --- | --- |
@@ -21,11 +21,11 @@ Hver LinkML-modell eksporteres som en OWL-ontologi i to formater.
 
 ## Verktøy
 
-Åpne `linkml/` med **Open Local Folder** i [LinkML Modeler](https://samt-x.github.io/information-models/linkml-modeler/). Gi nettleseren skrivetilgang for å lagre endringer i de lokale YAML-filene med **Save**.
+Du kan enten redigere LinkML-filene manuelt (i feks Visual Studio Code), eller bruke [LinkML Modeler](https://samt-x.github.io/information-models/linkml-modeler/) til å redigere dem. Åpne `linkml/` med **Open Local Folder** i [LinkML Modeler](https://samt-x.github.io/information-models/linkml-modeler/). Gi nettleseren skrivetilgang for å lagre endringer i de lokale YAML-filene med **Save**.
 
-[LinkML-dokumentasjon](https://samt-x.github.io/information-models/) genereres direkte fra LinkML-modellene. 
+Om du ønsker å utforske modellene, kan du bruke [LinkML-dokumentasjon](https://samt-x.github.io/information-models/) som genereres direkte ut fra LinkML-modellene.
 
-De eksporterte OWL-modellene blir også publisert til følgende verktøy:
+De eksporterte OWL-modellene blir også tilgjengelig i følgende verktøy:
 
 - [Ontology Explorer](https://samt-x.github.io/information-models/ontology-explorer/) – _Slå opp en klasse og les om egenskapene dens._
 - [Reactodia](https://samt-x.github.io/information-models/reactodia/) – _Utforsk modellen som et diagram og følg relasjonene fra klasse til klasse._
