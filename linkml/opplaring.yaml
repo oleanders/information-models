@@ -32,10 +32,22 @@ alt_descriptions:
 annotations:
   dcterms:publisher: 
     https://organization-catalogue.fellesdatakatalog.digdir.no/organizations/991825827
+comments:
+    'Eierskap: Digdir er midlertidig eier. Mulig fremtidig eier: Utdanningsdirektoratet (Udir),
+    som forvalter Grep og de nasjonale skole- og barnehageregistrene. Eierskap avklares i
+    forvaltningen.
+
+    Paraplymønster (beslutning 31): Generelle klasser her er egne klasser med skos:closeMatch
+    mot europeiske klasser. Spesifikke subklasser i underdomenene får rdfs:subClassOf både
+    til paraplyklassen her og til den europeiske klassen der betydningen passer. Modulen importerer
+    derfor ikke ELM.
+
+    Navneområdet https://samt-bu.no/ er å anse som midlertidig. Endelige IRI-er vil besluttes senere. 
+    Et alternativ kan være https://iri.norge.no/ dette avhenger av om en løsning for dette blir realisert eller ikke.'
 prefixes:
   linkml: https://w3id.org/linkml/
-  opplaering: https://example.com/opplaering/
-  kjerne: https://example.com/kjerne/
+  opplaering: https://samt-bu.no/models/opplaering/
+  kjerne: https://samt-bu.no/models/kjerne/
   org: http://www.w3.org/ns/org#
   elm: http://data.europa.eu/snb/model/elm/
   dcterms: http://purl.org/dc/terms/
@@ -74,22 +86,21 @@ classes:
     slot_usage:
       erRolleFor:
         range: FysiskPerson
+    comments:
+
+        Subklasse av org:Membership (W3C ORG), fordi et ansettelsesforhold er et
+        medlemskap i en organisasjon.
+
+        Relasjonen fra Ansatt til Oppvekstvirksomhet heter foreløpig «arbeidsgiver» og peker på
+        org:organization (beslutning 35).
+ 
+        Åpen beslutning: Skal relasjonen peke på arbeidsgiver eller arbeidssted? For en lærer
+        i en kommunal skole er arbeidsgiver kommunen (juridisk enhet), mens arbeidsstedet
+        er skolen (oppvekstvirksomhet). Skissen peker på oppvekstvirksomhet. Trengs begge? Vi en oppvekstvirksomhet alltid være en juridisk enhet?
 
   # ---------------------------------------------------------------------------
   # Deltaker (rolle)
   # ---------------------------------------------------------------------------
-    notes:
-      - >-
-        EKSTERNT: Subklasse av org:Membership (W3C ORG), fordi et ansettelsesforhold er et
-        medlemskap i en organisasjon.
-      - >-
-        Relasjonen fra Ansatt til Oppvekstvirksomhet heter foreløpig «arbeidsgiver» og uttrykkes
-        med org:organization (beslutning 35).
-    todos:
-      - >-
-        Åpen beslutning: Skal relasjonen peke på arbeidsgiver eller arbeidssted? For en lærer
-        i en kommunal skole er arbeidsgiver kommunen (juridisk enhet), mens arbeidsstedet
-        er skolen (oppvekstvirksomhet). Skissen peker på oppvekstvirksomhet. Trengs begge?
   Deltaker:
     is_a: Rolle
     title: deltaker
@@ -111,27 +122,25 @@ classes:
     slot_usage:
       erRolleFor:
         range: FysiskPerson
-
-  # ---------------------------------------------------------------------------
-  # Pedagogisk tilbud
-  # ---------------------------------------------------------------------------
-    notes:
+    comments:
       - >-
-        EKSTERNT: closeMatch mot elm:LearningActivity (ELM 3.2.0), definert som «enhver handling,
+        FORSLAG: closeMatch mot elm:LearningActivity (ELM 3.2.0), definert som «enhver handling,
         pågående eller fullført, som kan føre til tilegnelse av kunnskap, ferdigheter eller
         ansvar og selvstendighet». I ELM er den en påstand (Claim) om en person, mens Deltaker
         er en rolle; derfor closeMatch og ikke subklasse. Beslutning 37.
       - >-
-        FORSLAG (beslutning 29): En plass, for eksempel en skoleplass, uttrykkes som at personen
+        FORSLAG: En plass, for eksempel en skoleplass, uttrykkes som at personen
         er deltaker i et pedagogisk tilbud i en periode, ikke som et eget tilbud.
-      - >-
-        KILDE: utsnitt_av_modell.png (Deltaker, «er rolle for» Fysisk person) og beslutning
-        18. Relasjonen til Omsorgsrolle (rød boks) er utelatt.
-    todos:
       - >-
         Åpen beslutning: Burde opplaering:oppnår peke fra person i stedet for rollen deltaker?
         Det bryter i så fall med prinsipp om at relasjoner ikke bør vise fra topp-modellens
         klasser
+
+
+  # ---------------------------------------------------------------------------
+  # Pedagogisk tilbud
+  # ---------------------------------------------------------------------------
+
   PedagogiskTilbud:
     title: pedagogisk tilbud
     description: >-
@@ -156,30 +165,29 @@ classes:
       https://europa.eu/europass/elm-browser/documentation/3-2-0/rdf/ontology/documentation/index-en.html
     slots:
       - tilbysAv
+    comments:
+
+        closeMatch, ikke subClassOf, mot elm:LearningOpportunity (ELM 3.2.0), fordi ELM forutsetter
+        læringsutbytte og paraplyen skal kunne romme tilbud der det ikke passer. Subklasser
+        som fag og kurs kan være subklasser av elm:LearningOpportunity.
+
+        Åpen beslutning: Hvilken egenskap skal koble tilbudet til fag, læreplan eller utdanningsprogram
+        i Grep? Ikke vurdert ennå.
+ 
+        Åpen beslutning: Hører barnehagetilbud inn under pedagogisk tilbud? Avgjøres senere.
+
+        Paraplyklasse. Underdomenene legger til subklasser for egne tilbud, for eksempel fagtilbud,
+        kurs eller SFO-tilbud. Det generelle (fag, læreplan, utdanningsprogram) er ikke et
+        tilbud og hentes fra Grep.
+
+        Paraplyklasse. Underdomena legg til subklassar for eigne tilbod, til dømes fagtilbod,
+        kurs eller SFO-tilbod. Det generelle (fag, læreplan, utdanningsprogram) er ikkje eit
+        tilbod og vert henta frå Grep.
 
   # ---------------------------------------------------------------------------
   # Resultat
   # ---------------------------------------------------------------------------
-    notes:
-      - >-
-        closeMatch, ikke subClassOf, mot elm:LearningOpportunity (ELM 3.2.0), fordi ELM forutsetter
-        læringsutbytte og paraplyen skal kunne romme tilbud der det ikke passer. Subklasser
-        som fag og kurs kan være subklasser av elm:LearningOpportunity.
-    todos:
-      - >-
-        Åpen beslutning: Hvilken egenskap skal koble tilbudet til fag, læreplan eller utdanningsprogram
-        i Grep? Ikke vurdert ennå.
-      - >-
-        Åpen beslutning: Hører barnehagetilbud inn under pedagogisk tilbud? Avgjøres senere.
-    comments:
-      - >-
-        Paraplyklasse. Underdomenene legger til subklasser for egne tilbud, for eksempel fagtilbud,
-        kurs eller SFO-tilbud. Det generelle (fag, læreplan, utdanningsprogram) er ikke et
-        tilbud og hentes fra Grep.
-      - >-
-        Paraplyklasse. Underdomena legg til subklassar for eigne tilbod, til dømes fagtilbod,
-        kurs eller SFO-tilbod. Det generelle (fag, læreplan, utdanningsprogram) er ikkje eit
-        tilbod og vert henta frå Grep.
+
   Resultat:
     title: resultat
     description: Det en deltaker oppnår gjennom et pedagogisk tilbud.
@@ -199,31 +207,30 @@ classes:
     slot_usage:
       gjelder:
         range: PedagogiskTilbud
+    comments:
+  
+        ELMs subklasser av elm:Claim (LearningAchievement, LearningAssessment, LearningEntitlement,
+        LearningActivity) er gjensidig utelukkende. En subklasse av Resultat kan derfor bare
+        kobles til én av dem.
+ 
+        Revurderes før produksjon: Resultat kan muligens være subklasse av elm:Claim i stedet
+        for closeMatch, men det krever at modulen importerer ELM.
+
+        Åpen beslutning fra gul lapp i skissen: «Resultat har et grunnlag». Alternativ B (egen
+        klasse for vurdering som grunnlag) holdes åpent; jf. elm:used.
+
+        Paraplyklasse. Underdomenene legger til subklasser, for eksempel karakter (vurdering),
+        oppnådd kompetanse eller rettighet som studiekompetanse. Hver subklasse kobles til
+        én av ELMs Claim-klasser.
+
+        Paraplyklasse. Underdomena legg til subklassar, til dømes karakter (vurdering), oppnådd
+        kompetanse eller rett som studiekompetanse. Kvar subklasse vert kopla til éin av Claim-klassane
+        i ELM.
 
   # ---------------------------------------------------------------------------
   # Dokumentasjon
   # ---------------------------------------------------------------------------
-    notes:
-      - >-
-        ELMs subklasser av elm:Claim (LearningAchievement, LearningAssessment, LearningEntitlement,
-        LearningActivity) er gjensidig utelukkende. En subklasse av Resultat kan derfor bare
-        kobles til én av dem.
-      - >-
-        Revurderes før produksjon: Resultat kan muligens være subklasse av elm:Claim i stedet
-        for closeMatch, men det krever at modulen importerer ELM.
-    todos:
-      - >-
-        Åpen beslutning fra gul lapp i skissen: «Resultat har et grunnlag». Alternativ B (egen
-        klasse for vurdering som grunnlag) holdes åpent; jf. elm:used.
-    comments:
-      - >-
-        Paraplyklasse. Underdomenene legger til subklasser, for eksempel karakter (vurdering),
-        oppnådd kompetanse eller rettighet som studiekompetanse. Hver subklasse kobles til
-        én av ELMs Claim-klasser.
-      - >-
-        Paraplyklasse. Underdomena legg til subklassar, til dømes karakter (vurdering), oppnådd
-        kompetanse eller rett som studiekompetanse. Kvar subklasse vert kopla til éin av Claim-klassane
-        i ELM.
+
   Dokumentasjon:
     title: dokumentasjon
     description: Dokument eller registrering som viser et resultat for en deltaker.
@@ -238,21 +245,21 @@ classes:
     slot_usage:
       gjelder:
         range: Deltaker
-
-  # ---------------------------------------------------------------------------
-  # Oppvekstvirksomhet
-  # ---------------------------------------------------------------------------
-    notes:
+    comments:
       - >-
         Beslutning 36: Kobles ikke til ELM på dette nivået, fordi dokumentasjon omfatter mer
         enn ELMs digitale, verifiserbare legitimasjon (elm:EuropeanDigitalCredential), for
         eksempel papirvitnemål. Koblingen vurderes i underdomenene, der for eksempel digitale
         vitnemål kan være subklasse av elm:EuropeanDigitalCredential.
-      - >-
+
         KILDE: utsnitt_av_modell.png (Dokumentasjon). Gul lapp ved boksen kan ikke leses sikkert.
-    todos:
-      - >-
+
         Åpen beslutning: Burde opplaering:gjelder peke til person i stedet for rollen deltaker?
+
+  # ---------------------------------------------------------------------------
+  # Oppvekstvirksomhet
+  # ---------------------------------------------------------------------------
+    
   Oppvekstvirksomhet:
     is_a: Virksomhet
     title: oppvekstvirksomhet
@@ -271,24 +278,9 @@ classes:
   # ---------------------------------------------------------------------------
   # Støtte- og hjelpevirksomhet
   # ---------------------------------------------------------------------------
-    notes:
-      - >-
-        KILDE: Bekreftet av brukeren 2026-11-24: Oppvekstvirksomhet er subklasse av Virksomhet,
-        som er org:Organization (beslutning 32). Excel-arket Utdanningsaktør er tomt og ikke
-        modellert.
-      - >-
-        KILDE: Blå lapp i utsnitt_av_modell.png (lest opp av brukeren): I kommuner finnes
-        ofte en viktig inndeling i fag (etater eller tilsvarende) mellom virksomhet og oppvekstvirksomhet
-        / støtte- og hjelpevirksomhet. Inndelingen er ikke med i skissen. Åpen beslutning
-        (utsatt): org:OrganizationalUnit er kandidat.
-      - >-
-        KILDE: utsnitt_av_modell.png (Oppvekstvirksomhet). To gule lapper ved boksen kan ikke
-        leses helt sikkert; de ser ut til å spørre hva boksen omfatter og nevne «pedagogisk
-        virksomhet».
   StøtteOgHjelpevirksomhet:
     title: støtte- og hjelpevirksomhet
-    description: >-
-      Virksomhet som gir støtte til oppvekstvirksomheter eller deltakere uten
+    description: Virksomhet som gir støtte til oppvekstvirksomheter eller deltakere uten
       selv å tilby pedagogiske tilbud.
     structured_aliases:
       - {literal_form: støtte- og hjelpeverksemd, in_language: nn, predicate: 
@@ -301,10 +293,19 @@ classes:
           without itself providing educational offerings."}
     examples:
       - value: PP-tjenesten
+
+  # ---------------------------------------------------------------------------
+  # Ting
+  # ---------------------------------------------------------------------------
   Ting:
     class_uri: owl:Thing
     title: ting
     description: Hva som helst. Brukes der en egenskap kan ha verdier av ulike klasser.
+  
+  
+  # ---------------------------------------------------------------------------
+  # Medlemsskap
+  # ---------------------------------------------------------------------------
   Medlemskap:
     class_uri: org:Membership
     mixin: true
@@ -341,11 +342,8 @@ slots:
       nn: {description: "Organisasjonen den tilsette er tilsett i."}
       en: {description: "The organisation in which the employee is employed."}
     range: Virksomhet
-    notes:
-      - org:organization (W3C ORG). Beslutning 35.
-    todos:
-      - >-
-        Åpen beslutning: Skal relasjonen peke på arbeidsgiver (ofte kommunen, en juridisk
+    comments: 
+        'Åpen beslutning: skal relasjonen peke på arbeidsgiver (ofte kommunen, en juridisk
         enhet) eller arbeidssted (skolen, en oppvekstvirksomhet)? Verdien er derfor foreløpig
         bare krevd å være en org:Organization.
   påmeldt:
@@ -359,8 +357,6 @@ slots:
       nn: {description: "Angir eit pedagogisk tilbod som ein deltakar er meld på."}
       en: {description: "Indicates an educational offering in which a participant is enrolled."}
     range: PedagogiskTilbud
-    notes:
-      - 'KILDE: utsnitt_av_modell.png (Deltaker påmeldt Pedagogisk tilbud).'
   oppnår:
     multivalued: true
     title: oppnår
@@ -372,8 +368,6 @@ slots:
       nn: {description: "Angir eit resultat som ein deltakar har oppnådd."}
       en: {description: "Indicates a result that a participant has achieved."}
     range: Resultat
-    notes:
-      - 'KILDE: utsnitt_av_modell.png (Deltaker oppnår Resultat).'
   tilbysAv:
     multivalued: true
     title: tilbys av
@@ -386,10 +380,9 @@ slots:
       en: {description: "Indicates the organisation that provides an educational offering."}
     range: Oppvekstvirksomhet
     inverse: tilbyr
-    todos:
-      - >-
-        Åpen beslutning (utsatt): skal egenskapen ha skos:closeMatch mot elm:providedBy (som
-        krever juridisk person), og skal begge retningene (tilbyr/tilbysAv) beholdes?
+    comments:
+        'Åpen beslutning (utsatt): skal egenskapen ha skos:closeMatch mot elm:providedBy (som
+        krever juridisk person), og skal begge retningene (tilbyr/tilbysAv) beholdes?'
   tilbyr:
     multivalued: true
     title: tilbyr
@@ -428,21 +421,10 @@ slots:
       nn: {description: "Angir kven eller kva noko handlar om."}
       en: {description: "Indicates whom or what something is about."}
     range: Ting
-    notes:
-      - >-
-        FORSLAG: Én generell egenskap for begge forekomstene i skissen; hvilke klasser den
+    comments:
+        'FORSLAG: Én generell egenskap for begge forekomstene i skissen; hvilke klasser den
         kobler, står i formene.
-    todos:
-      - >-
+
         Åpen beslutning: Bør relasjonen fra opplaering:dokumentasjon peke til kjerne:person
-        i stedet for deltaker?
-notes:
-  - >-
-    Eierskap: Digdir er midlertidig eier. Mulig fremtidig eier: Utdanningsdirektoratet (Udir),
-    som forvalter Grep og de nasjonale skole- og barnehageregistrene. Eierskap avklares i
-    forvaltningen.
-  - >-
-    Paraplymønster (beslutning 31): Generelle klasser her er egne klasser med skos:closeMatch
-    mot europeiske klasser. Spesifikke subklasser i underdomenene får rdfs:subClassOf både
-    til paraplyklassen her og til den europeiske klassen der betydningen passer. Modulen importerer
-    derfor ikke ELM.
+        i stedet for deltaker?'
+
