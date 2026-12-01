@@ -2,6 +2,8 @@
 extends: recommended
 rules:
   standard_naming:
-    slot_pattern: camel
+    class_pattern: "^[A-ZÆØÅ][A-Za-zÆØÅæøå0-9_]*$"
+    slot_pattern: "^[a-zæøå_][A-Za-zÆØÅæøå0-9_]*$"
+    level: warning
   canonical_prefixes:
     level: disabled
