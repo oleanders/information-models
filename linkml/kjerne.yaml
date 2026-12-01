@@ -1,465 +1,898 @@
-# Kilder: kjerne_v0.5.0.ttl og kjerne-shapes_v0.5.1.ttl.
-# Strukturformene setter ingen minimums- eller maksimumskardinalitet.
-id: https://modell.samt-bu.no/kjerne
+# =============================================================================
+# Kjernemodul – felles klasser og egenskaper for aktører (v0.7.1)
+#
+# Kilden for modulen. OWL og SHACL genereres herfra og redigeres ikke for hånd.
+# Bygger på kjerne_v0_6_0.ttl og kjerne-shapes_v0_6_0.ttl.
+#
+# Konvensjoner i dette skjemaet:
+#   title / description    – bokmål (primærspråk, in_language: nb)
+#   structured_aliases     – etiketter på nynorsk og engelsk (in_language: nn/en)
+#   alt_descriptions       – definisjoner på nynorsk og engelsk (nøkkel: nn/en)
+#   comments               – bruksmerknader (skos:note); bokmål først, nynorsk etter
+#   notes                  – redaksjonelle merknader (skos:editorialNote)
+#   todos                  – åpne beslutninger
+#   Kommentarene (notes, todos, comments) er ordrett fra Turtle-filene v0.6.0.
+#   multivalued: true      – brukes på alle egenskaper, så kjernen ikke får
+#                            kardinaliteter (beslutning 12)
+#
+# Generering (testet med LinkML 1.12.1):
+#   gen-owl --no-use-native-uris --skip-vacuous-min-zero-cardinality-axioms \
+#           --skip-vacuous-local-range-axioms kjerne_v0.7.1.yaml
+#   gen-shacl --non-closed kjerne_v0.7.1.yaml
+# =============================================================================
+
+id: https://example.com/kjerne
 name: kjerne
-version: 0.5.0
+title: Kjernemodul for aktører i offentlig sektor
+description: >-
+  Felles klasser og egenskaper for aktører i offentlig sektor. Erstatter Felles
+  informasjonsmodell for Person og Enhet.
+version: 0.7.1
+in_language: nb
 license: http://publications.europa.eu/resource/authority/licence/CC_BY_4_0
-title: Kjernemodul for aktører
-description: Felles klasser og egenskaper for aktører i offentlig sektor. Erstatter Felles informasjonsmodell for
-  Person og Enhet.
+last_updated_on: "2026-12-01T00:00:00Z"
+structured_aliases:
+  - literal_form: Kjernemodul for aktørar i offentleg sektor
+    in_language: nn
+  - literal_form: Core module for agents
+    in_language: en
+alt_descriptions:
+  nn:
+    description: >-
+      Felles klassar og eigenskapar for aktørar i offentleg sektor. Erstattar
+      Felles informasjonsmodell for Person og Enhet.
+  en:
+    description: >-
+      Shared classes and properties for agents in the Norwegian public sector.
+      Replaces the common information model for Person and Entity.
 annotations:
-  title_nn: Kjernemodul for aktørar
-  description_nn: Felles klassar og eigenskapar for aktørar i offentleg sektor. Erstattar Felles informasjonsmodell
-    for Person og Enhet.
-  title_en: Core module for agents
-  description_en: Shared classes and properties for agents in the Norwegian public sector. Replaces the common information
-    model for Person and Entity.
-imports:
-- linkml:types
+  dcterms:publisher: 
+    https://organization-catalogue.fellesdatakatalog.digdir.no/organizations/991825827
 prefixes:
   linkml: https://w3id.org/linkml/
-  kjerne: https://modell.samt-bu.no/kjerne/
-  foaf: http://xmlns.com/foaf/0.1/
+  kjerne: https://example.com/kjerne/
   person: http://www.w3.org/ns/person#
-  org: http://www.w3.org/ns/org#
   legal: http://www.w3.org/ns/legal#
+  org: http://www.w3.org/ns/org#
+  foaf: http://xmlns.com/foaf/0.1/
   cv: http://data.europa.eu/m8g/
   adms: http://www.w3.org/ns/adms#
   locn: http://www.w3.org/ns/locn#
   dcterms: http://purl.org/dc/terms/
   skos: http://www.w3.org/2004/02/skos/core#
 default_prefix: kjerne
+default_range: string
+imports:
+  - linkml:types
+
+# =============================================================================
+# Klasser
+# =============================================================================
 
 classes:
 
-  Aktor:
+  # ---------------------------------------------------------------------------
+  # Aktør (direkte gjenbruk: foaf:Agent)
+  # ---------------------------------------------------------------------------
+  Aktør:
     class_uri: foaf:Agent
     title: aktør
     description: Entitet som kan utføre handlinger.
-    annotations:
-      title_nn: aktør
-      description_nn: Entitet som kan utføre handlingar.
-
+    structured_aliases:
+      - literal_form: aktør
+        in_language: nn
+        predicate: EXACT_SYNONYM
+      - literal_form: agent
+        in_language: en
+        predicate: EXACT_SYNONYM
+    alt_descriptions:
+      nn:
+        description: Entitet som kan utføre handlingar.
+    source: https://semiceu.github.io/Core-Person-Vocabulary/releases/2.1.2/
+    notes:
+      - >-
+        FORSLAG: Direkte gjenbruk av foaf:Agent, fordi Core Vocabularies bruker den som felles
+        superklasse for person og organisasjon. Skissens subClassOf fra Fysisk person og Virksomhet
+        til Aktør er gjentatt i kjernen (beslutning 39); kildene sier det samme (person:Person
+        ⊑ foaf:Person ⊑ foaf:Agent, og org:Organization ⊑ foaf:Agent i W3C ORG). legal:LegalEntity
+        er ikke koblet, fordi det ikke er verifisert at Core Business sier det samme.
+      - Gjenbruksvalget skal revurderes før første produksjonsbruk.
+      - >-
+        KILDE: utsnitt_av_modell.png (boksen Aktør). EKSTERNT: foaf:Agent slik den brukes
+        i Core Person 2.1.2; definisjonen er oversatt derfra.
+    comments:
+      - >-
+        I norsk forvaltning har aktør vært brukt om «person eller enhet vi samhandler med»
+        (Felles informasjonsmodell for Person og Enhet).
+      - >-
+        I norsk forvaltning har aktør vore brukt om «person eller eining vi samhandlar med»
+        (Felles informasjonsmodell for Person og Enhet).
   FysiskPerson:
+    is_a: Aktør
     class_uri: person:Person
     title: fysisk person
     description: Et enkeltmenneske som kan være levende eller død, men ikke oppdiktet.
-    annotations:
-      title_nn: fysisk person
-      description_nn: Eit enkeltmenneske som kan vere levande eller død, men ikkje oppdikta.
-    is_a: Aktor
-    attributes:
+    structured_aliases:
+      - literal_form: fysisk person
+        in_language: nn
+        predicate: EXACT_SYNONYM
+      - literal_form: natural person
+        in_language: en
+        predicate: EXACT_SYNONYM
+    alt_descriptions:
+      nn:
+        description: Eit enkeltmenneske som kan vere levande eller død, men ikkje 
+          oppdikta.
+    source: https://semiceu.github.io/Core-Person-Vocabulary/releases/2.1.2/
+    slots:
+      - fulltNavn
+      - fornavn
+      - mellomnavn
+      - etternavn
+      - identifikator
+      - biologiskKjønn
+      - juridiskKjønn
+      - fødselsdato
+      - dødsdato
+      - fødested
+      - dødssted
+      - statsborgerskap
+      - folkeregistrertAdresse
+      - bostedsadresse
+      - kontaktpunkt
+      - sivilstand
+      - opprinneligNavn
 
-      fodselsdato:
-        slot_uri: cv:birthDate
-        title: fødselsdato
-        description: Tidspunktet da personen ble født.
-        annotations:
-          title_nn: fødselsdato
-          description_nn: Tidspunktet då personen vart fødd.
-          title_en: date of birth
-          description_en: The point in time on which the Person was born.
-        range: Any
-        multivalued: true
-
-      kontaktpunkt:
-        slot_uri: cv:contactPoint
-        title: kontaktpunkt
-        description: Den viktigste kontaktinformasjonen for ressursen.
-        annotations:
-          title_nn: kontaktpunkt
-          description_nn: Den viktigaste kontaktinformasjonen for ressursen.
-          title_en: contact point
-          description_en: The main contact information of the resource.
-        range: Kontaktpunkt
-        multivalued: true
-
-      dodsdato:
-        slot_uri: cv:deathDate
-        title: dødsdato
-        description: Tidspunktet da personen døde.
-        annotations:
-          title_nn: dødsdato
-          description_nn: Tidspunktet då personen døydde.
-          title_en: date of death
-          description_en: The point in time on which the Person died.
-        range: Any
-        multivalued: true
-
-      bostedsadresse:
-        slot_uri: cv:domicile
-        title: bostedsadresse
-        description: Stedet personen regner som sitt faste hjem.
-        annotations:
-          title_nn: bustadadresse
-          description_nn: Staden personen reknar som den faste heimen sin.
-          title_en: domicile
-          description_en: The place that the Person treats as permanent home.
-        range: Adresse
-        multivalued: true
-
-      juridiskKjonn:
-        slot_uri: cv:gender
-        title: juridisk kjønn
-        description: Personens identiteter, uttrykk og samfunnsroller.
-        annotations:
-          title_nn: juridisk kjønn
-          description_nn: Identitetane, uttrykka og samfunnsrollene til personen.
-          title_en: gender
-          description_en: The identities, expressions and societal roles of the Person.
-        range: Begrep
-        multivalued: true
-        inlined: false
-
-      biologiskKjonn:
-        slot_uri: cv:sex
-        title: biologisk kjønn
-        description: Organismens biologiske kjønn.
-        annotations:
-          title_nn: biologisk kjønn
-          description_nn: Det biologiske kjønnet til organismen.
-          title_en: sex
-          description_en: The organism's biological sex.
-        range: Begrep
-        multivalued: true
-        inlined: false
-
-      mellomnavn:
-        slot_uri: dcterms:alternative
-        title: mellomnavn
-        description: Ethvert navn personen er kjent under, bortsett fra det fulle navnet.
-        annotations:
-          title_nn: mellomnamn
-          description_nn: Kva som helst namn personen er kjend under, bortsett frå det fulle namnet.
-          title_en: middle name
-          description_en: Any name by which a Person is known, other than their full name.
-        range: Any
-        multivalued: true
-
-      identifikasjonsnummer:
-        slot_uri: dcterms:identifier
-        title: identifikasjonsnummer
-        description: Den entydige, strukturerte referansen til personen.
-        annotations:
-          title_nn: identifikasjonsnummer
-          description_nn: Den eintydige, strukturerte referansen til personen.
-          title_en: identifier
-          description_en: The unambiguous structured reference to the Person.
-        range: Identifikator
-        multivalued: true
-
-      statsborgerskap:
-        slot_uri: person:citizenship
-        title: statsborgerskap
-        description: Jurisdiksjonen som har gitt personen statsborgerrettigheter, som stemmerett, rett til vern
-          fra fellesskapet eller utstedelse av pass.
-        annotations:
-          title_nn: statsborgarskap
-          description_nn: Jurisdiksjonen som har gitt personen statsborgarrettar, som røysterett, rett til vern
-            frå fellesskapen eller utferding av pass.
-          title_en: citizenship
-          description_en: The Jurisdiction that has conferred citizenship rights on the Person such as the right
-            to vote, to receive certain protection from the community or the issuance of a passport.
-        range: Jurisdiksjon
-        multivalued: true
-
-      fodested:
-        slot_uri: person:placeOfBirth
-        title: fødested
-        description: Stedet der personen ble født.
-        annotations:
-          title_nn: fødestad
-          description_nn: Staden der personen vart fødd.
-          title_en: place of birth
-          description_en: The Location where the Person was born.
-        range: Sted
-        multivalued: true
-
-      dodssted:
-        slot_uri: person:placeOfDeath
-        title: dødssted
-        description: Stedet der personen døde.
-        annotations:
-          title_nn: dødsstad
-          description_nn: Staden der personen døydde.
-          title_en: place of death
-          description_en: The Location where the Person died.
-        range: Sted
-        multivalued: true
-
-      folkeregistrertAdresse:
-        slot_uri: person:residency
-        title: folkeregistrert adresse
-        description: Jurisdiksjonen der personen har sin bolig.
-        annotations:
-          title_nn: folkeregistrert adresse
-          description_nn: Jurisdiksjonen der personen har bustaden sin.
-          title_en: residency
-          description_en: Jurisdiction where the Person has their dwelling.
-        range: Jurisdiksjon
-        multivalued: true
-
-      etternavn:
-        slot_uri: foaf:familyName
-        title: etternavn
-        description: Det arvelige etternavnet til en familie.
-        annotations:
-          title_nn: etternamn
-          description_nn: Det arvelege etternamnet til ein familie.
-          title_en: family name
-          description_en: The hereditary surname of a family.
-        range: Any
-        multivalued: true
-
-      fornavn:
-        slot_uri: foaf:givenName
-        title: fornavn
-        description: Navnet eller navnene som identifiserer personen innenfor en familie med felles etternavn.
-        annotations:
-          title_nn: førenamn
-          description_nn: Namnet eller namna som identifiserer personen innanfor ein familie med felles etternamn.
-          title_en: given name
-          description_en: The name(s) that identify the Person within a family with a common surname.
-        range: Any
-        multivalued: true
-
-      fulltNavn:
-        slot_uri: foaf:name
-        title: fullt navn
-        description: Det fullstendige navnet til personen som én tekststreng.
-        annotations:
-          title_nn: fullt namn
-          description_nn: Det fullstendige namnet til personen som éin tekststreng.
-          title_en: full name
-          description_en: The complete name of the Person as one string.
-        range: Any
-        multivalued: true
-
-      opprinneligNavn:
-        slot_uri: kjerne:opprinneligNavn
-        title: opprinnelig navn
-        description: Navn før navneendring av ulike årsaker, for eksempel pikenavn.
-        annotations:
-          title_nn: opphavleg namn
-          title_en: original name
-          description_nn: Namn før namneendring av ulike årsaker, til dømes jentenamn.
-          description_en: Name before a change of name for various reasons, for example maiden name.
-        range: string
-        multivalued: true
-        close_mappings:
-        - person:birthName
-
-      sivilstand:
-        slot_uri: kjerne:sivilstand
-        title: sivilstand
-        description: Personens stilling i forhold til ekteskap eller partnerskap.
-        annotations:
-          title_nn: sivilstand
-          title_en: marital status
-          description_nn: Stillinga til personen i høve til ekteskap eller partnarskap.
-          description_en: The person's status in relation to marriage or partnership.
-        range: Begrep
-        multivalued: true
-        inlined: false
-
+  # ---------------------------------------------------------------------------
+  # Virksomhet (direkte gjenbruk: org:Organization)
+  # ---------------------------------------------------------------------------
+    notes:
+      - >-
+        Beslutning 39: rdfs:subClassOf foaf:Agent gjentar det kildevokabularene allerede sier,
+        slik at kjernen er nok til å validere at en person er en aktør. Endrer ikke klassens
+        betydning.
+      - Gjenbruksvalget skal revurderes før første produksjonsbruk.
+      - >-
+        KILDE: utsnitt_av_modell.png (Fysisk person) og Domene_utdanning_-_Egenskaper_per_klasse.xlsx
+        (Person → person:Person; IRI rettet fra person:person, beslutning 19). EKSTERNT: Core
+        Person 2.1.2.
+      - >-
+        KILDE: Domene_utdanning_-_Egenskaper_per_klasse.xlsx (arket Person). EKSTERNT: egenskapene
+        er verifisert mot Core Person 2.1.2.
   Virksomhet:
+    is_a: Aktør
     class_uri: org:Organization
     title: organisasjon
-    description: En samling mennesker organisert i et fellesskap eller en annen sosial, kommersiell eller politisk
-      struktur. Gruppen har et felles formål eller en grunn til å eksistere som går ut over de enkelte medlemmene,
-      og den kan opptre som en aktør.
-    annotations:
-      title_nn: organisasjon
-      description_nn: Ei samling menneske organisert i eit fellesskap eller ein annan sosial, kommersiell eller
-        politisk struktur. Gruppa har eit felles føremål eller ein grunn til å eksistere som går ut over dei einskilde
-        medlemene, og ho kan opptre som ein aktør.
-    is_a: Aktor
     aliases:
-    - virksomhet
-    attributes:
+      - virksomhet
+    description: >-
+      En samling mennesker organisert i et fellesskap eller en annen sosial,
+      kommersiell eller politisk struktur. Gruppen har et felles formål eller
+      en grunn til å eksistere som går ut over de enkelte medlemmene, og den
+      kan opptre som en aktør.
+    structured_aliases:
+      - literal_form: organisasjon
+        in_language: nn
+        predicate: EXACT_SYNONYM
+      - literal_form: verksemd
+        in_language: nn
+        predicate: RELATED_SYNONYM
+      - literal_form: organisation
+        in_language: en
+        predicate: EXACT_SYNONYM
+    alt_descriptions:
+      nn:
+        description: >-
+          Ei samling menneske organisert i eit fellesskap eller ein annan
+          sosial, kommersiell eller politisk struktur. Gruppa har eit felles
+          føremål eller ein grunn til å eksistere som går ut over dei einskilde
+          medlemene, og ho kan opptre som ein aktør.
+    source: https://www.w3.org/TR/vocab-org/
+    annotations:
+      dcterms:subject: 
+        https://data.norge.no/concepts/db4682a1-6b4f-374e-9834-bd13b3295294
+    slots:
+      - organisasjonsnummer
+      - navn
 
-      navn:
-        slot_uri: skos:prefLabel
-        title: navn
-        description: Organisasjonens hovednavn.
-        annotations:
-          title_nn: namn
-          description_nn: Hovudnamnet til organisasjonen.
-          title_en: name
-          description_en: The primary name of the organization.
-        range: Any
-        multivalued: true
-
-      organisasjonsnummer:
-        slot_uri: org:identifier
-        title: organisasjonsnummer
-        description: En identifikator for organisasjonen, for eksempel et organisasjonsnummer.
-        annotations:
-          title_nn: organisasjonsnummer
-          description_nn: Ein identifikator for organisasjonen, til dømes eit organisasjonsnummer.
-          title_en: identifier
-          description_en: Gives an identifier, such as a company registration number, that can be used to uniquely
-            identify the organization.
-        range: Any
-        multivalued: true
-
+  # ---------------------------------------------------------------------------
+  # Juridisk enhet (direkte gjenbruk: legal:LegalEntity)
+  # ---------------------------------------------------------------------------
+    notes:
+      - >-
+        Avvik: org:Organization er «en samling mennesker», mens Brregs «aktør» trolig også
+        omfatter enkeltpersonforetak.
+      - >-
+        Beslutning 39: rdfs:subClassOf foaf:Agent gjentar det kildevokabularene allerede sier,
+        slik at kjernen er nok til å validere at en virksomhet er en aktør. Endrer ikke klassens
+        betydning.
+      - Gjenbruksvalget skal revurderes før første produksjonsbruk.
+      - >-
+        KILDE: utsnitt_av_modell.png (Virksomhet) og Domene_utdanning_-_Egenskaper_per_klasse.xlsx
+        (arket Organisasjon, definisjonen av Organization). Brønnøysundregistrenes definisjon
+        av virksomhet er oppgitt av brukeren 2026-11-24. EKSTERNT: W3C ORG; definisjonen er
+        oversatt derfra. Beslutning 32.
+      - >-
+        Valgt fremfor legal:LegalEntity fordi Brreg-definisjonen ikke krever juridisk person,
+        og Oppvekstvirksomhet omfatter kommunale skoler som er underenheter.
+      - >-
+        Vurder alternativ B: egen klasse kjerne:Virksomhet med Brregs definisjon, koblet med
+        skos:closeMatch org:Organization og skos:narrowMatch legal:LegalEntity, og med dcterms:subject
+        til begrepet i Felles begrepskatalog. Gir uendret norsk definisjon fra autoritativ
+        kilde, men én egen klasse mer å forvalte.
+      - >-
+        FORSLAG (beslutning 32): Organisasjonsnummer og navn gjelder også underenheter og
+        står derfor her i tillegg til på juridisk enhet. Hvor organisasjonsform og næringskode
+        skal stå, er et åpent spørsmål.
+    todos:
+      - >-
+        Åpen beslutning: Hvordan skal relasjonen mellom en virksomhet og den juridiske enheten
+        som eier eller driver den, modelleres? Eksempel: en kommunal skole (virksomhet) og
+        kommunen (juridisk enhet). Ikke vurdert ennå.
+    comments:
+      - >-
+        Brukes om virksomheter i Brønnøysundregistrenes betydning: aktør som har et formål
+        og opptrer som en enhet. Omfatter både juridiske enheter og underenheter, for eksempel
+        en kommunal skole.
+      - >-
+        Vert brukt om verksemder i tydinga til Brønnøysundregistra: aktør som har eit føremål
+        og opptrer som ei eining. Omfattar både juridiske einingar og undereiningar, til dømes
+        ein kommunal skule.
   JuridiskEnhet:
     class_uri: legal:LegalEntity
     title: juridisk enhet
-    description: En selvstendig næringsdrivende, et selskap eller en organisasjon som har juridiske rettigheter
-      og plikter.
-    annotations:
-      title_nn: juridisk eining
-      description_nn: Ein sjølvstendig næringsdrivande, eit selskap eller ein organisasjon som har juridiske rettar
-        og plikter.
-    attributes:
+    description: >-
+      En selvstendig næringsdrivende, et selskap eller en organisasjon som har
+      juridiske rettigheter og plikter.
+    structured_aliases:
+      - literal_form: juridisk eining
+        in_language: nn
+        predicate: EXACT_SYNONYM
+      - literal_form: legal entity
+        in_language: en
+        predicate: EXACT_SYNONYM
+    alt_descriptions:
+      nn:
+        description: >-
+          Ein sjølvstendig næringsdrivande, eit selskap eller ein organisasjon
+          som har juridiske rettar og plikter.
+    source: https://semiceu.github.io/Core-Business-Vocabulary/releases/2.3.0/
+    slots:
+      - registrertOrganisasjonsnummer
+      - registrertNavn
+      - organisasjonsform
+      - næringskode
 
-      naringskode:
-        slot_uri: legal:companyActivity
-        title: næringskode
-        description: Arbeidsområdet den juridiske enheten driver innenfor.
-        annotations:
-          title_nn: næringskode
-          description_nn: Arbeidsområdet den juridiske eininga driv innanfor.
-          title_en: legal entity activity
-          description_en: The area of work in which the Legal Entity is engaged.
-        range: Begrep
-        multivalued: true
-        inlined: false
-
-      organisasjonsform:
-        slot_uri: legal:companyType
-        title: organisasjonsform
-        description: Klassifiseringen av den juridiske enheten som medlem av en bestemt gruppe i forbindelse med
-          rettslig registrering.
-        annotations:
-          title_nn: organisasjonsform
-          description_nn: Klassifiseringa av den juridiske eininga som medlem av ei bestemd gruppe i samband med
-            rettsleg registrering.
-          title_en: legal form type
-          description_en: The classification of the Legal Entity as a member of a particular group in the context
-            of legal registration.
-        range: Begrep
-        multivalued: true
-        inlined: false
-
-      juridiskIdentifikator:
-        slot_uri: legal:legalIdentifier
-        title: organisasjonsnummer
-        description: Den entydige, strukturerte referansen som myndigheten som registrerte den juridiske enheten,
-          har tildelt den.
-        annotations:
-          title_nn: organisasjonsnummer
-          description_nn: Den eintydige, strukturerte referansen som styresmakta som registrerte den juridiske eininga,
-            har tildelt henne.
-          title_en: legal identifier
-          description_en: The unambiguous structured reference assigned to the Legal Entity by the legal authority
-            that registered it.
-        range: Identifikator
-        multivalued: true
-
-      juridiskNavn:
-        slot_uri: legal:legalName
-        title: navn
-        description: Navnet den juridiske enheten er rettslig registrert under.
-        annotations:
-          title_nn: namn
-          description_nn: Namnet den juridiske eininga er rettsleg registrert under.
-          title_en: legal name
-          description_en: The name under which the Legal Entity is legally registered.
-        range: Any
-        multivalued: true
-
+  # ---------------------------------------------------------------------------
+  # Rolle (egen klasse)
+  # ---------------------------------------------------------------------------
+    notes:
+      - >-
+        Avvik: definisjonen omfatter selvstendig næringsdrivende, men et enkeltpersonforetak
+        er ikke eget rettssubjekt i norsk rett. Klassen er derfor litt bredere enn «juridisk
+        person», og etiketten er «juridisk enhet». En egen subklasse kjerne:JuridiskPerson
+        kan legges til hvis det blir behov for å skille ut enkeltpersonforetak.
+      - Gjenbruksvalget skal revurderes før første produksjonsbruk.
+      - >-
+        KILDE: Domene_utdanning_-_Egenskaper_per_klasse.xlsx (Legal Entity → legal:LegalEntity;
+        IRI rettet fra legal:legalEntity, beslutning 19). EKSTERNT: Core Business 2.3.0. Rolle
+        avklart i beslutning 32.
+      - >-
+        KILDE: Domene_utdanning_-_Egenskaper_per_klasse.xlsx (arket Organisasjon). Står fortsatt
+        på juridisk enhet; plasseringen er et åpent spørsmål (beslutning 32). EKSTERNT: egenskapene
+        er verifisert mot Core Business 2.3.0; legal:companyActivity er rettet fra legal:companyActivty
+        (beslutning 19).
+    comments:
+      - >-
+        Brukes om juridiske enheter som eier eller driver virksomheter, for eksempel kommune,
+        fylkeskommune, aksjeselskap eller stiftelse. Samme enhet kan også være en virksomhet
+        (org:Organization).
+      - >-
+        Vert brukt om juridiske einingar som eig eller driv verksemder, til dømes kommune,
+        fylkeskommune, aksjeselskap eller stifting. Same eining kan òg vere ei verksemd (org:Organization).
   Rolle:
-    class_uri: kjerne:Rolle
     title: rolle
-    description: Funksjon som en aktør har i en bestemt sammenheng i en avgrenset periode.
-    annotations:
-      title_nn: rolle
-      description_nn: Funksjon som ein aktør har i ein bestemd samanheng i ein avgrensa periode.
-      title_en: role
-      description_en: Function that an agent holds in a particular context for a limited period.
+    description: Funksjon som en aktør har i en bestemt sammenheng i en avgrenset 
+      periode.
+    structured_aliases:
+      - literal_form: rolle
+        in_language: nn
+        predicate: EXACT_SYNONYM
+      - literal_form: role
+        in_language: en
+        predicate: EXACT_SYNONYM
+    alt_descriptions:
+      nn:
+        description: Funksjon som ein aktør har i ein bestemd samanheng i ein avgrensa 
+          periode.
+      en:
+        description: Function that an agent holds in a particular context for a limited 
+          period.
     close_mappings:
-    - org:Membership
-    attributes:
+      - org:Membership
+    source: https://www.w3.org/TR/vocab-org/
+    slots:
+      - erRolleFor
+      - periode
 
-      periode:
-        slot_uri: dcterms:temporal
-        title: periode
-        description: Perioden rollen gjelder for.
-        annotations:
-          title_nn: periode
-          description_nn: Perioden rolla gjeld for.
-          title_en: period
-          description_en: The period for which the role applies.
-        range: Tidsperiode
-        multivalued: true
-
-      erRolleFor:
-        slot_uri: kjerne:erRolleFor
-        title: er rolle for
-        description: Angir aktøren som har rollen.
-        annotations:
-          title_nn: er rolle for
-          title_en: is role of
-          description_nn: Angir aktøren som har rolla.
-          description_en: Indicates the agent that holds the role.
-        range: Aktor
-        multivalued: true
-
+  # ---------------------------------------------------------------------------
+  # Foresatt (egen klasse, underklasse av Rolle)
+  # ---------------------------------------------------------------------------
+    notes:
+      - >-
+        FORSLAG: Definisjonen er Claudes forslag. Egen klasse fordi org:Membership krever
+        en organisasjon som motpart, mens en deltakerrolle gjelder et pedagogisk tilbud. Derfor
+        closeMatch, ikke subClassOf.
+      - Gjenbruksvalget skal revurderes før første produksjonsbruk.
+      - >-
+        KILDE: utsnitt_av_modell.png (boksen Rolle, blått område) og beslutning 18 (roller
+        som egen ressurs).
+      - >-
+        Konflikt: Domene_utdanning_-_Egenskaper_per_klasse.xlsx peker på org:Role. I W3C ORG
+        er org:Role en rolletype (f.eks. «rektor»), ikke en rolle en bestemt person har. org:Role
+        kan brukes senere som kodeliste for rolletyper.
   Foresatt:
-    class_uri: kjerne:Foresatt
+    is_a: Rolle
     title: foresatt
     description: Rolle som en fysisk person har når den har ansvar for et barn.
-    annotations:
-      title_nn: føresett
-      description_nn: Rolle som ein fysisk person har når han eller ho har ansvar for eit barn.
-      title_en: guardian
-      description_en: Role that a natural person holds when responsible for a child.
-    is_a: Rolle
+    structured_aliases:
+      - literal_form: føresett
+        in_language: nn
+        predicate: EXACT_SYNONYM
+      - literal_form: guardian
+        in_language: en
+        predicate: EXACT_SYNONYM
+    alt_descriptions:
+      nn:
+        description: Rolle som ein fysisk person har når han eller ho har ansvar for eit
+          barn.
+      en:
+        description: Role that a natural person holds when responsible for a child.
+    slots:
+      - erForesattFor
     slot_usage:
       erRolleFor:
         range: FysiskPerson
-    attributes:
 
-      erForesattFor:
-        slot_uri: kjerne:erForesattFor
-        title: er foresatt for
-        description: Angir barnet som rollen gjelder.
-        annotations:
-          title_nn: er føresett for
-          title_en: is guardian of
-          description_nn: Angir barnet som rolla gjeld.
-          description_en: Indicates the child to whom the role applies.
-        range: FysiskPerson
-        multivalued: true
+  # ---------------------------------------------------------------------------
+  # Verdiklasser fra eksterne vokabularer
+  # Brukes bare som verdi for egenskapene over. Ikke oversatt i sin helhet.
+  # ---------------------------------------------------------------------------
+        todos:
+          - >-
+            Åpen beslutning: hvordan håndterer vi verge og andre omsorgsroller personer eller
+            virksomheter kan ha for barn eller personer?
+          - 'åpent spørsmål: kan organisasjon også være foresatt for et barn?'
+    notes:
+      - 'FORSLAG: Definisjonen er Claudes forslag.'
+      - >-
+        KILDE: utsnitt_av_modell.png (stiplet relasjon «er foresatt for» mellom fysiske personer).
+        Beslutning 34: modelleres som rolle i kjernen fordi rollen har egne opplysninger,
+        som perioden.
+      - Beslutning 34. Perioden arves fra formen for rolle.
+    todos:
+      - 'Åpen beslutning: Hva skal rollen hete? «Foresatt» er brukt foreløpig.'
+      - >-
+        Åpen beslutning: Hvordan skal verge, biologisk forelder, forelder med foreldreansvar
+        og lignende modelleres sammen med denne rollen? Alternativer: egne subklasser av Foresatt,
+        en rolletype fra en kodeliste, eller egne roller ved siden av Foresatt. Henger sammen
+        med den røde boksen Omsorgsrolle i skissen og den gule lappen «Hva med verge?».
+    comments:
+      - >-
+        Personen som er foresatt, angis med «er rolle for», og barnet med «er foresatt for».
+        Perioden personen var foresatt for barnet, angis med dcterms:temporal.
+      - >-
+        Personen som er føresett, vert gitt med «er rolle for», og barnet med «er føresett
+        for». Perioden personen var føresett for barnet, vert gitt med dcterms:temporal.
+  Begrep:
+    class_uri: skos:Concept
+    title: begrep
+    description: Begrep fra en kontrollert kodeliste.
+    attributes:
+      iri:
+        identifier: true
+        range: uriorcurie
+        description: Begrepets IRI.
 
   Identifikator:
     class_uri: adms:Identifier
+    title: identifikator
+    description: Identifikator med type, utsteder og gyldighet (ADMS).
 
   Sted:
     class_uri: dcterms:Location
+    title: sted
 
   Jurisdiksjon:
     class_uri: dcterms:Jurisdiction
+    title: jurisdiksjon
 
   Adresse:
     class_uri: locn:Address
+    title: adresse
 
   Kontaktpunkt:
     class_uri: cv:ContactPoint
+    title: kontaktpunkt
 
-  Tidsperiode:
+  Periode:
     class_uri: dcterms:PeriodOfTime
+    title: periode
 
-  Begrep:
-    class_uri: skos:Concept
-    attributes:
+# =============================================================================
+# Egenskaper
+# Egne egenskaper (uten slot_uri) får IRI i kjerne-navnerommet. Gjenbrukte
+# egenskaper har slot_uri; navn og beskrivelse er tro oversettelser av Core
+# Person 2.1.2 / Core Business 2.3.0 / W3C ORG.
+# =============================================================================
 
-      iri:
-        identifier: true
-        range: uri
+slots:
 
-  Any:
-    class_uri: linkml:Any
-    description: Åpent verdiområde der strukturformen ikke angir klasse eller datatype.
+  # --- Fysisk person: gjenbrukte egenskaper ----------------------------------
+  fulltNavn:
+    slot_uri: foaf:name
+    multivalued: true
+    title: fullt navn
+    description: Det fullstendige navnet til personen som én tekststreng.
+    structured_aliases:
+      - {literal_form: fullt namn, in_language: nn, predicate: EXACT_SYNONYM}
+      - {literal_form: full name, in_language: en, predicate: EXACT_SYNONYM}
+    alt_descriptions:
+      nn: {description: "Det fullstendige namnet til personen som éin tekststreng."}
+      en: {description: "The complete name of the Person as one string."}
+
+  fornavn:
+    slot_uri: foaf:givenName
+    multivalued: true
+    title: fornavn
+    description: Navnet eller navnene som identifiserer personen innenfor en familie med
+      felles etternavn.
+    structured_aliases:
+      - {literal_form: førenamn, in_language: nn, predicate: EXACT_SYNONYM}
+      - {literal_form: given name, in_language: en, predicate: EXACT_SYNONYM}
+    alt_descriptions:
+      nn: {description: "Namnet eller namna som identifiserer personen innanfor ein familie
+          med felles etternamn."}
+      en: {description: "The name(s) that identify the Person within a family with a common
+          surname."}
+
+  mellomnavn:
+    slot_uri: dcterms:alternative
+    multivalued: true
+    title: mellomnavn
+    description: Ethvert navn personen er kjent under, bortsett fra det fulle navnet.
+    structured_aliases:
+      - {literal_form: mellomnamn, in_language: nn, predicate: EXACT_SYNONYM}
+      - {literal_form: middle name, in_language: en, predicate: EXACT_SYNONYM}
+    alt_descriptions:
+      nn: {description: "Kva som helst namn personen er kjend under, bortsett frå det fulle
+          namnet."}
+      en: {description: "Any name by which a Person is known, other than their full name."}
+    todos:
+      - >-
+        Åpen beslutning: Excel-skjemaet kobler mellomnavn til dct:alternative (alternativt
+        navn), men det er et annet begrep. Alternativ: egen egenskap for mellomnavn.
+  etternavn:
+    slot_uri: foaf:familyName
+    multivalued: true
+    title: etternavn
+    description: Det arvelige etternavnet til en familie.
+    structured_aliases:
+      - {literal_form: etternamn, in_language: nn, predicate: EXACT_SYNONYM}
+      - {literal_form: family name, in_language: en, predicate: EXACT_SYNONYM}
+    alt_descriptions:
+      nn: {description: "Det arvelege etternamnet til ein familie."}
+      en: {description: "The hereditary surname of a family."}
+
+  identifikator:
+    slot_uri: dcterms:identifier
+    multivalued: true
+    title: identifikasjonsnummer
+    description: Den entydige, strukturerte referansen til personen.
+    structured_aliases:
+      - {literal_form: identifikasjonsnummer, in_language: nn, predicate: EXACT_SYNONYM}
+      - {literal_form: identifier, in_language: en, predicate: EXACT_SYNONYM}
+    alt_descriptions:
+      nn: {description: "Den eintydige, strukturerte referansen til personen."}
+      en: {description: "The unambiguous structured reference to the Person."}
+    notes:
+      - "Beslutning 39: Skal på sikt kobles til Aktør."
+      - >-
+        EKSTERNT: Core Person 2.1.2 bruker dct:identifier med verdi av klassen adms:Identifier,
+        ikke en tekstverdi. Det gir plass til type, utsteder, utstedelsesdato og tidligere
+        identifikatorer.
+    range: Identifikator
+    inlined: true
+
+  biologiskKjønn:
+    slot_uri: cv:sex
+    multivalued: true
+    title: biologisk kjønn
+    description: Organismens biologiske kjønn.
+    structured_aliases:
+      - {literal_form: biologisk kjønn, in_language: nn, predicate: EXACT_SYNONYM}
+      - {literal_form: sex, in_language: en, predicate: EXACT_SYNONYM}
+    alt_descriptions:
+      nn: {description: "Det biologiske kjønnet til organismen."}
+      en: {description: "The organism's biological sex."}
+    range: Begrep
+
+    notes:
+      - >-
+        Beslutning 33: Verdien skal være et begrep (IRI) fra en kontrollert kodeliste. Hvilken
+        kodeliste, bestemmes i profiler.
+  juridiskKjønn:
+    slot_uri: cv:gender
+    multivalued: true
+    title: juridisk kjønn
+    description: Personens identiteter, uttrykk og samfunnsroller.
+    structured_aliases:
+      - {literal_form: juridisk kjønn, in_language: nn, predicate: EXACT_SYNONYM}
+      - {literal_form: gender, in_language: en, predicate: EXACT_SYNONYM}
+    alt_descriptions:
+      nn: {description: "Identitetane, uttrykka og samfunnsrollene til personen."}
+      en: {description: "The identities, expressions and societal roles of the Person."}
+    range: Begrep
+    notes:
+      - >-
+        Beslutning 33: Verdien skal være et begrep (IRI) fra en kontrollert kodeliste. Hvilken
+        kodeliste, bestemmes i profiler.
+    todos:
+      - >-
+        Åpen beslutning: Excel-skjemaet kaller denne juridisk kjønn, men Core Person-definisjonen
+        handler om identitet og sosiale roller, ikke registrert juridisk kjønn. Alternativer:
+        egen egenskap for juridisk kjønn, eller en annen europeisk egenskap hvis en finnes.
+  fødselsdato:
+    slot_uri: cv:birthDate
+    multivalued: true
+    title: fødselsdato
+    description: Tidspunktet da personen ble født.
+    structured_aliases:
+      - {literal_form: fødselsdato, in_language: nn, predicate: EXACT_SYNONYM}
+      - {literal_form: date of birth, in_language: en, predicate: EXACT_SYNONYM}
+    alt_descriptions:
+      nn: {description: "Tidspunktet då personen vart fødd."}
+      en: {description: "The point in time on which the Person was born."}
+    notes:
+      - >-
+        KILDE: Excel-skjemaet angir formatet date, gYearMonth eller gYear. Formatkrav legges
+        i profiler.
+  dødsdato:
+    slot_uri: cv:deathDate
+    multivalued: true
+    title: dødsdato
+    description: Tidspunktet da personen døde.
+    structured_aliases:
+      - {literal_form: dødsdato, in_language: nn, predicate: EXACT_SYNONYM}
+      - {literal_form: date of death, in_language: en, predicate: EXACT_SYNONYM}
+    alt_descriptions:
+      nn: {description: "Tidspunktet då personen døydde."}
+      en: {description: "The point in time on which the Person died."}
+
+  fødested:
+    slot_uri: person:placeOfBirth
+    multivalued: true
+    title: fødested
+    description: Stedet der personen ble født.
+    structured_aliases:
+      - {literal_form: fødestad, in_language: nn, predicate: EXACT_SYNONYM}
+      - {literal_form: place of birth, in_language: en, predicate: EXACT_SYNONYM}
+    alt_descriptions:
+      nn: {description: "Staden der personen vart fødd."}
+      en: {description: "The Location where the Person was born."}
+    range: Sted
+
+  dødssted:
+    slot_uri: person:placeOfDeath
+    multivalued: true
+    title: dødssted
+    description: Stedet der personen døde.
+    structured_aliases:
+      - {literal_form: dødsstad, in_language: nn, predicate: EXACT_SYNONYM}
+      - {literal_form: place of death, in_language: en, predicate: EXACT_SYNONYM}
+    alt_descriptions:
+      nn: {description: "Staden der personen døydde."}
+      en: {description: "The Location where the Person died."}
+    range: Sted
+
+  statsborgerskap:
+    slot_uri: person:citizenship
+    multivalued: true
+    title: statsborgerskap
+    description: >-
+      Jurisdiksjonen som har gitt personen statsborgerrettigheter, som
+      stemmerett, rett til vern fra fellesskapet eller utstedelse av pass.
+    structured_aliases:
+      - {literal_form: statsborgarskap, in_language: nn, predicate: EXACT_SYNONYM}
+      - {literal_form: citizenship, in_language: en, predicate: EXACT_SYNONYM}
+    alt_descriptions:
+      nn:
+        description: >-
+          Jurisdiksjonen som har gitt personen statsborgarrettar, som
+          røysterett, rett til vern frå fellesskapen eller utferding av pass.
+      en:
+        description: >-
+          The Jurisdiction that has conferred citizenship rights on the Person
+          such as the right to vote, to receive certain protection from the
+          community or the issuance of a passport.
+    range: Jurisdiksjon
+
+  folkeregistrertAdresse:
+    slot_uri: person:residency
+    multivalued: true
+    title: folkeregistrert adresse
+    description: Jurisdiksjonen der personen har sin bolig.
+    structured_aliases:
+      - {literal_form: folkeregistrert adresse, in_language: nn, predicate: 
+          EXACT_SYNONYM}
+      - {literal_form: residency, in_language: en, predicate: EXACT_SYNONYM}
+    alt_descriptions:
+      nn: {description: "Jurisdiksjonen der personen har bustaden sin."}
+      en: {description: "Jurisdiction where the Person has their dwelling."}
+    range: Jurisdiksjon
+    todos:
+      - >-
+        Åpen beslutning: Excel-skjemaet kaller denne folkeregistrert adresse, men verdien
+        er en jurisdiksjon, ikke en adresse. Henger sammen med hvordan adresse skal modelleres
+        (gul lapp «Egen klasse for adresse»).
+  bostedsadresse:
+    slot_uri: cv:domicile
+    multivalued: true
+    title: bostedsadresse
+    description: Stedet personen regner som sitt faste hjem.
+    structured_aliases:
+      - {literal_form: bustadadresse, in_language: nn, predicate: EXACT_SYNONYM}
+      - {literal_form: domicile, in_language: en, predicate: EXACT_SYNONYM}
+    alt_descriptions:
+      nn: {description: "Staden personen reknar som den faste heimen sin."}
+      en: {description: "The place that the Person treats as permanent home."}
+    range: Adresse
+
+  kontaktpunkt:
+    slot_uri: cv:contactPoint
+    multivalued: true
+    title: kontaktpunkt
+    description: Den viktigste kontaktinformasjonen for ressursen.
+    structured_aliases:
+      - {literal_form: kontaktpunkt, in_language: nn, predicate: EXACT_SYNONYM}
+      - {literal_form: contact point, in_language: en, predicate: EXACT_SYNONYM}
+    alt_descriptions:
+      nn: {description: "Den viktigaste kontaktinformasjonen for ressursen."}
+      en: {description: "The main contact information of the resource."}
+    range: Kontaktpunkt
+
+  # --- Fysisk person: egne egenskaper ----------------------------------------
+  sivilstand:
+    multivalued: true
+    title: sivilstand
+    description: Personens stilling i forhold til ekteskap eller partnerskap.
+    structured_aliases:
+      - {literal_form: sivilstand, in_language: nn, predicate: EXACT_SYNONYM}
+      - {literal_form: marital status, in_language: en, predicate: EXACT_SYNONYM}
+    alt_descriptions:
+      nn: {description: "Stillinga til personen i høve til ekteskap eller partnarskap."}
+      en: {description: "The person's status in relation to marriage or partnership."}
+    range: Begrep
+    source: 
+      https://www.digdir.no/informasjonsforvaltning/felles-informasjonsmodell-person-og-enhet/2018
+    notes:
+      - >-
+        Beslutning 33: Verdien skal være et begrep fra en kontrollert kodeliste; hvilken kodeliste,
+        bestemmes i profiler.
+      - 'FORSLAG: nn- og en-definisjonene er Claudes oversettelser.'
+      - >-
+        KILDE: Person_og_Enhet___felles_informasjonsmodell___Digdir_20-10-2026_pdf.pdf (4.11,
+        definisjon på bokmål). Domene_utdanning_-_Egenskaper_per_klasse.xlsx: ikke del av
+        europeisk modell.
+      - >-
+        Beslutning 33: Verdien skal være et begrep (IRI) fra en kontrollert kodeliste. Hvilken
+        kodeliste, bestemmes i profiler.
+  opprinneligNavn:
+    multivalued: true
+    title: opprinnelig navn
+    description: Navn før navneendring av ulike årsaker, for eksempel pikenavn.
+    structured_aliases:
+      - {literal_form: opphavleg namn, in_language: nn, predicate: EXACT_SYNONYM}
+      - {literal_form: original name, in_language: en, predicate: EXACT_SYNONYM}
+    alt_descriptions:
+      nn: {description: "Namn før namneendring av ulike årsaker, til dømes jentenamn."}
+      en: {description: "Name before a change of name for various reasons, for example maiden
+          name."}
+    close_mappings:
+      - person:birthName
+    source: 
+      https://www.digdir.no/informasjonsforvaltning/felles-informasjonsmodell-person-og-enhet/2018
+    notes:
+      - >-
+        EKSTERNT: Core Person 2.1.2 har person:birthName (fullt navn ved fødsel). Opprinnelig
+        navn er bredere (navn før en hvilken som helst navneendring), derfor closeMatch.
+      - 'FORSLAG: nn- og en-definisjonene er Claudes oversettelser.'
+      - >-
+        KILDE: Person_og_Enhet___felles_informasjonsmodell___Digdir_20-10-2026_pdf.pdf (4.12,
+        definisjon på bokmål). Domene_utdanning_-_Egenskaper_per_klasse.xlsx: ikke del av
+        europeisk modell.
+  organisasjonsnummer:
+    slot_uri: org:identifier
+    multivalued: true
+    title: organisasjonsnummer
+    description: En identifikator for organisasjonen, for eksempel et 
+      organisasjonsnummer.
+    structured_aliases:
+      - {literal_form: organisasjonsnummer, in_language: nn, predicate: EXACT_SYNONYM}
+      - {literal_form: identifier, in_language: en, predicate: EXACT_SYNONYM}
+    alt_descriptions:
+      nn: {description: "Ein identifikator for organisasjonen, til dømes eit organisasjonsnummer."}
+      en: {description: "Gives an identifier, such as a company registration number, that
+          can be used to uniquely identify the organization."}
+    notes:
+      - >-
+        EKSTERNT: W3C ORG. org:identifier har en tekstverdi; for personer bruker vi dcterms:identifier
+        med adms:Identifier.
+    todos:
+      - >-
+        Åpen beslutning: Skal organisasjonsnummer for virksomheter følge W3C ORG (org:identifier,
+        tekst) eller samme mønster som for personer (dcterms:identifier med adms:Identifier)?
+  navn:
+    slot_uri: skos:prefLabel
+    multivalued: true
+    title: navn
+    description: Organisasjonens hovednavn.
+    structured_aliases:
+      - {literal_form: namn, in_language: nn, predicate: EXACT_SYNONYM}
+      - {literal_form: name, in_language: en, predicate: EXACT_SYNONYM}
+    alt_descriptions:
+      nn: {description: "Hovudnamnet til organisasjonen."}
+      en: {description: "The primary name of the organization."}
+    notes:
+      - 'EKSTERNT: W3C ORG anbefaler skos:prefLabel for organisasjonens navn.'
+  registrertOrganisasjonsnummer:
+    slot_uri: legal:legalIdentifier
+    multivalued: true
+    title: organisasjonsnummer
+    description: >-
+      Den entydige, strukturerte referansen som myndigheten som registrerte den
+      juridiske enheten, har tildelt den.
+    structured_aliases:
+      - {literal_form: organisasjonsnummer, in_language: nn, predicate: EXACT_SYNONYM}
+      - {literal_form: legal identifier, in_language: en, predicate: EXACT_SYNONYM}
+    alt_descriptions:
+      nn:
+        description: >-
+          Den eintydige, strukturerte referansen som styresmakta som
+          registrerte den juridiske eininga, har tildelt henne.
+      en:
+        description: >-
+          The unambiguous structured reference assigned to the Legal Entity by
+          the legal authority that registered it.
+    range: Identifikator
+    inlined: true
+
+  registrertNavn:
+    slot_uri: legal:legalName
+    multivalued: true
+    title: navn
+    description: Navnet den juridiske enheten er rettslig registrert under.
+    structured_aliases:
+      - {literal_form: namn, in_language: nn, predicate: EXACT_SYNONYM}
+      - {literal_form: legal name, in_language: en, predicate: EXACT_SYNONYM}
+    alt_descriptions:
+      nn: {description: "Namnet den juridiske eininga er rettsleg registrert under."}
+      en: {description: "The name under which the Legal Entity is legally registered."}
+
+  organisasjonsform:
+    slot_uri: legal:companyType
+    multivalued: true
+    title: organisasjonsform
+    description: >-
+      Klassifiseringen av den juridiske enheten som medlem av en bestemt gruppe
+      i forbindelse med rettslig registrering.
+    structured_aliases:
+      - {literal_form: organisasjonsform, in_language: nn, predicate: EXACT_SYNONYM}
+      - {literal_form: legal form type, in_language: en, predicate: EXACT_SYNONYM}
+    alt_descriptions:
+      nn:
+        description: >-
+          Klassifiseringa av den juridiske eininga som medlem av ei bestemd
+          gruppe i samband med rettsleg registrering.
+      en:
+        description: >-
+          The classification of the Legal Entity as a member of a particular
+          group in the context of legal registration.
+    range: Begrep
+    notes:
+      - >-
+        Beslutning 33: Verdien skal være et begrep (IRI) fra en kontrollert kodeliste. Hvilken
+        kodeliste, bestemmes i profiler.
+    todos:
+      - >-
+        Åpen beslutning: Skal egenskapen stå på virksomhet (org:Organization), juridisk enhet
+        (legal:LegalEntity) eller begge?
+  næringskode:
+    slot_uri: legal:companyActivity
+    multivalued: true
+    title: næringskode
+    description: Arbeidsområdet den juridiske enheten driver innenfor.
+    structured_aliases:
+      - {literal_form: næringskode, in_language: nn, predicate: EXACT_SYNONYM}
+      - {literal_form: legal entity activity, in_language: en, predicate: EXACT_SYNONYM}
+    alt_descriptions:
+      nn: {description: "Arbeidsområdet den juridiske eininga driv innanfor."}
+      en: {description: "The area of work in which the Legal Entity is engaged."}
+    range: Begrep
+    notes:
+      - >-
+        Beslutning 33: Verdien skal være et begrep (IRI) fra en kontrollert kodeliste. Hvilken
+        kodeliste, bestemmes i profiler.
+    todos:
+      - >-
+        Åpen beslutning: Skal egenskapen stå på virksomhet (org:Organization), juridisk enhet
+        (legal:LegalEntity) eller begge?
+  erRolleFor:
+    multivalued: true
+    title: er rolle for
+    description: Angir aktøren som har rollen.
+    structured_aliases:
+      - {literal_form: er rolle for, in_language: nn, predicate: EXACT_SYNONYM}
+      - {literal_form: is role of, in_language: en, predicate: EXACT_SYNONYM}
+    alt_descriptions:
+      nn: {description: "Angir aktøren som har rolla."}
+      en: {description: "Indicates the agent that holds the role."}
+    range: Aktør
+    notes:
+      - 'FORSLAG: Definisjonen er Claudes forslag.'
+      - >-
+        KILDE: utsnitt_av_modell.png (relasjonen «er rolle for» fra Ansatt og Deltaker til
+        Fysisk person).
+      - >-
+        Beslutning 39: Kravet fungerer når kjernen lastes inn ved validering, fordi kjernen
+        sier at person:Person og org:Organization er underklasser av foaf:Agent.
+    todos:
+      - >-
+        Åpen beslutning (gul lapp i skissen): Hva skal relasjonen hete, «er rolle for» eller
+        «innehas av»?
+  periode:
+    slot_uri: dcterms:temporal
+    multivalued: true
+    title: periode
+    description: Perioden rollen gjelder for.
+    structured_aliases:
+      - {literal_form: periode, in_language: nn, predicate: EXACT_SYNONYM}
+      - {literal_form: period, in_language: en, predicate: EXACT_SYNONYM}
+    alt_descriptions:
+      nn: {description: "Perioden rolla gjeld for."}
+      en: {description: "The period for which the role applies."}
+    range: Periode
+    inlined: true
+    notes:
+      - >-
+        FORSLAG: Gjenbruk av dcterms:temporal for rollens periode (beslutning 18: roller har
+        perioder).
+  erForesattFor:
+    multivalued: true
+    title: er foresatt for
+    description: Angir barnet som rollen gjelder.
+    structured_aliases:
+      - {literal_form: er føresett for, in_language: nn, predicate: EXACT_SYNONYM}
+      - {literal_form: is guardian of, in_language: en, predicate: EXACT_SYNONYM}
+    alt_descriptions:
+      nn: {description: "Angir barnet som rolla gjeld."}
+      en: {description: "Indicates the child to whom the role applies."}
+    range: FysiskPerson
+    notes:
+      - >-
+        KILDE: utsnitt_av_modell.png (relasjonen «er foresatt for»). Beslutning 34. FORSLAG:
+        Definisjonen er Claudes forslag.
+notes:
+  - >-
+    Digdir er midlertidig eier (dcterms:publisher). Mulige fremtidige eiere er Skatteetaten
+    (Folkeregisteret) for personbegrepene og Brønnøysundregistrene (Enhetsregisteret) for
+    virksomhetsbegrepene, dersom modulen deles. Eierskap kan flyttes uten at IRI-er endres.
+  - 'FORSLAG: CC BY 4.0 eller CC0 som lisens.'
+  - >-
+    FORSLAG: Core Business (legal:), FOAF og W3C ORG importeres ikke formelt i v0.1 fordi
+    ontologi-IRI-ene deres ikke er verifisert. Gjenbrukte termer er verifisert mot Core Person
+    2.1.2 og Core Business 2.3.0.
+  - >-
+    Norske etiketter på gjenbrukte klasser er tro oversettelser. Ingen norske oversettelser
+    av SEMIC Core Vocabularies ble funnet hos Digdir (søk 2026-11-24). Bytt til offisielle
+    oversettelser hvis de kommer.

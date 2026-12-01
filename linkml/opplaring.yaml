@@ -1,234 +1,448 @@
-# Kilder: models/toppmodell/opplaring_v0.5.0.ttl og opplaring-shapes_v0.3.0.ttl.
-id: https://modell.samt-bu.no/opplaring
-name: opplaring
-version: 0.5.0
-license: http://publications.europa.eu/resource/authority/licence/CC_BY_4_0
-annotations:
-  title_en: Domain module for education
-  title_nn: Domenemodul for opplæring
-  description_en: Classes and relations for education in the childhood and youth sector.
-  description_nn: Klassar og relasjonar for opplæringsområdet i oppvekstsektoren.
+# =============================================================================
+# Domenemodul for opplæring (v0.7.1)
+#
+# Kilden for modulen. OWL og SHACL genereres herfra og redigeres ikke for hånd.
+# Bygger på opplaering_v0_6_0.ttl og opplaering-shapes_v0_5_0.ttl.
+# Importerer kjernemodulen; kjernen kjenner ikke til denne modulen
+# (beslutning 28: pilene peker fra det spesifikke til det generelle).
+#
+# Samme konvensjoner som kjerne_v0.7.1.yaml:
+#   title / description = bokmål, structured_aliases = nn/en-etiketter,
+#   alt_descriptions = nn/en-definisjoner, comments = bruksmerknader (nb, så nn),
+#   notes = redaksjonelle merknader, todos = åpne beslutninger.
+#   Kommentarene (notes, todos, comments) er ordrett fra Turtle-filene v0.6.0/v0.5.0.
+# =============================================================================
+
+id: https://example.com/opplaering
+name: opplaering
 title: Domenemodul for opplæring
 description: Klasser og relasjoner for opplæringsområdet i oppvekstsektoren.
-imports:
-- kjerne
+version: 0.7.1
+in_language: nb
+license: http://publications.europa.eu/resource/authority/licence/CC_BY_4_0
+last_updated_on: "2026-12-01T00:00:00Z"
+structured_aliases:
+  - literal_form: Domenemodul for opplæring
+    in_language: nn
+  - literal_form: Domain module for education
+    in_language: en
+alt_descriptions:
+  nn: {description: "Klassar og relasjonar for opplæringsområdet i oppvekstsektoren."}
+  en: {description: "Classes and relations for education in the childhood and youth sector."}
+annotations:
+  dcterms:publisher: 
+    https://organization-catalogue.fellesdatakatalog.digdir.no/organizations/991825827
 prefixes:
-  opplaring: https://modell.samt-bu.no/opplaring/
+  linkml: https://w3id.org/linkml/
+  opplaering: https://example.com/opplaering/
+  kjerne: https://example.com/kjerne/
   org: http://www.w3.org/ns/org#
   elm: http://data.europa.eu/snb/model/elm/
-default_prefix: opplaring
+  dcterms: http://purl.org/dc/terms/
+  skos: http://www.w3.org/2004/02/skos/core#
+  owl: http://www.w3.org/2002/07/owl#
+default_prefix: opplaering
+default_range: string
+imports:
+  - linkml:types
+  - kjerne
+
+# =============================================================================
+# Klasser
+# =============================================================================
 
 classes:
 
+  # ---------------------------------------------------------------------------
+  # Ansatt (rolle)
+  # ---------------------------------------------------------------------------
   Ansatt:
-    class_uri: opplaring:Ansatt
-    title: ansatt
-    description: Rolle som en fysisk person har i kraft av et ansettelsesforhold.
-    annotations:
-      title_en: employee
-      title_nn: tilsett
-      description_en: Role that a natural person holds by virtue of an employment relationship.
-      description_nn: Rolle som ein fysisk person har i kraft av eit tilsetjingsforhold.
     is_a: Rolle
     mixins:
-    - Organisasjonsmedlemskap
+      - Medlemskap
+    title: ansatt
+    description: Rolle som en fysisk person har i kraft av et ansettelsesforhold.
+    structured_aliases:
+      - {literal_form: tilsett, in_language: nn, predicate: EXACT_SYNONYM}
+      - {literal_form: employee, in_language: en, predicate: EXACT_SYNONYM}
+    alt_descriptions:
+      nn: {description: "Rolle som ein fysisk person har i kraft av eit tilsetjingsforhold."}
+      en: {description: "Role that a natural person holds by virtue of an employment relationship."}
+    slots:
+      - utfører
+      - arbeidsgiver
     slot_usage:
       erRolleFor:
         range: FysiskPerson
-    attributes:
 
-      arbeidsgiver:
-        slot_uri: org:organization
-        title: arbeidsgiver
-        description: Organisasjonen den ansatte er ansatt i.
-        annotations:
-          title_en: employer
-          title_nn: arbeidsgjevar
-          description_en: The organisation in which the employee is employed.
-          description_nn: Organisasjonen den tilsette er tilsett i.
-        range: Virksomhet
-        multivalued: true
-
-      utforer:
-        slot_uri: opplaring:utforer
-        title: utfører
-        description: Angir et pedagogisk tilbud som en ansatt gjennomfører.
-        annotations:
-          title_en: performs
-          title_nn: utfører
-          description_en: Indicates an educational offering that an employee carries out.
-          description_nn: Angir eit pedagogisk tilbod som ein tilsett gjennomfører.
-        range: PedagogiskTilbud
-        multivalued: true
-
+  # ---------------------------------------------------------------------------
+  # Deltaker (rolle)
+  # ---------------------------------------------------------------------------
+    notes:
+      - >-
+        EKSTERNT: Subklasse av org:Membership (W3C ORG), fordi et ansettelsesforhold er et
+        medlemskap i en organisasjon.
+      - >-
+        Relasjonen fra Ansatt til Oppvekstvirksomhet heter foreløpig «arbeidsgiver» og uttrykkes
+        med org:organization (beslutning 35).
+    todos:
+      - >-
+        Åpen beslutning: Skal relasjonen peke på arbeidsgiver eller arbeidssted? For en lærer
+        i en kommunal skole er arbeidsgiver kommunen (juridisk enhet), mens arbeidsstedet
+        er skolen (oppvekstvirksomhet). Skissen peker på oppvekstvirksomhet. Trengs begge?
   Deltaker:
-    class_uri: opplaring:Deltaker
-    title: deltaker
-    description: Rolle som en fysisk person har når den deltar i et pedagogisk tilbud.
-    annotations:
-      title_en: participant
-      title_nn: deltakar
-      description_en: Role that a natural person holds when participating in an educational offering.
-      description_nn: Rolle som ein fysisk person har når han eller ho deltek i eit pedagogisk tilbod.
     is_a: Rolle
+    title: deltaker
+    description: Rolle som en fysisk person har når han eller hun deltar i et pedagogisk
+      tilbud.
+    structured_aliases:
+      - {literal_form: deltakar, in_language: nn, predicate: EXACT_SYNONYM}
+      - {literal_form: participant, in_language: en, predicate: EXACT_SYNONYM}
+    alt_descriptions:
+      nn: {description: "Rolle som ein fysisk person har når han eller ho deltek i eit pedagogisk
+          tilbod."}
+      en: {description: "Role that a natural person holds when participating in an educational
+          offering."}
     close_mappings:
-    - elm:LearningActivity
+      - elm:LearningActivity
+    slots:
+      - påmeldt
+      - oppnår
     slot_usage:
       erRolleFor:
         range: FysiskPerson
-    attributes:
 
-      oppnar:
-        slot_uri: opplaring:oppnar
-        title: oppnår
-        description: Angir et resultat som en deltaker har oppnådd.
-        annotations:
-          title_en: achieves
-          title_nn: oppnår
-          description_en: Indicates a result that a participant has achieved.
-          description_nn: Angir eit resultat som ein deltakar har oppnådd.
-        range: Resultat
-        multivalued: true
-
-      pameldt:
-        slot_uri: opplaring:pameldt
-        title: påmeldt
-        description: Angir et pedagogisk tilbud som en deltaker er meldt på.
-        annotations:
-          title_en: enrolled in
-          title_nn: påmeld
-          description_en: Indicates an educational offering in which a participant is enrolled.
-          description_nn: Angir eit pedagogisk tilbod som ein deltakar er meld på.
-        range: PedagogiskTilbud
-        multivalued: true
-
-  Dokumentasjon:
-    class_uri: opplaring:Dokumentasjon
-    title: dokumentasjon
-    description: Dokument eller registrering som viser et resultat for en deltaker.
-    annotations:
-      title_en: documentation
-      title_nn: dokumentasjon
-      description_en: Document or record that shows a result for a participant.
-      description_nn: Dokument eller registrering som viser eit resultat for ein deltakar.
-    attributes:
-
-      gjelder:
-        slot_uri: opplaring:gjelder
-        title: gjelder
-        description: Angir hvem eller hva noe handler om.
-        annotations:
-          title_en: concerns
-          title_nn: gjeld
-          description_en: Indicates whom or what something is about.
-          description_nn: Angir kven eller kva noko handlar om.
-        range: Deltaker
-        multivalued: true
-
-  Oppvekstvirksomhet:
-    class_uri: opplaring:Oppvekstvirksomhet
-    title: oppvekstvirksomhet
-    description: Virksomhet som tilbyr pedagogiske tilbud til barn, unge eller voksne.
-    annotations:
-      title_en: childhood and youth organisation
-      title_nn: oppvekstverksemd
-      description_en: Organisation that provides educational offerings to children, young people or adults.
-      description_nn: Verksemd som tilbyr pedagogiske tilbod til born, unge eller vaksne.
-    is_a: Virksomhet
-    attributes:
-
-      tilbyr:
-        slot_uri: opplaring:tilbyr
-        title: tilbyr
-        description: Angir et pedagogisk tilbud som en virksomhet gir.
-        annotations:
-          title_en: offers
-          title_nn: tilbyr
-          description_en: Indicates an educational offering that an organisation provides.
-          description_nn: Angir eit pedagogisk tilbod som ei verksemd gir.
-        range: PedagogiskTilbud
-        multivalued: true
-        inverse: tilbysAv
-
+  # ---------------------------------------------------------------------------
+  # Pedagogisk tilbud
+  # ---------------------------------------------------------------------------
+    notes:
+      - >-
+        EKSTERNT: closeMatch mot elm:LearningActivity (ELM 3.2.0), definert som «enhver handling,
+        pågående eller fullført, som kan føre til tilegnelse av kunnskap, ferdigheter eller
+        ansvar og selvstendighet». I ELM er den en påstand (Claim) om en person, mens Deltaker
+        er en rolle; derfor closeMatch og ikke subklasse. Beslutning 37.
+      - >-
+        FORSLAG (beslutning 29): En plass, for eksempel en skoleplass, uttrykkes som at personen
+        er deltaker i et pedagogisk tilbud i en periode, ikke som et eget tilbud.
+      - >-
+        KILDE: utsnitt_av_modell.png (Deltaker, «er rolle for» Fysisk person) og beslutning
+        18. Relasjonen til Omsorgsrolle (rød boks) er utelatt.
+    todos:
+      - >-
+        Åpen beslutning: Burde opplaering:oppnår peke fra person i stedet for rollen deltaker?
+        Det bryter i så fall med prinsipp om at relasjoner ikke bør vise fra topp-modellens
+        klasser
   PedagogiskTilbud:
-    class_uri: opplaring:PedagogiskTilbud
     title: pedagogisk tilbud
-    description: Konkret tilbud om opplæring eller annen pedagogisk aktivitet som en oppvekstvirksomhet gir på et
-      bestemt sted i en bestemt periode.
-    annotations:
-      title_en: educational offering
-      title_nn: pedagogisk tilbod
-      description_en: Concrete offer of education or other pedagogical activity that an organisation in the childhood
-        and youth sector provides at a specific place for a specific period.
-      description_nn: Konkret tilbod om opplæring eller anna pedagogisk aktivitet som ei oppvekstverksemd gir på
-        ein bestemd stad i ein bestemd periode.
+    description: >-
+      Konkret tilbud om opplæring eller annen pedagogisk aktivitet som en
+      oppvekstvirksomhet gir på et bestemt sted i en bestemt periode.
+    structured_aliases:
+      - {literal_form: pedagogisk tilbod, in_language: nn, predicate: EXACT_SYNONYM}
+      - {literal_form: educational offering, in_language: en, predicate: EXACT_SYNONYM}
+    alt_descriptions:
+      nn:
+        description: >-
+          Konkret tilbod om opplæring eller anna pedagogisk aktivitet som ei
+          oppvekstverksemd gir på ein bestemd stad i ein bestemd periode.
+      en:
+        description: >-
+          Concrete offer of education or other pedagogical activity that an
+          organisation in the childhood and youth sector provides at a specific
+          place for a specific period.
     close_mappings:
-    - elm:LearningOpportunity
-    attributes:
+      - elm:LearningOpportunity
+    source: 
+      https://europa.eu/europass/elm-browser/documentation/3-2-0/rdf/ontology/documentation/index-en.html
+    slots:
+      - tilbysAv
 
-      tilbysAv:
-        slot_uri: opplaring:tilbysAv
-        title: tilbys av
-        description: Angir virksomheten som gir et pedagogisk tilbud.
-        annotations:
-          title_en: is offered by
-          title_nn: vert tilbode av
-          description_en: Indicates the organisation that provides an educational offering.
-          description_nn: Angir verksemda som gir eit pedagogisk tilbod.
-        range: Oppvekstvirksomhet
-        multivalued: true
-        inverse: tilbyr
-
+  # ---------------------------------------------------------------------------
+  # Resultat
+  # ---------------------------------------------------------------------------
+    notes:
+      - >-
+        closeMatch, ikke subClassOf, mot elm:LearningOpportunity (ELM 3.2.0), fordi ELM forutsetter
+        læringsutbytte og paraplyen skal kunne romme tilbud der det ikke passer. Subklasser
+        som fag og kurs kan være subklasser av elm:LearningOpportunity.
+    todos:
+      - >-
+        Åpen beslutning: Hvilken egenskap skal koble tilbudet til fag, læreplan eller utdanningsprogram
+        i Grep? Ikke vurdert ennå.
+      - >-
+        Åpen beslutning: Hører barnehagetilbud inn under pedagogisk tilbud? Avgjøres senere.
+    comments:
+      - >-
+        Paraplyklasse. Underdomenene legger til subklasser for egne tilbud, for eksempel fagtilbud,
+        kurs eller SFO-tilbud. Det generelle (fag, læreplan, utdanningsprogram) er ikke et
+        tilbud og hentes fra Grep.
+      - >-
+        Paraplyklasse. Underdomena legg til subklassar for eigne tilbod, til dømes fagtilbod,
+        kurs eller SFO-tilbod. Det generelle (fag, læreplan, utdanningsprogram) er ikkje eit
+        tilbod og vert henta frå Grep.
   Resultat:
-    class_uri: opplaring:Resultat
     title: resultat
     description: Det en deltaker oppnår gjennom et pedagogisk tilbud.
-    annotations:
-      title_en: result
-      title_nn: resultat
-      description_en: What a participant achieves through an educational offering.
-      description_nn: Det ein deltakar oppnår gjennom eit pedagogisk tilbod.
+    structured_aliases:
+      - {literal_form: resultat, in_language: nn, predicate: EXACT_SYNONYM}
+      - {literal_form: result, in_language: en, predicate: EXACT_SYNONYM}
+    alt_descriptions:
+      nn: {description: "Det ein deltakar oppnår gjennom eit pedagogisk tilbod."}
+      en: {description: "What a participant achieves through an educational offering."}
     close_mappings:
-    - elm:Claim
-    attributes:
-
-      dokumenteresGjennom:
-        slot_uri: opplaring:dokumenteresGjennom
-        title: dokumenteres gjennom
-        description: Angir dokumentasjon som viser et resultat.
-        annotations:
-          title_en: is documented through
-          title_nn: vert dokumentert gjennom
-          description_en: Indicates documentation that shows a result.
-          description_nn: Angir dokumentasjon som viser eit resultat.
-        range: Dokumentasjon
-        multivalued: true
-
+      - elm:Claim
+    source: 
+      https://europa.eu/europass/elm-browser/documentation/3-2-0/rdf/ontology/documentation/index-en.html
+    slots:
+      - dokumenteresGjennom
+      - gjelder
+    slot_usage:
       gjelder:
-        slot_uri: opplaring:gjelder
-        title: gjelder
-        description: Angir hvem eller hva noe handler om.
-        annotations:
-          title_en: concerns
-          title_nn: gjeld
-          description_en: Indicates whom or what something is about.
-          description_nn: Angir kven eller kva noko handlar om.
         range: PedagogiskTilbud
-        multivalued: true
 
-  StotteOgHjelpevirksomhet:
-    class_uri: opplaring:StotteOgHjelpevirksomhet
+  # ---------------------------------------------------------------------------
+  # Dokumentasjon
+  # ---------------------------------------------------------------------------
+    notes:
+      - >-
+        ELMs subklasser av elm:Claim (LearningAchievement, LearningAssessment, LearningEntitlement,
+        LearningActivity) er gjensidig utelukkende. En subklasse av Resultat kan derfor bare
+        kobles til én av dem.
+      - >-
+        Revurderes før produksjon: Resultat kan muligens være subklasse av elm:Claim i stedet
+        for closeMatch, men det krever at modulen importerer ELM.
+    todos:
+      - >-
+        Åpen beslutning fra gul lapp i skissen: «Resultat har et grunnlag». Alternativ B (egen
+        klasse for vurdering som grunnlag) holdes åpent; jf. elm:used.
+    comments:
+      - >-
+        Paraplyklasse. Underdomenene legger til subklasser, for eksempel karakter (vurdering),
+        oppnådd kompetanse eller rettighet som studiekompetanse. Hver subklasse kobles til
+        én av ELMs Claim-klasser.
+      - >-
+        Paraplyklasse. Underdomena legg til subklassar, til dømes karakter (vurdering), oppnådd
+        kompetanse eller rett som studiekompetanse. Kvar subklasse vert kopla til éin av Claim-klassane
+        i ELM.
+  Dokumentasjon:
+    title: dokumentasjon
+    description: Dokument eller registrering som viser et resultat for en deltaker.
+    structured_aliases:
+      - {literal_form: dokumentasjon, in_language: nn, predicate: EXACT_SYNONYM}
+      - {literal_form: documentation, in_language: en, predicate: EXACT_SYNONYM}
+    alt_descriptions:
+      nn: {description: "Dokument eller registrering som viser eit resultat for ein deltakar."}
+      en: {description: "Document or record that shows a result for a participant."}
+    slots:
+      - gjelder
+    slot_usage:
+      gjelder:
+        range: Deltaker
+
+  # ---------------------------------------------------------------------------
+  # Oppvekstvirksomhet
+  # ---------------------------------------------------------------------------
+    notes:
+      - >-
+        Beslutning 36: Kobles ikke til ELM på dette nivået, fordi dokumentasjon omfatter mer
+        enn ELMs digitale, verifiserbare legitimasjon (elm:EuropeanDigitalCredential), for
+        eksempel papirvitnemål. Koblingen vurderes i underdomenene, der for eksempel digitale
+        vitnemål kan være subklasse av elm:EuropeanDigitalCredential.
+      - >-
+        KILDE: utsnitt_av_modell.png (Dokumentasjon). Gul lapp ved boksen kan ikke leses sikkert.
+    todos:
+      - >-
+        Åpen beslutning: Burde opplaering:gjelder peke til person i stedet for rollen deltaker?
+  Oppvekstvirksomhet:
+    is_a: Virksomhet
+    title: oppvekstvirksomhet
+    description: Virksomhet som tilbyr pedagogiske tilbud til barn, unge eller voksne.
+    structured_aliases:
+      - {literal_form: oppvekstverksemd, in_language: nn, predicate: EXACT_SYNONYM}
+      - {literal_form: childhood and youth organisation, in_language: en, predicate: 
+          EXACT_SYNONYM}
+    alt_descriptions:
+      nn: {description: "Verksemd som tilbyr pedagogiske tilbod til born, unge eller vaksne."}
+      en: {description: "Organisation that provides educational offerings to children, young
+          people or adults."}
+    slots:
+      - tilbyr
+
+  # ---------------------------------------------------------------------------
+  # Støtte- og hjelpevirksomhet
+  # ---------------------------------------------------------------------------
+    notes:
+      - >-
+        KILDE: Bekreftet av brukeren 2026-11-24: Oppvekstvirksomhet er subklasse av Virksomhet,
+        som er org:Organization (beslutning 32). Excel-arket Utdanningsaktør er tomt og ikke
+        modellert.
+      - >-
+        KILDE: Blå lapp i utsnitt_av_modell.png (lest opp av brukeren): I kommuner finnes
+        ofte en viktig inndeling i fag (etater eller tilsvarende) mellom virksomhet og oppvekstvirksomhet
+        / støtte- og hjelpevirksomhet. Inndelingen er ikke med i skissen. Åpen beslutning
+        (utsatt): org:OrganizationalUnit er kandidat.
+      - >-
+        KILDE: utsnitt_av_modell.png (Oppvekstvirksomhet). To gule lapper ved boksen kan ikke
+        leses helt sikkert; de ser ut til å spørre hva boksen omfatter og nevne «pedagogisk
+        virksomhet».
+  StøtteOgHjelpevirksomhet:
     title: støtte- og hjelpevirksomhet
-    description: Virksomhet som gir støtte til oppvekstvirksomheter eller deltakere uten selv å tilby pedagogiske
-      tilbud.
-    annotations:
-      title_en: support organisation
-      title_nn: støtte- og hjelpeverksemd
-      description_en: Organisation that supports childhood and youth organisations or participants without itself
-        providing educational offerings.
-      description_nn: Verksemd som gir støtte til oppvekstverksemder eller deltakarar utan sjølv å tilby pedagogiske
-        tilbod.
-
-  Organisasjonsmedlemskap:
+    description: >-
+      Virksomhet som gir støtte til oppvekstvirksomheter eller deltakere uten
+      selv å tilby pedagogiske tilbud.
+    structured_aliases:
+      - {literal_form: støtte- og hjelpeverksemd, in_language: nn, predicate: 
+          EXACT_SYNONYM}
+      - {literal_form: support organisation, in_language: en, predicate: EXACT_SYNONYM}
+    alt_descriptions:
+      nn: {description: "Verksemd som gir støtte til oppvekstverksemder eller deltakarar utan
+          sjølv å tilby pedagogiske tilbod."}
+      en: {description: "Organisation that supports childhood and youth organisations or participants
+          without itself providing educational offerings."}
+    examples:
+      - value: PP-tjenesten
+  Ting:
+    class_uri: owl:Thing
+    title: ting
+    description: Hva som helst. Brukes der en egenskap kan ha verdier av ulike klasser.
+  Medlemskap:
     class_uri: org:Membership
     mixin: true
+    title: medlemskap
+    description: Medlemskap i en organisasjon (W3C ORG).
+
+# =============================================================================
+# Egenskaper
+# =============================================================================
+
+slots:
+
+  # --- Fra ansatt ------------------------------------------------------------
+  utfører:
+    multivalued: true
+    title: utfører
+    description: Angir et pedagogisk tilbud som en ansatt gjennomfører.
+    structured_aliases:
+      - {literal_form: utfører, in_language: nn, predicate: EXACT_SYNONYM}
+      - {literal_form: performs, in_language: en, predicate: EXACT_SYNONYM}
+    alt_descriptions:
+      nn: {description: "Angir eit pedagogisk tilbod som ein tilsett gjennomfører."}
+      en: {description: "Indicates an educational offering that an employee carries out."}
+    range: PedagogiskTilbud
+  arbeidsgiver:
+    slot_uri: org:organization
+    multivalued: true
+    title: arbeidsgiver
+    description: Organisasjonen den ansatte er ansatt i.
+    structured_aliases:
+      - {literal_form: arbeidsgjevar, in_language: nn, predicate: EXACT_SYNONYM}
+      - {literal_form: employer, in_language: en, predicate: EXACT_SYNONYM}
+    alt_descriptions:
+      nn: {description: "Organisasjonen den tilsette er tilsett i."}
+      en: {description: "The organisation in which the employee is employed."}
+    range: Virksomhet
+    notes:
+      - org:organization (W3C ORG). Beslutning 35.
+    todos:
+      - >-
+        Åpen beslutning: Skal relasjonen peke på arbeidsgiver (ofte kommunen, en juridisk
+        enhet) eller arbeidssted (skolen, en oppvekstvirksomhet)? Verdien er derfor foreløpig
+        bare krevd å være en org:Organization.
+  påmeldt:
+    multivalued: true
+    title: påmeldt
+    description: Angir et pedagogisk tilbud som en deltaker er meldt på.
+    structured_aliases:
+      - {literal_form: påmeld, in_language: nn, predicate: EXACT_SYNONYM}
+      - {literal_form: enrolled in, in_language: en, predicate: EXACT_SYNONYM}
+    alt_descriptions:
+      nn: {description: "Angir eit pedagogisk tilbod som ein deltakar er meld på."}
+      en: {description: "Indicates an educational offering in which a participant is enrolled."}
+    range: PedagogiskTilbud
+    notes:
+      - 'KILDE: utsnitt_av_modell.png (Deltaker påmeldt Pedagogisk tilbud).'
+  oppnår:
+    multivalued: true
+    title: oppnår
+    description: Angir et resultat som en deltaker har oppnådd.
+    structured_aliases:
+      - {literal_form: oppnår, in_language: nn, predicate: EXACT_SYNONYM}
+      - {literal_form: achieves, in_language: en, predicate: EXACT_SYNONYM}
+    alt_descriptions:
+      nn: {description: "Angir eit resultat som ein deltakar har oppnådd."}
+      en: {description: "Indicates a result that a participant has achieved."}
+    range: Resultat
+    notes:
+      - 'KILDE: utsnitt_av_modell.png (Deltaker oppnår Resultat).'
+  tilbysAv:
+    multivalued: true
+    title: tilbys av
+    description: Angir virksomheten som gir et pedagogisk tilbud.
+    structured_aliases:
+      - {literal_form: vert tilbode av, in_language: nn, predicate: EXACT_SYNONYM}
+      - {literal_form: is offered by, in_language: en, predicate: EXACT_SYNONYM}
+    alt_descriptions:
+      nn: {description: "Angir verksemda som gir eit pedagogisk tilbod."}
+      en: {description: "Indicates the organisation that provides an educational offering."}
+    range: Oppvekstvirksomhet
+    inverse: tilbyr
+    todos:
+      - >-
+        Åpen beslutning (utsatt): skal egenskapen ha skos:closeMatch mot elm:providedBy (som
+        krever juridisk person), og skal begge retningene (tilbyr/tilbysAv) beholdes?
+  tilbyr:
+    multivalued: true
+    title: tilbyr
+    description: Angir et pedagogisk tilbud som en virksomhet gir.
+    structured_aliases:
+      - {literal_form: tilbyr, in_language: nn, predicate: EXACT_SYNONYM}
+      - {literal_form: offers, in_language: en, predicate: EXACT_SYNONYM}
+    alt_descriptions:
+      nn: {description: "Angir eit pedagogisk tilbod som ei verksemd gir."}
+      en: {description: "Indicates an educational offering that an organisation provides."}
+    range: PedagogiskTilbud
+    inverse: tilbysAv
+    todos:
+      - >-
+        Åpen beslutning (utsatt): skal begge retningene (tilbyr/tilbysAv) beholdes?
+  dokumenteresGjennom:
+    multivalued: true
+    title: dokumenteres gjennom
+    description: Angir dokumentasjon som viser et resultat.
+    structured_aliases:
+      - {literal_form: vert dokumentert gjennom, in_language: nn, predicate: 
+          EXACT_SYNONYM}
+      - {literal_form: is documented through, in_language: en, predicate: EXACT_SYNONYM}
+    alt_descriptions:
+      nn: {description: "Angir dokumentasjon som viser eit resultat."}
+      en: {description: "Indicates documentation that shows a result."}
+    range: Dokumentasjon
+  gjelder:
+    multivalued: true
+    title: gjelder
+    description: Angir hvem eller hva noe handler om.
+    structured_aliases:
+      - {literal_form: gjeld, in_language: nn, predicate: EXACT_SYNONYM}
+      - {literal_form: concerns, in_language: en, predicate: EXACT_SYNONYM}
+    alt_descriptions:
+      nn: {description: "Angir kven eller kva noko handlar om."}
+      en: {description: "Indicates whom or what something is about."}
+    range: Ting
+    notes:
+      - >-
+        FORSLAG: Én generell egenskap for begge forekomstene i skissen; hvilke klasser den
+        kobler, står i formene.
+    todos:
+      - >-
+        Åpen beslutning: Bør relasjonen fra opplaering:dokumentasjon peke til kjerne:person
+        i stedet for deltaker?
+notes:
+  - >-
+    Eierskap: Digdir er midlertidig eier. Mulig fremtidig eier: Utdanningsdirektoratet (Udir),
+    som forvalter Grep og de nasjonale skole- og barnehageregistrene. Eierskap avklares i
+    forvaltningen.
+  - >-
+    Paraplymønster (beslutning 31): Generelle klasser her er egne klasser med skos:closeMatch
+    mot europeiske klasser. Spesifikke subklasser i underdomenene får rdfs:subClassOf både
+    til paraplyklassen her og til den europeiske klassen der betydningen passer. Modulen importerer
+    derfor ikke ELM.
