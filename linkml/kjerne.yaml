@@ -44,7 +44,7 @@ notes:
     FORSLAG: Core Business (legal:), FOAF og W3C ORG importeres ikke formelt i denne versjonen fordi
     ontologi-IRI-ene deres ikke er verifisert. Gjenbrukte termer er verifisert mot Core Person
     2.1.2 og Core Business 2.3.0.
-    
+
     Norske etiketter på gjenbrukte klasser er tro oversettelser. Ingen norske oversettelser
     av SEMIC Core Vocabularies ble funnet hos Digdir (søk 2026-11-24). Bytt til offisielle
     oversettelser hvis de kommer.
@@ -333,11 +333,7 @@ classes:
     slot_usage:
       erRolleFor:
         range: FysiskPerson
-            todos:
-          - >-
-            Åpen beslutning: hvordan håndterer vi verge og andre omsorgsroller personer eller
-            virksomheter kan ha for barn eller personer?
-          - 'åpent spørsmål: kan organisasjon også være foresatt for et barn?'
+
     comments:
       - >-
         Beslutning 34: modelleres som rolle i kjernen fordi rollen har egne opplysninger,
@@ -352,6 +348,10 @@ classes:
     
         Personen som er foresatt, angis med «er rolle for», og barnet med «er foresatt for».
         Perioden personen var foresatt for barnet, angis med dcterms:temporal.
+
+        Åpen beslutning: hvordan håndterer vi verge og andre omsorgsroller personer eller virksomheter kan ha for barn eller personer?
+        
+        Åpent spørsmål: kan organisasjon også være foresatt for et barn?
 
   # ---------------------------------------------------------------------------
   # Verdiklasser fra eksterne vokabularer

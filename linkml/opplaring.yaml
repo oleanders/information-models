@@ -87,14 +87,13 @@ classes:
       erRolleFor:
         range: FysiskPerson
     comments:
-
         Subklasse av org:Membership (W3C ORG), fordi et ansettelsesforhold er et
         medlemskap i en organisasjon.
 
         Relasjonen fra Ansatt til Oppvekstvirksomhet heter foreløpig «arbeidsgiver» og peker på
         org:organization (beslutning 35).
  
-        Åpen beslutning: Skal relasjonen peke på arbeidsgiver eller arbeidssted? For en lærer
+        Åpen beslutning Skal relasjonen peke på arbeidsgiver eller arbeidssted? For en lærer
         i en kommunal skole er arbeidsgiver kommunen (juridisk enhet), mens arbeidsstedet
         er skolen (oppvekstvirksomhet). Skissen peker på oppvekstvirksomhet. Trengs begge? Vi en oppvekstvirksomhet alltid være en juridisk enhet?
 
