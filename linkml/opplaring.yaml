@@ -165,8 +165,7 @@ classes:
     slots:
       - tilbysAv
     comments:
-
-        closeMatch, ikke subClassOf, mot elm:LearningOpportunity (ELM 3.2.0), fordi ELM forutsetter
+        'closeMatch, ikke subClassOf, mot elm:LearningOpportunity (ELM 3.2.0), fordi ELM forutsetter
         læringsutbytte og paraplyen skal kunne romme tilbud der det ikke passer. Subklasser
         som fag og kurs kan være subklasser av elm:LearningOpportunity.
 
@@ -181,7 +180,7 @@ classes:
 
         Paraplyklasse. Underdomena legg til subklassar for eigne tilbod, til dømes fagtilbod,
         kurs eller SFO-tilbod. Det generelle (fag, læreplan, utdanningsprogram) er ikkje eit
-        tilbod og vert henta frå Grep.
+        tilbod og vert henta frå Grep.'
 
   # ---------------------------------------------------------------------------
   # Resultat

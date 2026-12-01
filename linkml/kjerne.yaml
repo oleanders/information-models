@@ -334,12 +334,11 @@ classes:
       erRolleFor:
         range: FysiskPerson
 
-    comments:
-      - >-
-        Beslutning 34: modelleres som rolle i kjernen fordi rollen har egne opplysninger,
+    comments:   
+        'Beslutning 34: modelleres som rolle i kjernen fordi rollen har egne opplysninger,
         som perioden. Perioden arves fra formen for rolle.
 
-       Åpen beslutning: Hva skal rollen hete? «Foresatt» er brukt foreløpig.
+        Åpen beslutning: Hva skal rollen hete? «Foresatt» er brukt foreløpig.
 
         Åpen beslutning: Hvordan skal verge, biologisk forelder, forelder med foreldreansvar
         og lignende modelleres sammen med denne rollen? Alternativer: egne subklasser av Foresatt,
@@ -351,7 +350,7 @@ classes:
 
         Åpen beslutning: hvordan håndterer vi verge og andre omsorgsroller personer eller virksomheter kan ha for barn eller personer?
         
-        Åpent spørsmål: kan organisasjon også være foresatt for et barn?
+        Åpent spørsmål: kan organisasjon også være foresatt for et barn?'
 
   # ---------------------------------------------------------------------------
   # Verdiklasser fra eksterne vokabularer
