@@ -1,32 +1,21 @@
 # =============================================================================
 # Kjernemodul – felles klasser og egenskaper for aktører (v0.7.1)
 #
-# Kilden for modulen. OWL og SHACL genereres herfra og redigeres ikke for hånd.
-# Bygger på kjerne_v0_6_0.ttl og kjerne-shapes_v0_6_0.ttl.
 #
 # Konvensjoner i dette skjemaet:
 #   title / description    – bokmål (primærspråk, in_language: nb)
 #   structured_aliases     – etiketter på nynorsk og engelsk (in_language: nn/en)
 #   alt_descriptions       – definisjoner på nynorsk og engelsk (nøkkel: nn/en)
-#   comments               – bruksmerknader (skos:note); bokmål først, nynorsk etter
-#   notes                  – redaksjonelle merknader (skos:editorialNote)
-#   todos                  – åpne beslutninger
-#   Kommentarene (notes, todos, comments) er ordrett fra Turtle-filene v0.6.0.
+#   comments               - brukes på alle kommentarer
 #   multivalued: true      – brukes på alle egenskaper, så kjernen ikke får
 #                            kardinaliteter (beslutning 12)
 #
-# Generering (testet med LinkML 1.12.1):
-#   gen-owl --no-use-native-uris --skip-vacuous-min-zero-cardinality-axioms \
-#           --skip-vacuous-local-range-axioms kjerne_v0.7.1.yaml
-#   gen-shacl --non-closed kjerne_v0.7.1.yaml
 # =============================================================================
 
-id: https://example.com/kjerne
+id: https://samt-bu.no/models/kjerne
 name: kjerne
 title: Kjernemodul for aktører i offentlig sektor
-description: >-
-  Felles klasser og egenskaper for aktører i offentlig sektor. Erstatter Felles
-  informasjonsmodell for Person og Enhet.
+description: Felles klasser og egenskaper for aktører i offentlig sektor.
 version: 0.7.1
 in_language: nb
 license: http://publications.europa.eu/resource/authority/licence/CC_BY_4_0
@@ -38,19 +27,30 @@ structured_aliases:
     in_language: en
 alt_descriptions:
   nn:
-    description: >-
-      Felles klassar og eigenskapar for aktørar i offentleg sektor. Erstattar
-      Felles informasjonsmodell for Person og Enhet.
+    description: Felles klassar og eigenskapar for aktørar i offentleg sektor. 
   en:
-    description: >-
-      Shared classes and properties for agents in the Norwegian public sector.
-      Replaces the common information model for Person and Entity.
+    description: Shared classes and properties for agents in the Norwegian public sector.
 annotations:
   dcterms:publisher: 
     https://organization-catalogue.fellesdatakatalog.digdir.no/organizations/991825827
+notes:
+  - >-
+    Digdir er midlertidig eier (dcterms:publisher). Mulige fremtidige eiere er Skatteetaten
+    (Folkeregisteret) for personbegrepene og Brønnøysundregistrene (Enhetsregisteret) for
+    virksomhetsbegrepene, dersom modulen deles. Eierskap kan flyttes uten at IRI-er endres.
+    
+    FORSLAG: CC BY 4.0 eller CC0 som lisens.
+
+    FORSLAG: Core Business (legal:), FOAF og W3C ORG importeres ikke formelt i denne versjonen fordi
+    ontologi-IRI-ene deres ikke er verifisert. Gjenbrukte termer er verifisert mot Core Person
+    2.1.2 og Core Business 2.3.0.
+    
+    Norske etiketter på gjenbrukte klasser er tro oversettelser. Ingen norske oversettelser
+    av SEMIC Core Vocabularies ble funnet hos Digdir (søk 2026-11-24). Bytt til offisielle
+    oversettelser hvis de kommer.
 prefixes:
   linkml: https://w3id.org/linkml/
-  kjerne: https://example.com/kjerne/
+  kjerne: https://samt-bu.no/models/kjerne/
   person: http://www.w3.org/ns/person#
   legal: http://www.w3.org/ns/legal#
   org: http://www.w3.org/ns/org#
@@ -89,24 +89,23 @@ classes:
       nn:
         description: Entitet som kan utføre handlingar.
     source: https://semiceu.github.io/Core-Person-Vocabulary/releases/2.1.2/
-    notes:
+    comments:
       - >-
         FORSLAG: Direkte gjenbruk av foaf:Agent, fordi Core Vocabularies bruker den som felles
         superklasse for person og organisasjon. Skissens subClassOf fra Fysisk person og Virksomhet
         til Aktør er gjentatt i kjernen (beslutning 39); kildene sier det samme (person:Person
         ⊑ foaf:Person ⊑ foaf:Agent, og org:Organization ⊑ foaf:Agent i W3C ORG). legal:LegalEntity
         er ikke koblet, fordi det ikke er verifisert at Core Business sier det samme.
-      - Gjenbruksvalget skal revurderes før første produksjonsbruk.
-      - >-
+        Gjenbruksvalget skal revurderes før første produksjonsbruk.
+
         KILDE: utsnitt_av_modell.png (boksen Aktør). EKSTERNT: foaf:Agent slik den brukes
         i Core Person 2.1.2; definisjonen er oversatt derfra.
-    comments:
-      - >-
+
         I norsk forvaltning har aktør vært brukt om «person eller enhet vi samhandler med»
         (Felles informasjonsmodell for Person og Enhet).
-      - >-
-        I norsk forvaltning har aktør vore brukt om «person eller eining vi samhandlar med»
-        (Felles informasjonsmodell for Person og Enhet).
+    # ---------------------------------------------------------------------------
+    #  FysiskPerson (direkte gjenbruk person:person)
+    # ---------------------------------------------------------------------------
   FysiskPerson:
     is_a: Aktør
     class_uri: person:Person
@@ -142,23 +141,18 @@ classes:
       - kontaktpunkt
       - sivilstand
       - opprinneligNavn
+    comments:
+      - >-
+        Beslutning 39: rdfs:subClassOf foaf:Agent gjentar det kildevokabularene allerede sier,
+        slik at kjernen er nok til å validere at en person er en aktør. Endrer ikke klassens
+        betydning. Gjenbruksvalget skal revurderes før første produksjonsbruk.
+
+        egenskapene er verifisert mot Core Person 2.1.2.
 
   # ---------------------------------------------------------------------------
   # Virksomhet (direkte gjenbruk: org:Organization)
   # ---------------------------------------------------------------------------
-    notes:
-      - >-
-        Beslutning 39: rdfs:subClassOf foaf:Agent gjentar det kildevokabularene allerede sier,
-        slik at kjernen er nok til å validere at en person er en aktør. Endrer ikke klassens
-        betydning.
-      - Gjenbruksvalget skal revurderes før første produksjonsbruk.
-      - >-
-        KILDE: utsnitt_av_modell.png (Fysisk person) og Domene_utdanning_-_Egenskaper_per_klasse.xlsx
-        (Person → person:Person; IRI rettet fra person:person, beslutning 19). EKSTERNT: Core
-        Person 2.1.2.
-      - >-
-        KILDE: Domene_utdanning_-_Egenskaper_per_klasse.xlsx (arket Person). EKSTERNT: egenskapene
-        er verifisert mot Core Person 2.1.2.
+
   Virksomhet:
     is_a: Aktør
     class_uri: org:Organization
@@ -194,50 +188,43 @@ classes:
     slots:
       - organisasjonsnummer
       - navn
-
-  # ---------------------------------------------------------------------------
-  # Juridisk enhet (direkte gjenbruk: legal:LegalEntity)
-  # ---------------------------------------------------------------------------
-    notes:
+    comments:
       - >-
-        Avvik: org:Organization er «en samling mennesker», mens Brregs «aktør» trolig også
+        Avvik fra Brreg sin definisjon: org:Organization er «en samling mennesker», mens Brregs «aktør» trolig også
         omfatter enkeltpersonforetak.
-      - >-
+
         Beslutning 39: rdfs:subClassOf foaf:Agent gjentar det kildevokabularene allerede sier,
         slik at kjernen er nok til å validere at en virksomhet er en aktør. Endrer ikke klassens
-        betydning.
-      - Gjenbruksvalget skal revurderes før første produksjonsbruk.
-      - >-
-        KILDE: utsnitt_av_modell.png (Virksomhet) og Domene_utdanning_-_Egenskaper_per_klasse.xlsx
-        (arket Organisasjon, definisjonen av Organization). Brønnøysundregistrenes definisjon
-        av virksomhet er oppgitt av brukeren 2026-11-24. EKSTERNT: W3C ORG; definisjonen er
+        betydning. Gjenbruksvalget skal revurderes før første produksjonsbruk.
+      
+        W3C ORG; definisjonen er
         oversatt derfra. Beslutning 32.
-      - >-
+      
         Valgt fremfor legal:LegalEntity fordi Brreg-definisjonen ikke krever juridisk person,
         og Oppvekstvirksomhet omfatter kommunale skoler som er underenheter.
-      - >-
+
         Vurder alternativ B: egen klasse kjerne:Virksomhet med Brregs definisjon, koblet med
         skos:closeMatch org:Organization og skos:narrowMatch legal:LegalEntity, og med dcterms:subject
         til begrepet i Felles begrepskatalog. Gir uendret norsk definisjon fra autoritativ
         kilde, men én egen klasse mer å forvalte.
-      - >-
+
         FORSLAG (beslutning 32): Organisasjonsnummer og navn gjelder også underenheter og
         står derfor her i tillegg til på juridisk enhet. Hvor organisasjonsform og næringskode
         skal stå, er et åpent spørsmål.
-    todos:
-      - >-
+
         Åpen beslutning: Hvordan skal relasjonen mellom en virksomhet og den juridiske enheten
         som eier eller driver den, modelleres? Eksempel: en kommunal skole (virksomhet) og
         kommunen (juridisk enhet). Ikke vurdert ennå.
-    comments:
-      - >-
+
         Brukes om virksomheter i Brønnøysundregistrenes betydning: aktør som har et formål
         og opptrer som en enhet. Omfatter både juridiske enheter og underenheter, for eksempel
         en kommunal skole.
-      - >-
-        Vert brukt om verksemder i tydinga til Brønnøysundregistra: aktør som har eit føremål
-        og opptrer som ei eining. Omfattar både juridiske einingar og undereiningar, til dømes
-        ein kommunal skule.
+
+  # ---------------------------------------------------------------------------
+  # Juridisk enhet (direkte gjenbruk: legal:LegalEntity)
+  # ---------------------------------------------------------------------------
+
+
   JuridiskEnhet:
     class_uri: legal:LegalEntity
     title: juridisk enhet
@@ -262,34 +249,31 @@ classes:
       - registrertNavn
       - organisasjonsform
       - næringskode
-
-  # ---------------------------------------------------------------------------
-  # Rolle (egen klasse)
-  # ---------------------------------------------------------------------------
-    notes:
+    comments:
       - >-
         Avvik: definisjonen omfatter selvstendig næringsdrivende, men et enkeltpersonforetak
         er ikke eget rettssubjekt i norsk rett. Klassen er derfor litt bredere enn «juridisk
         person», og etiketten er «juridisk enhet». En egen subklasse kjerne:JuridiskPerson
-        kan legges til hvis det blir behov for å skille ut enkeltpersonforetak.
-      - Gjenbruksvalget skal revurderes før første produksjonsbruk.
-      - >-
+        kan legges til hvis det blir behov for å skille ut enkeltpersonforetak. Gjenbruksvalget skal revurderes før første produksjonsbruk.
+
         KILDE: Domene_utdanning_-_Egenskaper_per_klasse.xlsx (Legal Entity → legal:LegalEntity;
         IRI rettet fra legal:legalEntity, beslutning 19). EKSTERNT: Core Business 2.3.0. Rolle
         avklart i beslutning 32.
-      - >-
-        KILDE: Domene_utdanning_-_Egenskaper_per_klasse.xlsx (arket Organisasjon). Står fortsatt
-        på juridisk enhet; plasseringen er et åpent spørsmål (beslutning 32). EKSTERNT: egenskapene
-        er verifisert mot Core Business 2.3.0; legal:companyActivity er rettet fra legal:companyActivty
+
+        egenskapene er verifisert mot Core Business 2.3.0; legal:companyActivity er rettet fra legal:companyActivty
         (beslutning 19).
-    comments:
-      - >-
+  
         Brukes om juridiske enheter som eier eller driver virksomheter, for eksempel kommune,
         fylkeskommune, aksjeselskap eller stiftelse. Samme enhet kan også være en virksomhet
         (org:Organization).
-      - >-
+
         Vert brukt om juridiske einingar som eig eller driv verksemder, til dømes kommune,
         fylkeskommune, aksjeselskap eller stifting. Same eining kan òg vere ei verksemd (org:Organization).
+
+  # ---------------------------------------------------------------------------
+  # Rolle (egen klasse)
+  # ---------------------------------------------------------------------------
+
   Rolle:
     title: rolle
     description: Funksjon som en aktør har i en bestemt sammenheng i en avgrenset 
@@ -314,23 +298,19 @@ classes:
     slots:
       - erRolleFor
       - periode
+    comments:
+      - >-
+        FORSLAG: Egen klasse fordi org:Membership krever
+        en organisasjon som motpart, mens en deltakerrolle gjelder et pedagogisk tilbud. Derfor
+        closeMatch, ikke subClassOf. Gjenbruksvalget skal revurderes før første produksjonsbruk
+
+        I W3C ORG er org:Role en rolletype (f.eks. «rektor»), ikke en rolle en bestemt person har. org:Role
+        kan brukes senere som kodeliste for rolletyper.
 
   # ---------------------------------------------------------------------------
   # Foresatt (egen klasse, underklasse av Rolle)
   # ---------------------------------------------------------------------------
-    notes:
-      - >-
-        FORSLAG: Definisjonen er Claudes forslag. Egen klasse fordi org:Membership krever
-        en organisasjon som motpart, mens en deltakerrolle gjelder et pedagogisk tilbud. Derfor
-        closeMatch, ikke subClassOf.
-      - Gjenbruksvalget skal revurderes før første produksjonsbruk.
-      - >-
-        KILDE: utsnitt_av_modell.png (boksen Rolle, blått område) og beslutning 18 (roller
-        som egen ressurs).
-      - >-
-        Konflikt: Domene_utdanning_-_Egenskaper_per_klasse.xlsx peker på org:Role. I W3C ORG
-        er org:Role en rolletype (f.eks. «rektor»), ikke en rolle en bestemt person har. org:Role
-        kan brukes senere som kodeliste for rolletyper.
+
   Foresatt:
     is_a: Rolle
     title: foresatt
@@ -353,37 +333,31 @@ classes:
     slot_usage:
       erRolleFor:
         range: FysiskPerson
+            todos:
+          - >-
+            Åpen beslutning: hvordan håndterer vi verge og andre omsorgsroller personer eller
+            virksomheter kan ha for barn eller personer?
+          - 'åpent spørsmål: kan organisasjon også være foresatt for et barn?'
+    comments:
+      - >-
+        Beslutning 34: modelleres som rolle i kjernen fordi rollen har egne opplysninger,
+        som perioden. Perioden arves fra formen for rolle.
+
+       Åpen beslutning: Hva skal rollen hete? «Foresatt» er brukt foreløpig.
+
+        Åpen beslutning: Hvordan skal verge, biologisk forelder, forelder med foreldreansvar
+        og lignende modelleres sammen med denne rollen? Alternativer: egne subklasser av Foresatt,
+        en rolletype fra en kodeliste, eller egne roller ved siden av Foresatt. Henger sammen
+        med den røde boksen Omsorgsrolle i skissen og den gule lappen «Hva med verge?».
+    
+        Personen som er foresatt, angis med «er rolle for», og barnet med «er foresatt for».
+        Perioden personen var foresatt for barnet, angis med dcterms:temporal.
 
   # ---------------------------------------------------------------------------
   # Verdiklasser fra eksterne vokabularer
   # Brukes bare som verdi for egenskapene over. Ikke oversatt i sin helhet.
   # ---------------------------------------------------------------------------
-        todos:
-          - >-
-            Åpen beslutning: hvordan håndterer vi verge og andre omsorgsroller personer eller
-            virksomheter kan ha for barn eller personer?
-          - 'åpent spørsmål: kan organisasjon også være foresatt for et barn?'
-    notes:
-      - 'FORSLAG: Definisjonen er Claudes forslag.'
-      - >-
-        KILDE: utsnitt_av_modell.png (stiplet relasjon «er foresatt for» mellom fysiske personer).
-        Beslutning 34: modelleres som rolle i kjernen fordi rollen har egne opplysninger,
-        som perioden.
-      - Beslutning 34. Perioden arves fra formen for rolle.
-    todos:
-      - 'Åpen beslutning: Hva skal rollen hete? «Foresatt» er brukt foreløpig.'
-      - >-
-        Åpen beslutning: Hvordan skal verge, biologisk forelder, forelder med foreldreansvar
-        og lignende modelleres sammen med denne rollen? Alternativer: egne subklasser av Foresatt,
-        en rolletype fra en kodeliste, eller egne roller ved siden av Foresatt. Henger sammen
-        med den røde boksen Omsorgsrolle i skissen og den gule lappen «Hva med verge?».
-    comments:
-      - >-
-        Personen som er foresatt, angis med «er rolle for», og barnet med «er foresatt for».
-        Perioden personen var foresatt for barnet, angis med dcterms:temporal.
-      - >-
-        Personen som er føresett, vert gitt med «er rolle for», og barnet med «er føresett
-        for». Perioden personen var føresett for barnet, vert gitt med dcterms:temporal.
+
   Begrep:
     class_uri: skos:Concept
     title: begrep
@@ -402,22 +376,67 @@ classes:
   Sted:
     class_uri: dcterms:Location
     title: sted
+    description: Et identifiserbart geografisk sted eller et navngitt sted.
+    structured_aliases:
+      - {literal_form: stad, in_language: nn, predicate: EXACT_SYNONYM}
+      - {literal_form: location, in_language: en, predicate: EXACT_SYNONYM}
+    alt_descriptions:
+      nn: {description: "Ein identifiserbar geografisk stad eller ein namngitt stad."}
+      en: {description: "An identifiable geographic place or named place."}
+    source: https://semiceu.github.io/Core-Person-Vocabulary/releases/2.1.2/
 
   Jurisdiksjon:
     class_uri: dcterms:Jurisdiction
     title: jurisdiksjon
+    description: Grensene for eller området der myndighet kan utøves.
+    structured_aliases:
+      - {literal_form: jurisdiksjon, in_language: nn, predicate: EXACT_SYNONYM}
+      - {literal_form: jurisdiction, in_language: en, predicate: EXACT_SYNONYM}
+    alt_descriptions:
+      nn: {description: "Grensene for eller området der styresmakt kan utøvast."}
+      en: {description: "The limits or territory within which authority may be exercised."}
+    comments:
+      - Omfanget av dømmende, rettshåndhevende eller annen myndighet.
+      - Omfanget av dømande, rettshandhevande eller anna styresmakt.
+    source: https://semiceu.github.io/Core-Person-Vocabulary/releases/2.1.2/
 
   Adresse:
     class_uri: locn:Address
     title: adresse
+    description: Et romlig objekt som på en menneskelesbar måte identifiserer et fast sted.
+    structured_aliases:
+      - {literal_form: adresse, in_language: nn, predicate: EXACT_SYNONYM}
+      - {literal_form: address, in_language: en, predicate: EXACT_SYNONYM}
+    alt_descriptions:
+      nn: {description: "Eit romleg objekt som på ein menneskelesbar måte identifiserer ein fast stad."}
+      en: {description: "A spatial object that in a human-readable way identifies a fixed location."}
+    source: https://semiceu.github.io/Core-Person-Vocabulary/releases/2.1.2/
+
 
   Kontaktpunkt:
     class_uri: cv:ContactPoint
     title: kontaktpunkt
+    description: Informasjon (f.eks. e-postadresse, telefonnummer) om en person eller
+      avdeling som brukeren kan komme i kontakt med.
+    structured_aliases:
+      - {literal_form: kontaktpunkt, in_language: nn, predicate: EXACT_SYNONYM}
+      - {literal_form: contact point, in_language: en, predicate: EXACT_SYNONYM}
+    alt_descriptions:
+      nn: {description: "Informasjon (t.d. e-postadresse, telefonnummer) om ein person eller ei avdeling som brukaren kan kome i kontakt med."}
+      en: {description: "Information (e.g. e-mail address, telephone number) of a person or department through which the user can get in touch with."}
+    source: https://semiceu.github.io/Core-Person-Vocabulary/releases/2.1.2/
 
   Periode:
     class_uri: dcterms:PeriodOfTime
     title: periode
+    description: Et tidsintervall som er navngitt eller definert av start- og sluttdato.
+    structured_aliases:
+      - {literal_form: periode, in_language: nn, predicate: EXACT_SYNONYM}
+      - {literal_form: period of time, in_language: en, predicate: EXACT_SYNONYM}
+    alt_descriptions:
+      nn: {description: "Eit tidsintervall som er namngitt eller definert av start- og sluttdato."}
+      en: {description: "An interval of time that is named or defined by its start and end dates."}
+    source: https://www.dublincore.org/specifications/dublin-core/dcmi-terms/
 
 # =============================================================================
 # Egenskaper
@@ -468,7 +487,7 @@ slots:
       nn: {description: "Kva som helst namn personen er kjend under, bortsett frå det fulle
           namnet."}
       en: {description: "Any name by which a Person is known, other than their full name."}
-    todos:
+    comments:
       - >-
         Åpen beslutning: Excel-skjemaet kobler mellomnavn til dct:alternative (alternativt
         navn), men det er et annet begrep. Alternativ: egen egenskap for mellomnavn.
@@ -516,8 +535,7 @@ slots:
       nn: {description: "Det biologiske kjønnet til organismen."}
       en: {description: "The organism's biological sex."}
     range: Begrep
-
-    notes:
+    comments:
       - >-
         Beslutning 33: Verdien skal være et begrep (IRI) fra en kontrollert kodeliste. Hvilken
         kodeliste, bestemmes i profiler.
@@ -533,12 +551,11 @@ slots:
       nn: {description: "Identitetane, uttrykka og samfunnsrollene til personen."}
       en: {description: "The identities, expressions and societal roles of the Person."}
     range: Begrep
-    notes:
+    comments:
       - >-
         Beslutning 33: Verdien skal være et begrep (IRI) fra en kontrollert kodeliste. Hvilken
         kodeliste, bestemmes i profiler.
-    todos:
-      - >-
+
         Åpen beslutning: Excel-skjemaet kaller denne juridisk kjønn, men Core Person-definisjonen
         handler om identitet og sosiale roller, ikke registrert juridisk kjønn. Alternativer:
         egen egenskap for juridisk kjønn, eller en annen europeisk egenskap hvis en finnes.
@@ -553,9 +570,9 @@ slots:
     alt_descriptions:
       nn: {description: "Tidspunktet då personen vart fødd."}
       en: {description: "The point in time on which the Person was born."}
-    notes:
+    comments:
       - >-
-        KILDE: Excel-skjemaet angir formatet date, gYearMonth eller gYear. Formatkrav legges
+        Excel-skjemaet angir formatet date, gYearMonth eller gYear. Formatkrav legges
         i profiler.
   dødsdato:
     slot_uri: cv:deathDate
@@ -633,8 +650,7 @@ slots:
     todos:
       - >-
         Åpen beslutning: Excel-skjemaet kaller denne folkeregistrert adresse, men verdien
-        er en jurisdiksjon, ikke en adresse. Henger sammen med hvordan adresse skal modelleres
-        (gul lapp «Egen klasse for adresse»).
+        er en jurisdiksjon, ikke en adresse. Henger sammen med hvordan adresse skal modelleres. Bør vurdere å kalle denne bosted eller bostedsjurisdiksjon i stedet.
   bostedsadresse:
     slot_uri: cv:domicile
     multivalued: true
@@ -675,18 +691,12 @@ slots:
     range: Begrep
     source: 
       https://www.digdir.no/informasjonsforvaltning/felles-informasjonsmodell-person-og-enhet/2018
-    notes:
+    comments:
       - >-
         Beslutning 33: Verdien skal være et begrep fra en kontrollert kodeliste; hvilken kodeliste,
         bestemmes i profiler.
-      - 'FORSLAG: nn- og en-definisjonene er Claudes oversettelser.'
-      - >-
-        KILDE: Person_og_Enhet___felles_informasjonsmodell___Digdir_20-10-2026_pdf.pdf (4.11,
-        definisjon på bokmål). Domene_utdanning_-_Egenskaper_per_klasse.xlsx: ikke del av
-        europeisk modell.
-      - >-
-        Beslutning 33: Verdien skal være et begrep (IRI) fra en kontrollert kodeliste. Hvilken
-        kodeliste, bestemmes i profiler.
+
+        ikke del av europeisk modell.
   opprinneligNavn:
     multivalued: true
     title: opprinnelig navn
@@ -702,15 +712,12 @@ slots:
       - person:birthName
     source: 
       https://www.digdir.no/informasjonsforvaltning/felles-informasjonsmodell-person-og-enhet/2018
-    notes:
+    comments:
       - >-
-        EKSTERNT: Core Person 2.1.2 har person:birthName (fullt navn ved fødsel). Opprinnelig
+        Core Person 2.1.2 har person:birthName (fullt navn ved fødsel). Opprinnelig
         navn er bredere (navn før en hvilken som helst navneendring), derfor closeMatch.
-      - 'FORSLAG: nn- og en-definisjonene er Claudes oversettelser.'
-      - >-
-        KILDE: Person_og_Enhet___felles_informasjonsmodell___Digdir_20-10-2026_pdf.pdf (4.12,
-        definisjon på bokmål). Domene_utdanning_-_Egenskaper_per_klasse.xlsx: ikke del av
-        europeisk modell.
+        
+        ikke del av europeisk modell.
   organisasjonsnummer:
     slot_uri: org:identifier
     multivalued: true
@@ -724,12 +731,11 @@ slots:
       nn: {description: "Ein identifikator for organisasjonen, til dømes eit organisasjonsnummer."}
       en: {description: "Gives an identifier, such as a company registration number, that
           can be used to uniquely identify the organization."}
-    notes:
+    comments:
       - >-
-        EKSTERNT: W3C ORG. org:identifier har en tekstverdi; for personer bruker vi dcterms:identifier
+        W3C ORG. org:identifier har en tekstverdi; for personer bruker vi dcterms:identifier
         med adms:Identifier.
-    todos:
-      - >-
+
         Åpen beslutning: Skal organisasjonsnummer for virksomheter følge W3C ORG (org:identifier,
         tekst) eller samme mønster som for personer (dcterms:identifier med adms:Identifier)?
   navn:
@@ -743,13 +749,13 @@ slots:
     alt_descriptions:
       nn: {description: "Hovudnamnet til organisasjonen."}
       en: {description: "The primary name of the organization."}
-    notes:
-      - 'EKSTERNT: W3C ORG anbefaler skos:prefLabel for organisasjonens navn.'
+    comments:
+      - W3C ORG anbefaler skos:prefLabel for organisasjonens navn.
   registrertOrganisasjonsnummer:
     slot_uri: legal:legalIdentifier
     multivalued: true
     title: organisasjonsnummer
-    description: >-
+    description:
       Den entydige, strukturerte referansen som myndigheten som registrerte den
       juridiske enheten, har tildelt den.
     structured_aliases:
@@ -757,11 +763,11 @@ slots:
       - {literal_form: legal identifier, in_language: en, predicate: EXACT_SYNONYM}
     alt_descriptions:
       nn:
-        description: >-
+        description:
           Den eintydige, strukturerte referansen som styresmakta som
           registrerte den juridiske eininga, har tildelt henne.
       en:
-        description: >-
+        description:
           The unambiguous structured reference assigned to the Legal Entity by
           the legal authority that registered it.
     range: Identifikator
@@ -783,7 +789,7 @@ slots:
     slot_uri: legal:companyType
     multivalued: true
     title: organisasjonsform
-    description: >-
+    description:
       Klassifiseringen av den juridiske enheten som medlem av en bestemt gruppe
       i forbindelse med rettslig registrering.
     structured_aliases:
@@ -791,20 +797,19 @@ slots:
       - {literal_form: legal form type, in_language: en, predicate: EXACT_SYNONYM}
     alt_descriptions:
       nn:
-        description: >-
+        description:
           Klassifiseringa av den juridiske eininga som medlem av ei bestemd
           gruppe i samband med rettsleg registrering.
       en:
-        description: >-
+        description:
           The classification of the Legal Entity as a member of a particular
           group in the context of legal registration.
     range: Begrep
-    notes:
+    comments:
       - >-
         Beslutning 33: Verdien skal være et begrep (IRI) fra en kontrollert kodeliste. Hvilken
         kodeliste, bestemmes i profiler.
-    todos:
-      - >-
+
         Åpen beslutning: Skal egenskapen stå på virksomhet (org:Organization), juridisk enhet
         (legal:LegalEntity) eller begge?
   næringskode:
@@ -819,12 +824,11 @@ slots:
       nn: {description: "Arbeidsområdet den juridiske eininga driv innanfor."}
       en: {description: "The area of work in which the Legal Entity is engaged."}
     range: Begrep
-    notes:
+    comments:
       - >-
         Beslutning 33: Verdien skal være et begrep (IRI) fra en kontrollert kodeliste. Hvilken
         kodeliste, bestemmes i profiler.
-    todos:
-      - >-
+
         Åpen beslutning: Skal egenskapen stå på virksomhet (org:Organization), juridisk enhet
         (legal:LegalEntity) eller begge?
   erRolleFor:
@@ -838,18 +842,9 @@ slots:
       nn: {description: "Angir aktøren som har rolla."}
       en: {description: "Indicates the agent that holds the role."}
     range: Aktør
-    notes:
-      - 'FORSLAG: Definisjonen er Claudes forslag.'
+    comments:
       - >-
-        KILDE: utsnitt_av_modell.png (relasjonen «er rolle for» fra Ansatt og Deltaker til
-        Fysisk person).
-      - >-
-        Beslutning 39: Kravet fungerer når kjernen lastes inn ved validering, fordi kjernen
-        sier at person:Person og org:Organization er underklasser av foaf:Agent.
-    todos:
-      - >-
-        Åpen beslutning (gul lapp i skissen): Hva skal relasjonen hete, «er rolle for» eller
-        «innehas av»?
+        Åpen beslutning: Hva skal relasjonen hete, «er rolle for» eller «innehas av»?
   periode:
     slot_uri: dcterms:temporal
     multivalued: true
@@ -863,7 +858,7 @@ slots:
       en: {description: "The period for which the role applies."}
     range: Periode
     inlined: true
-    notes:
+    comments:
       - >-
         FORSLAG: Gjenbruk av dcterms:temporal for rollens periode (beslutning 18: roller har
         perioder).
@@ -878,21 +873,8 @@ slots:
       nn: {description: "Angir barnet som rolla gjeld."}
       en: {description: "Indicates the child to whom the role applies."}
     range: FysiskPerson
-    notes:
+    comments:
       - >-
         KILDE: utsnitt_av_modell.png (relasjonen «er foresatt for»). Beslutning 34. FORSLAG:
         Definisjonen er Claudes forslag.
-notes:
-  - >-
-    Digdir er midlertidig eier (dcterms:publisher). Mulige fremtidige eiere er Skatteetaten
-    (Folkeregisteret) for personbegrepene og Brønnøysundregistrene (Enhetsregisteret) for
-    virksomhetsbegrepene, dersom modulen deles. Eierskap kan flyttes uten at IRI-er endres.
-  - 'FORSLAG: CC BY 4.0 eller CC0 som lisens.'
-  - >-
-    FORSLAG: Core Business (legal:), FOAF og W3C ORG importeres ikke formelt i v0.1 fordi
-    ontologi-IRI-ene deres ikke er verifisert. Gjenbrukte termer er verifisert mot Core Person
-    2.1.2 og Core Business 2.3.0.
-  - >-
-    Norske etiketter på gjenbrukte klasser er tro oversettelser. Ingen norske oversettelser
-    av SEMIC Core Vocabularies ble funnet hos Digdir (søk 2026-11-24). Bytt til offisielle
-    oversettelser hvis de kommer.
+

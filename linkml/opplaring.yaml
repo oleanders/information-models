@@ -13,7 +13,7 @@
 #   Kommentarene (notes, todos, comments) er ordrett fra Turtle-filene v0.6.0/v0.5.0.
 # =============================================================================
 
-id: https://example.com/opplaering
+id: https://samt-bu.no/models/opplaering
 name: opplaering
 title: Domenemodul for opplæring
 description: Klasser og relasjoner for opplæringsområdet i oppvekstsektoren.
