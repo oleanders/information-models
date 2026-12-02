@@ -89,9 +89,6 @@ classes:
         description: "Rolle som ein fysisk person har i kraft av eit tilsetjingsforhold."
       en:
         description: "Role that a natural person holds by virtue of an employment relationship."
-    slots:
-      - utfører
-      - arbeidsgiver
     slot_usage:
       erRolleFor:
         range: FysiskPerson
@@ -106,6 +103,49 @@ classes:
         Åpen beslutning Skal relasjonen peke på arbeidsgiver eller arbeidssted? For en lærer
         i en kommunal skole er arbeidsgiver kommunen (juridisk enhet), mens arbeidsstedet
         er skolen (oppvekstvirksomhet). Skissen peker på oppvekstvirksomhet. Trengs begge? Vi en oppvekstvirksomhet alltid være en juridisk enhet?
+    attributes:
+
+      utfører:
+        title: utfører
+        description: Angir et pedagogisk tilbud som en ansatt gjennomfører.
+        range: PedagogiskTilbud
+        multivalued: true
+        structured_aliases:
+          - literal_form: utfører
+            in_language: nn
+            predicate: EXACT_SYNONYM
+          - literal_form: performs
+            in_language: en
+            predicate: EXACT_SYNONYM
+        alt_descriptions:
+          nn:
+            description: "Angir eit pedagogisk tilbod som ein tilsett gjennomfører."
+          en:
+            description: "Indicates an educational offering that an employee carries out."
+
+      arbeidsgiver:
+        slot_uri: org:organization
+        title: arbeidsgiver
+        description: Organisasjonen den ansatte er ansatt i.
+        range: Virksomhet
+        multivalued: true
+        structured_aliases:
+          - literal_form: arbeidsgjevar
+            in_language: nn
+            predicate: EXACT_SYNONYM
+          - literal_form: employer
+            in_language: en
+            predicate: EXACT_SYNONYM
+        alt_descriptions:
+          nn:
+            description: "Organisasjonen den tilsette er tilsett i."
+          en:
+            description: "The organisation in which the employee is employed."
+        comments:
+          - >-
+            Åpen beslutning: skal relasjonen peke på arbeidsgiver (ofte kommunen, en juridisk
+            enhet) eller arbeidssted (skolen, en oppvekstvirksomhet)? Verdien er derfor foreløpig
+            bare krevd å være en org:Organization.
 
   # ---------------------------------------------------------------------------
   # Deltaker (rolle)
@@ -131,9 +171,6 @@ classes:
           offering."
     close_mappings:
       - elm:LearningActivity
-    slots:
-      - påmeldt
-      - oppnår
     slot_usage:
       erRolleFor:
         range: FysiskPerson
@@ -150,7 +187,43 @@ classes:
         Åpen beslutning: Burde opplaering:oppnår peke fra person i stedet for rollen deltaker?
         Det bryter i så fall med prinsipp om at relasjoner ikke bør vise fra topp-modellens
         klasser
+    attributes:
 
+      påmeldt:
+        title: påmeldt
+        description: Angir et pedagogisk tilbud som en deltaker er meldt på.
+        range: PedagogiskTilbud
+        multivalued: true
+        structured_aliases:
+          - literal_form: påmeld
+            in_language: nn
+            predicate: EXACT_SYNONYM
+          - literal_form: enrolled in
+            in_language: en
+            predicate: EXACT_SYNONYM
+        alt_descriptions:
+          nn:
+            description: "Angir eit pedagogisk tilbod som ein deltakar er meld på."
+          en:
+            description: "Indicates an educational offering in which a participant is enrolled."
+
+      oppnår:
+        title: oppnår
+        description: Angir et resultat som en deltaker har oppnådd.
+        range: Resultat
+        multivalued: true
+        structured_aliases:
+          - literal_form: oppnår
+            in_language: nn
+            predicate: EXACT_SYNONYM
+          - literal_form: achieves
+            in_language: en
+            predicate: EXACT_SYNONYM
+        alt_descriptions:
+          nn:
+            description: "Angir eit resultat som ein deltakar har oppnådd."
+          en:
+            description: "Indicates a result that a participant has achieved."
 
   # ---------------------------------------------------------------------------
   # Pedagogisk tilbud
@@ -227,7 +300,6 @@ classes:
     source: 
       https://europa.eu/europass/elm-browser/documentation/3-2-0/rdf/ontology/documentation/index-en.html
     slots:
-      - dokumenteresGjennom
       - gjelder
     slot_usage:
       gjelder:
@@ -251,6 +323,25 @@ classes:
         Paraplyklasse. Underdomena legg til subklassar, til dømes karakter (vurdering), oppnådd
         kompetanse eller rett som studiekompetanse. Kvar subklasse vert kopla til éin av Claim-klassane
         i ELM.
+    attributes:
+
+      dokumenteresGjennom:
+        title: dokumenteres gjennom
+        description: Angir dokumentasjon som viser et resultat.
+        range: Dokumentasjon
+        multivalued: true
+        structured_aliases:
+          - literal_form: vert dokumentert gjennom
+            in_language: nn
+            predicate: EXACT_SYNONYM
+          - literal_form: is documented through
+            in_language: en
+            predicate: EXACT_SYNONYM
+        alt_descriptions:
+          nn:
+            description: "Angir dokumentasjon som viser eit resultat."
+          en:
+            description: "Indicates documentation that shows a result."
 
   # ---------------------------------------------------------------------------
   # Dokumentasjon
@@ -353,87 +444,8 @@ classes:
     title: medlemskap
     description: Medlemskap i en organisasjon (W3C ORG).
 
-# =============================================================================
-# Egenskaper
-# =============================================================================
-
 slots:
 
-  # --- Fra ansatt ------------------------------------------------------------
-  utfører:
-    multivalued: true
-    title: utfører
-    description: Angir et pedagogisk tilbud som en ansatt gjennomfører.
-    structured_aliases:
-      - literal_form: utfører
-        in_language: nn
-        predicate: EXACT_SYNONYM
-      - literal_form: performs
-        in_language: en
-        predicate: EXACT_SYNONYM
-    alt_descriptions:
-      nn:
-        description: "Angir eit pedagogisk tilbod som ein tilsett gjennomfører."
-      en:
-        description: "Indicates an educational offering that an employee carries out."
-    range: PedagogiskTilbud
-  arbeidsgiver:
-    slot_uri: org:organization
-    multivalued: true
-    title: arbeidsgiver
-    description: Organisasjonen den ansatte er ansatt i.
-    structured_aliases:
-      - literal_form: arbeidsgjevar
-        in_language: nn
-        predicate: EXACT_SYNONYM
-      - literal_form: employer
-        in_language: en
-        predicate: EXACT_SYNONYM
-    alt_descriptions:
-      nn:
-        description: "Organisasjonen den tilsette er tilsett i."
-      en:
-        description: "The organisation in which the employee is employed."
-    range: Virksomhet
-    comments:
-      - >-
-        Åpen beslutning: skal relasjonen peke på arbeidsgiver (ofte kommunen, en juridisk
-        enhet) eller arbeidssted (skolen, en oppvekstvirksomhet)? Verdien er derfor foreløpig
-        bare krevd å være en org:Organization.
-  påmeldt:
-    multivalued: true
-    title: påmeldt
-    description: Angir et pedagogisk tilbud som en deltaker er meldt på.
-    structured_aliases:
-      - literal_form: påmeld
-        in_language: nn
-        predicate: EXACT_SYNONYM
-      - literal_form: enrolled in
-        in_language: en
-        predicate: EXACT_SYNONYM
-    alt_descriptions:
-      nn:
-        description: "Angir eit pedagogisk tilbod som ein deltakar er meld på."
-      en:
-        description: "Indicates an educational offering in which a participant is enrolled."
-    range: PedagogiskTilbud
-  oppnår:
-    multivalued: true
-    title: oppnår
-    description: Angir et resultat som en deltaker har oppnådd.
-    structured_aliases:
-      - literal_form: oppnår
-        in_language: nn
-        predicate: EXACT_SYNONYM
-      - literal_form: achieves
-        in_language: en
-        predicate: EXACT_SYNONYM
-    alt_descriptions:
-      nn:
-        description: "Angir eit resultat som ein deltakar har oppnådd."
-      en:
-        description: "Indicates a result that a participant has achieved."
-    range: Resultat
   tilbysAv:
     multivalued: true
     title: tilbys av
@@ -456,6 +468,7 @@ slots:
       - >-
         Åpen beslutning (utsatt): skal egenskapen ha skos:closeMatch mot elm:providedBy (som
         krever juridisk person), og skal begge retningene (tilbyr/tilbysAv) beholdes?
+
   tilbyr:
     multivalued: true
     title: tilbyr
@@ -477,23 +490,7 @@ slots:
     todos:
       - >-
         Åpen beslutning (utsatt): skal begge retningene (tilbyr/tilbysAv) beholdes?
-  dokumenteresGjennom:
-    multivalued: true
-    title: dokumenteres gjennom
-    description: Angir dokumentasjon som viser et resultat.
-    structured_aliases:
-      - literal_form: vert dokumentert gjennom
-        in_language: nn
-        predicate: EXACT_SYNONYM
-      - literal_form: is documented through
-        in_language: en
-        predicate: EXACT_SYNONYM
-    alt_descriptions:
-      nn:
-        description: "Angir dokumentasjon som viser eit resultat."
-      en:
-        description: "Indicates documentation that shows a result."
-    range: Dokumentasjon
+
   gjelder:
     multivalued: true
     title: gjelder
@@ -518,4 +515,3 @@ slots:
 
         Åpen beslutning: Bør relasjonen fra opplaering:dokumentasjon peke til kjerne:person
         i stedet for deltaker?
-
