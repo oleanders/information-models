@@ -27,8 +27,10 @@ structured_aliases:
   - literal_form: Domain module for education
     in_language: en
 alt_descriptions:
-  nn: {description: "Klassar og relasjonar for opplæringsområdet i oppvekstsektoren."}
-  en: {description: "Classes and relations for education in the childhood and youth sector."}
+  nn:
+    description: "Klassar og relasjonar for opplæringsområdet i oppvekstsektoren."
+  en:
+    description: "Classes and relations for education in the childhood and youth sector."
 annotations:
   dcterms:publisher: 
     https://organization-catalogue.fellesdatakatalog.digdir.no/organizations/991825827
@@ -76,11 +78,17 @@ classes:
     title: ansatt
     description: Rolle som en fysisk person har i kraft av et ansettelsesforhold.
     structured_aliases:
-      - {literal_form: tilsett, in_language: nn, predicate: EXACT_SYNONYM}
-      - {literal_form: employee, in_language: en, predicate: EXACT_SYNONYM}
+      - literal_form: tilsett
+        in_language: nn
+        predicate: EXACT_SYNONYM
+      - literal_form: employee
+        in_language: en
+        predicate: EXACT_SYNONYM
     alt_descriptions:
-      nn: {description: "Rolle som ein fysisk person har i kraft av eit tilsetjingsforhold."}
-      en: {description: "Role that a natural person holds by virtue of an employment relationship."}
+      nn:
+        description: "Rolle som ein fysisk person har i kraft av eit tilsetjingsforhold."
+      en:
+        description: "Role that a natural person holds by virtue of an employment relationship."
     slots:
       - utfører
       - arbeidsgiver
@@ -108,13 +116,19 @@ classes:
     description: Rolle som en fysisk person har når han eller hun deltar i et pedagogisk
       tilbud.
     structured_aliases:
-      - {literal_form: deltakar, in_language: nn, predicate: EXACT_SYNONYM}
-      - {literal_form: participant, in_language: en, predicate: EXACT_SYNONYM}
+      - literal_form: deltakar
+        in_language: nn
+        predicate: EXACT_SYNONYM
+      - literal_form: participant
+        in_language: en
+        predicate: EXACT_SYNONYM
     alt_descriptions:
-      nn: {description: "Rolle som ein fysisk person har når han eller ho deltek i eit pedagogisk
-          tilbod."}
-      en: {description: "Role that a natural person holds when participating in an educational
-          offering."}
+      nn:
+        description: "Rolle som ein fysisk person har når han eller ho deltek i eit pedagogisk
+          tilbod."
+      en:
+        description: "Role that a natural person holds when participating in an educational
+          offering."
     close_mappings:
       - elm:LearningActivity
     slots:
@@ -148,8 +162,12 @@ classes:
       Konkret tilbud om opplæring eller annen pedagogisk aktivitet som en
       oppvekstvirksomhet gir på et bestemt sted i en bestemt periode.
     structured_aliases:
-      - {literal_form: pedagogisk tilbod, in_language: nn, predicate: EXACT_SYNONYM}
-      - {literal_form: educational offering, in_language: en, predicate: EXACT_SYNONYM}
+      - literal_form: pedagogisk tilbod
+        in_language: nn
+        predicate: EXACT_SYNONYM
+      - literal_form: educational offering
+        in_language: en
+        predicate: EXACT_SYNONYM
     alt_descriptions:
       nn:
         description: >-
@@ -193,11 +211,17 @@ classes:
     title: resultat
     description: Det en deltaker oppnår gjennom et pedagogisk tilbud.
     structured_aliases:
-      - {literal_form: resultat, in_language: nn, predicate: EXACT_SYNONYM}
-      - {literal_form: result, in_language: en, predicate: EXACT_SYNONYM}
+      - literal_form: resultat
+        in_language: nn
+        predicate: EXACT_SYNONYM
+      - literal_form: result
+        in_language: en
+        predicate: EXACT_SYNONYM
     alt_descriptions:
-      nn: {description: "Det ein deltakar oppnår gjennom eit pedagogisk tilbod."}
-      en: {description: "What a participant achieves through an educational offering."}
+      nn:
+        description: "Det ein deltakar oppnår gjennom eit pedagogisk tilbod."
+      en:
+        description: "What a participant achieves through an educational offering."
     close_mappings:
       - elm:Claim
     source: 
@@ -236,11 +260,17 @@ classes:
     title: dokumentasjon
     description: Dokument eller registrering som viser et resultat for en deltaker.
     structured_aliases:
-      - {literal_form: dokumentasjon, in_language: nn, predicate: EXACT_SYNONYM}
-      - {literal_form: documentation, in_language: en, predicate: EXACT_SYNONYM}
+      - literal_form: dokumentasjon
+        in_language: nn
+        predicate: EXACT_SYNONYM
+      - literal_form: documentation
+        in_language: en
+        predicate: EXACT_SYNONYM
     alt_descriptions:
-      nn: {description: "Dokument eller registrering som viser eit resultat for ein deltakar."}
-      en: {description: "Document or record that shows a result for a participant."}
+      nn:
+        description: "Dokument eller registrering som viser eit resultat for ein deltakar."
+      en:
+        description: "Document or record that shows a result for a participant."
     slots:
       - gjelder
     slot_usage:
@@ -266,13 +296,18 @@ classes:
     title: oppvekstvirksomhet
     description: Virksomhet som tilbyr pedagogiske tilbud til barn, unge eller voksne.
     structured_aliases:
-      - {literal_form: oppvekstverksemd, in_language: nn, predicate: EXACT_SYNONYM}
-      - {literal_form: childhood and youth organisation, in_language: en, predicate: 
-          EXACT_SYNONYM}
+      - literal_form: oppvekstverksemd
+        in_language: nn
+        predicate: EXACT_SYNONYM
+      - literal_form: childhood and youth organisation
+        in_language: en
+        predicate: EXACT_SYNONYM
     alt_descriptions:
-      nn: {description: "Verksemd som tilbyr pedagogiske tilbod til born, unge eller vaksne."}
-      en: {description: "Organisation that provides educational offerings to children, young
-          people or adults."}
+      nn:
+        description: "Verksemd som tilbyr pedagogiske tilbod til born, unge eller vaksne."
+      en:
+        description: "Organisation that provides educational offerings to children, young
+          people or adults."
     slots:
       - tilbyr
 
@@ -284,14 +319,19 @@ classes:
     description: Virksomhet som gir støtte til oppvekstvirksomheter eller deltakere uten
       selv å tilby pedagogiske tilbud.
     structured_aliases:
-      - {literal_form: støtte- og hjelpeverksemd, in_language: nn, predicate: 
-          EXACT_SYNONYM}
-      - {literal_form: support organisation, in_language: en, predicate: EXACT_SYNONYM}
+      - literal_form: støtte- og hjelpeverksemd
+        in_language: nn
+        predicate: EXACT_SYNONYM
+      - literal_form: support organisation
+        in_language: en
+        predicate: EXACT_SYNONYM
     alt_descriptions:
-      nn: {description: "Verksemd som gir støtte til oppvekstverksemder eller deltakarar utan
-          sjølv å tilby pedagogiske tilbod."}
-      en: {description: "Organisation that supports childhood and youth organisations or participants
-          without itself providing educational offerings."}
+      nn:
+        description: "Verksemd som gir støtte til oppvekstverksemder eller deltakarar utan
+          sjølv å tilby pedagogiske tilbod."
+      en:
+        description: "Organisation that supports childhood and youth organisations or participants
+          without itself providing educational offerings."
     examples:
       - value: PP-tjenesten
 
@@ -325,11 +365,17 @@ slots:
     title: utfører
     description: Angir et pedagogisk tilbud som en ansatt gjennomfører.
     structured_aliases:
-      - {literal_form: utfører, in_language: nn, predicate: EXACT_SYNONYM}
-      - {literal_form: performs, in_language: en, predicate: EXACT_SYNONYM}
+      - literal_form: utfører
+        in_language: nn
+        predicate: EXACT_SYNONYM
+      - literal_form: performs
+        in_language: en
+        predicate: EXACT_SYNONYM
     alt_descriptions:
-      nn: {description: "Angir eit pedagogisk tilbod som ein tilsett gjennomfører."}
-      en: {description: "Indicates an educational offering that an employee carries out."}
+      nn:
+        description: "Angir eit pedagogisk tilbod som ein tilsett gjennomfører."
+      en:
+        description: "Indicates an educational offering that an employee carries out."
     range: PedagogiskTilbud
   arbeidsgiver:
     slot_uri: org:organization
@@ -337,11 +383,17 @@ slots:
     title: arbeidsgiver
     description: Organisasjonen den ansatte er ansatt i.
     structured_aliases:
-      - {literal_form: arbeidsgjevar, in_language: nn, predicate: EXACT_SYNONYM}
-      - {literal_form: employer, in_language: en, predicate: EXACT_SYNONYM}
+      - literal_form: arbeidsgjevar
+        in_language: nn
+        predicate: EXACT_SYNONYM
+      - literal_form: employer
+        in_language: en
+        predicate: EXACT_SYNONYM
     alt_descriptions:
-      nn: {description: "Organisasjonen den tilsette er tilsett i."}
-      en: {description: "The organisation in which the employee is employed."}
+      nn:
+        description: "Organisasjonen den tilsette er tilsett i."
+      en:
+        description: "The organisation in which the employee is employed."
     range: Virksomhet
     comments:
       - >-
@@ -353,33 +405,51 @@ slots:
     title: påmeldt
     description: Angir et pedagogisk tilbud som en deltaker er meldt på.
     structured_aliases:
-      - {literal_form: påmeld, in_language: nn, predicate: EXACT_SYNONYM}
-      - {literal_form: enrolled in, in_language: en, predicate: EXACT_SYNONYM}
+      - literal_form: påmeld
+        in_language: nn
+        predicate: EXACT_SYNONYM
+      - literal_form: enrolled in
+        in_language: en
+        predicate: EXACT_SYNONYM
     alt_descriptions:
-      nn: {description: "Angir eit pedagogisk tilbod som ein deltakar er meld på."}
-      en: {description: "Indicates an educational offering in which a participant is enrolled."}
+      nn:
+        description: "Angir eit pedagogisk tilbod som ein deltakar er meld på."
+      en:
+        description: "Indicates an educational offering in which a participant is enrolled."
     range: PedagogiskTilbud
   oppnår:
     multivalued: true
     title: oppnår
     description: Angir et resultat som en deltaker har oppnådd.
     structured_aliases:
-      - {literal_form: oppnår, in_language: nn, predicate: EXACT_SYNONYM}
-      - {literal_form: achieves, in_language: en, predicate: EXACT_SYNONYM}
+      - literal_form: oppnår
+        in_language: nn
+        predicate: EXACT_SYNONYM
+      - literal_form: achieves
+        in_language: en
+        predicate: EXACT_SYNONYM
     alt_descriptions:
-      nn: {description: "Angir eit resultat som ein deltakar har oppnådd."}
-      en: {description: "Indicates a result that a participant has achieved."}
+      nn:
+        description: "Angir eit resultat som ein deltakar har oppnådd."
+      en:
+        description: "Indicates a result that a participant has achieved."
     range: Resultat
   tilbysAv:
     multivalued: true
     title: tilbys av
     description: Angir virksomheten som gir et pedagogisk tilbud.
     structured_aliases:
-      - {literal_form: vert tilbode av, in_language: nn, predicate: EXACT_SYNONYM}
-      - {literal_form: is offered by, in_language: en, predicate: EXACT_SYNONYM}
+      - literal_form: vert tilbode av
+        in_language: nn
+        predicate: EXACT_SYNONYM
+      - literal_form: is offered by
+        in_language: en
+        predicate: EXACT_SYNONYM
     alt_descriptions:
-      nn: {description: "Angir verksemda som gir eit pedagogisk tilbod."}
-      en: {description: "Indicates the organisation that provides an educational offering."}
+      nn:
+        description: "Angir verksemda som gir eit pedagogisk tilbod."
+      en:
+        description: "Indicates the organisation that provides an educational offering."
     range: Oppvekstvirksomhet
     inverse: tilbyr
     comments:
@@ -391,11 +461,17 @@ slots:
     title: tilbyr
     description: Angir et pedagogisk tilbud som en virksomhet gir.
     structured_aliases:
-      - {literal_form: tilbyr, in_language: nn, predicate: EXACT_SYNONYM}
-      - {literal_form: offers, in_language: en, predicate: EXACT_SYNONYM}
+      - literal_form: tilbyr
+        in_language: nn
+        predicate: EXACT_SYNONYM
+      - literal_form: offers
+        in_language: en
+        predicate: EXACT_SYNONYM
     alt_descriptions:
-      nn: {description: "Angir eit pedagogisk tilbod som ei verksemd gir."}
-      en: {description: "Indicates an educational offering that an organisation provides."}
+      nn:
+        description: "Angir eit pedagogisk tilbod som ei verksemd gir."
+      en:
+        description: "Indicates an educational offering that an organisation provides."
     range: PedagogiskTilbud
     inverse: tilbysAv
     todos:
@@ -406,23 +482,34 @@ slots:
     title: dokumenteres gjennom
     description: Angir dokumentasjon som viser et resultat.
     structured_aliases:
-      - {literal_form: vert dokumentert gjennom, in_language: nn, predicate: 
-          EXACT_SYNONYM}
-      - {literal_form: is documented through, in_language: en, predicate: EXACT_SYNONYM}
+      - literal_form: vert dokumentert gjennom
+        in_language: nn
+        predicate: EXACT_SYNONYM
+      - literal_form: is documented through
+        in_language: en
+        predicate: EXACT_SYNONYM
     alt_descriptions:
-      nn: {description: "Angir dokumentasjon som viser eit resultat."}
-      en: {description: "Indicates documentation that shows a result."}
+      nn:
+        description: "Angir dokumentasjon som viser eit resultat."
+      en:
+        description: "Indicates documentation that shows a result."
     range: Dokumentasjon
   gjelder:
     multivalued: true
     title: gjelder
     description: Angir hvem eller hva noe handler om.
     structured_aliases:
-      - {literal_form: gjeld, in_language: nn, predicate: EXACT_SYNONYM}
-      - {literal_form: concerns, in_language: en, predicate: EXACT_SYNONYM}
+      - literal_form: gjeld
+        in_language: nn
+        predicate: EXACT_SYNONYM
+      - literal_form: concerns
+        in_language: en
+        predicate: EXACT_SYNONYM
     alt_descriptions:
-      nn: {description: "Angir kven eller kva noko handlar om."}
-      en: {description: "Indicates whom or what something is about."}
+      nn:
+        description: "Angir kven eller kva noko handlar om."
+      en:
+        description: "Indicates whom or what something is about."
     range: Ting
     comments:
       - >-

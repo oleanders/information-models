@@ -378,11 +378,17 @@ classes:
     title: sted
     description: Et identifiserbart geografisk sted eller et navngitt sted.
     structured_aliases:
-      - {literal_form: stad, in_language: nn, predicate: EXACT_SYNONYM}
-      - {literal_form: location, in_language: en, predicate: EXACT_SYNONYM}
+      - literal_form: stad
+        in_language: nn
+        predicate: EXACT_SYNONYM
+      - literal_form: location
+        in_language: en
+        predicate: EXACT_SYNONYM
     alt_descriptions:
-      nn: {description: "Ein identifiserbar geografisk stad eller ein namngitt stad."}
-      en: {description: "An identifiable geographic place or named place."}
+      nn:
+        description: "Ein identifiserbar geografisk stad eller ein namngitt stad."
+      en:
+        description: "An identifiable geographic place or named place."
     source: https://semiceu.github.io/Core-Person-Vocabulary/releases/2.1.2/
 
   Jurisdiksjon:
@@ -390,11 +396,17 @@ classes:
     title: jurisdiksjon
     description: Grensene for eller området der myndighet kan utøves.
     structured_aliases:
-      - {literal_form: jurisdiksjon, in_language: nn, predicate: EXACT_SYNONYM}
-      - {literal_form: jurisdiction, in_language: en, predicate: EXACT_SYNONYM}
+      - literal_form: jurisdiksjon
+        in_language: nn
+        predicate: EXACT_SYNONYM
+      - literal_form: jurisdiction
+        in_language: en
+        predicate: EXACT_SYNONYM
     alt_descriptions:
-      nn: {description: "Grensene for eller området der styresmakt kan utøvast."}
-      en: {description: "The limits or territory within which authority may be exercised."}
+      nn:
+        description: "Grensene for eller området der styresmakt kan utøvast."
+      en:
+        description: "The limits or territory within which authority may be exercised."
     comments:
       - Omfanget av dømmende, rettshåndhevende eller annen myndighet.
       - Omfanget av dømande, rettshandhevande eller anna styresmakt.
@@ -405,11 +417,17 @@ classes:
     title: adresse
     description: Et romlig objekt som på en menneskelesbar måte identifiserer et fast sted.
     structured_aliases:
-      - {literal_form: adresse, in_language: nn, predicate: EXACT_SYNONYM}
-      - {literal_form: address, in_language: en, predicate: EXACT_SYNONYM}
+      - literal_form: adresse
+        in_language: nn
+        predicate: EXACT_SYNONYM
+      - literal_form: address
+        in_language: en
+        predicate: EXACT_SYNONYM
     alt_descriptions:
-      nn: {description: "Eit romleg objekt som på ein menneskelesbar måte identifiserer ein fast stad."}
-      en: {description: "A spatial object that in a human-readable way identifies a fixed location."}
+      nn:
+        description: "Eit romleg objekt som på ein menneskelesbar måte identifiserer ein fast stad."
+      en:
+        description: "A spatial object that in a human-readable way identifies a fixed location."
     source: https://semiceu.github.io/Core-Person-Vocabulary/releases/2.1.2/
 
 
@@ -419,11 +437,17 @@ classes:
     description: Informasjon (f.eks. e-postadresse, telefonnummer) om en person eller
       avdeling som brukeren kan komme i kontakt med.
     structured_aliases:
-      - {literal_form: kontaktpunkt, in_language: nn, predicate: EXACT_SYNONYM}
-      - {literal_form: contact point, in_language: en, predicate: EXACT_SYNONYM}
+      - literal_form: kontaktpunkt
+        in_language: nn
+        predicate: EXACT_SYNONYM
+      - literal_form: contact point
+        in_language: en
+        predicate: EXACT_SYNONYM
     alt_descriptions:
-      nn: {description: "Informasjon (t.d. e-postadresse, telefonnummer) om ein person eller ei avdeling som brukaren kan kome i kontakt med."}
-      en: {description: "Information (e.g. e-mail address, telephone number) of a person or department through which the user can get in touch with."}
+      nn:
+        description: "Informasjon (t.d. e-postadresse, telefonnummer) om ein person eller ei avdeling som brukaren kan kome i kontakt med."
+      en:
+        description: "Information (e.g. e-mail address, telephone number) of a person or department through which the user can get in touch with."
     source: https://semiceu.github.io/Core-Person-Vocabulary/releases/2.1.2/
 
   Periode:
@@ -431,11 +455,17 @@ classes:
     title: periode
     description: Et tidsintervall som er navngitt eller definert av start- og sluttdato.
     structured_aliases:
-      - {literal_form: periode, in_language: nn, predicate: EXACT_SYNONYM}
-      - {literal_form: period of time, in_language: en, predicate: EXACT_SYNONYM}
+      - literal_form: periode
+        in_language: nn
+        predicate: EXACT_SYNONYM
+      - literal_form: period of time
+        in_language: en
+        predicate: EXACT_SYNONYM
     alt_descriptions:
-      nn: {description: "Eit tidsintervall som er namngitt eller definert av start- og sluttdato."}
-      en: {description: "An interval of time that is named or defined by its start and end dates."}
+      nn:
+        description: "Eit tidsintervall som er namngitt eller definert av start- og sluttdato."
+      en:
+        description: "An interval of time that is named or defined by its start and end dates."
     source: https://www.dublincore.org/specifications/dublin-core/dcmi-terms/
 
 # =============================================================================
@@ -454,11 +484,17 @@ slots:
     title: fullt navn
     description: Det fullstendige navnet til personen som én tekststreng.
     structured_aliases:
-      - {literal_form: fullt namn, in_language: nn, predicate: EXACT_SYNONYM}
-      - {literal_form: full name, in_language: en, predicate: EXACT_SYNONYM}
+      - literal_form: fullt namn
+        in_language: nn
+        predicate: EXACT_SYNONYM
+      - literal_form: full name
+        in_language: en
+        predicate: EXACT_SYNONYM
     alt_descriptions:
-      nn: {description: "Det fullstendige namnet til personen som éin tekststreng."}
-      en: {description: "The complete name of the Person as one string."}
+      nn:
+        description: "Det fullstendige namnet til personen som éin tekststreng."
+      en:
+        description: "The complete name of the Person as one string."
 
   fornavn:
     slot_uri: foaf:givenName
@@ -467,13 +503,19 @@ slots:
     description: Navnet eller navnene som identifiserer personen innenfor en familie med
       felles etternavn.
     structured_aliases:
-      - {literal_form: førenamn, in_language: nn, predicate: EXACT_SYNONYM}
-      - {literal_form: given name, in_language: en, predicate: EXACT_SYNONYM}
+      - literal_form: førenamn
+        in_language: nn
+        predicate: EXACT_SYNONYM
+      - literal_form: given name
+        in_language: en
+        predicate: EXACT_SYNONYM
     alt_descriptions:
-      nn: {description: "Namnet eller namna som identifiserer personen innanfor ein familie
-          med felles etternamn."}
-      en: {description: "The name(s) that identify the Person within a family with a common
-          surname."}
+      nn:
+        description: "Namnet eller namna som identifiserer personen innanfor ein familie
+          med felles etternamn."
+      en:
+        description: "The name(s) that identify the Person within a family with a common
+          surname."
 
   mellomnavn:
     slot_uri: dcterms:alternative
@@ -481,12 +523,18 @@ slots:
     title: mellomnavn
     description: Ethvert navn personen er kjent under, bortsett fra det fulle navnet.
     structured_aliases:
-      - {literal_form: mellomnamn, in_language: nn, predicate: EXACT_SYNONYM}
-      - {literal_form: middle name, in_language: en, predicate: EXACT_SYNONYM}
+      - literal_form: mellomnamn
+        in_language: nn
+        predicate: EXACT_SYNONYM
+      - literal_form: middle name
+        in_language: en
+        predicate: EXACT_SYNONYM
     alt_descriptions:
-      nn: {description: "Kva som helst namn personen er kjend under, bortsett frå det fulle
-          namnet."}
-      en: {description: "Any name by which a Person is known, other than their full name."}
+      nn:
+        description: "Kva som helst namn personen er kjend under, bortsett frå det fulle
+          namnet."
+      en:
+        description: "Any name by which a Person is known, other than their full name."
     comments:
       - >-
         Åpen beslutning: Excel-skjemaet kobler mellomnavn til dct:alternative (alternativt
@@ -497,11 +545,17 @@ slots:
     title: etternavn
     description: Det arvelige etternavnet til en familie.
     structured_aliases:
-      - {literal_form: etternamn, in_language: nn, predicate: EXACT_SYNONYM}
-      - {literal_form: family name, in_language: en, predicate: EXACT_SYNONYM}
+      - literal_form: etternamn
+        in_language: nn
+        predicate: EXACT_SYNONYM
+      - literal_form: family name
+        in_language: en
+        predicate: EXACT_SYNONYM
     alt_descriptions:
-      nn: {description: "Det arvelege etternamnet til ein familie."}
-      en: {description: "The hereditary surname of a family."}
+      nn:
+        description: "Det arvelege etternamnet til ein familie."
+      en:
+        description: "The hereditary surname of a family."
 
   identifikator:
     slot_uri: dcterms:identifier
@@ -509,11 +563,17 @@ slots:
     title: identifikasjonsnummer
     description: Den entydige, strukturerte referansen til personen.
     structured_aliases:
-      - {literal_form: identifikasjonsnummer, in_language: nn, predicate: EXACT_SYNONYM}
-      - {literal_form: identifier, in_language: en, predicate: EXACT_SYNONYM}
+      - literal_form: identifikasjonsnummer
+        in_language: nn
+        predicate: EXACT_SYNONYM
+      - literal_form: identifier
+        in_language: en
+        predicate: EXACT_SYNONYM
     alt_descriptions:
-      nn: {description: "Den eintydige, strukturerte referansen til personen."}
-      en: {description: "The unambiguous structured reference to the Person."}
+      nn:
+        description: "Den eintydige, strukturerte referansen til personen."
+      en:
+        description: "The unambiguous structured reference to the Person."
     notes:
       - "Beslutning 39: Skal på sikt kobles til Aktør."
       - >-
@@ -529,11 +589,17 @@ slots:
     title: biologisk kjønn
     description: Organismens biologiske kjønn.
     structured_aliases:
-      - {literal_form: biologisk kjønn, in_language: nn, predicate: EXACT_SYNONYM}
-      - {literal_form: sex, in_language: en, predicate: EXACT_SYNONYM}
+      - literal_form: biologisk kjønn
+        in_language: nn
+        predicate: EXACT_SYNONYM
+      - literal_form: sex
+        in_language: en
+        predicate: EXACT_SYNONYM
     alt_descriptions:
-      nn: {description: "Det biologiske kjønnet til organismen."}
-      en: {description: "The organism's biological sex."}
+      nn:
+        description: "Det biologiske kjønnet til organismen."
+      en:
+        description: "The organism's biological sex."
     range: Begrep
     comments:
       - >-
@@ -545,11 +611,17 @@ slots:
     title: juridisk kjønn
     description: Personens identiteter, uttrykk og samfunnsroller.
     structured_aliases:
-      - {literal_form: juridisk kjønn, in_language: nn, predicate: EXACT_SYNONYM}
-      - {literal_form: gender, in_language: en, predicate: EXACT_SYNONYM}
+      - literal_form: juridisk kjønn
+        in_language: nn
+        predicate: EXACT_SYNONYM
+      - literal_form: gender
+        in_language: en
+        predicate: EXACT_SYNONYM
     alt_descriptions:
-      nn: {description: "Identitetane, uttrykka og samfunnsrollene til personen."}
-      en: {description: "The identities, expressions and societal roles of the Person."}
+      nn:
+        description: "Identitetane, uttrykka og samfunnsrollene til personen."
+      en:
+        description: "The identities, expressions and societal roles of the Person."
     range: Begrep
     comments:
       - >-
@@ -565,11 +637,17 @@ slots:
     title: fødselsdato
     description: Tidspunktet da personen ble født.
     structured_aliases:
-      - {literal_form: fødselsdato, in_language: nn, predicate: EXACT_SYNONYM}
-      - {literal_form: date of birth, in_language: en, predicate: EXACT_SYNONYM}
+      - literal_form: fødselsdato
+        in_language: nn
+        predicate: EXACT_SYNONYM
+      - literal_form: date of birth
+        in_language: en
+        predicate: EXACT_SYNONYM
     alt_descriptions:
-      nn: {description: "Tidspunktet då personen vart fødd."}
-      en: {description: "The point in time on which the Person was born."}
+      nn:
+        description: "Tidspunktet då personen vart fødd."
+      en:
+        description: "The point in time on which the Person was born."
     comments:
       - >-
         Excel-skjemaet angir formatet date, gYearMonth eller gYear. Formatkrav legges
@@ -580,11 +658,17 @@ slots:
     title: dødsdato
     description: Tidspunktet da personen døde.
     structured_aliases:
-      - {literal_form: dødsdato, in_language: nn, predicate: EXACT_SYNONYM}
-      - {literal_form: date of death, in_language: en, predicate: EXACT_SYNONYM}
+      - literal_form: dødsdato
+        in_language: nn
+        predicate: EXACT_SYNONYM
+      - literal_form: date of death
+        in_language: en
+        predicate: EXACT_SYNONYM
     alt_descriptions:
-      nn: {description: "Tidspunktet då personen døydde."}
-      en: {description: "The point in time on which the Person died."}
+      nn:
+        description: "Tidspunktet då personen døydde."
+      en:
+        description: "The point in time on which the Person died."
 
   fødested:
     slot_uri: person:placeOfBirth
@@ -592,11 +676,17 @@ slots:
     title: fødested
     description: Stedet der personen ble født.
     structured_aliases:
-      - {literal_form: fødestad, in_language: nn, predicate: EXACT_SYNONYM}
-      - {literal_form: place of birth, in_language: en, predicate: EXACT_SYNONYM}
+      - literal_form: fødestad
+        in_language: nn
+        predicate: EXACT_SYNONYM
+      - literal_form: place of birth
+        in_language: en
+        predicate: EXACT_SYNONYM
     alt_descriptions:
-      nn: {description: "Staden der personen vart fødd."}
-      en: {description: "The Location where the Person was born."}
+      nn:
+        description: "Staden der personen vart fødd."
+      en:
+        description: "The Location where the Person was born."
     range: Sted
 
   dødssted:
@@ -605,11 +695,17 @@ slots:
     title: dødssted
     description: Stedet der personen døde.
     structured_aliases:
-      - {literal_form: dødsstad, in_language: nn, predicate: EXACT_SYNONYM}
-      - {literal_form: place of death, in_language: en, predicate: EXACT_SYNONYM}
+      - literal_form: dødsstad
+        in_language: nn
+        predicate: EXACT_SYNONYM
+      - literal_form: place of death
+        in_language: en
+        predicate: EXACT_SYNONYM
     alt_descriptions:
-      nn: {description: "Staden der personen døydde."}
-      en: {description: "The Location where the Person died."}
+      nn:
+        description: "Staden der personen døydde."
+      en:
+        description: "The Location where the Person died."
     range: Sted
 
   statsborgerskap:
@@ -620,8 +716,12 @@ slots:
       Jurisdiksjonen som har gitt personen statsborgerrettigheter, som
       stemmerett, rett til vern fra fellesskapet eller utstedelse av pass.
     structured_aliases:
-      - {literal_form: statsborgarskap, in_language: nn, predicate: EXACT_SYNONYM}
-      - {literal_form: citizenship, in_language: en, predicate: EXACT_SYNONYM}
+      - literal_form: statsborgarskap
+        in_language: nn
+        predicate: EXACT_SYNONYM
+      - literal_form: citizenship
+        in_language: en
+        predicate: EXACT_SYNONYM
     alt_descriptions:
       nn:
         description: >-
@@ -640,12 +740,17 @@ slots:
     title: folkeregistrert adresse
     description: Jurisdiksjonen der personen har sin bolig.
     structured_aliases:
-      - {literal_form: folkeregistrert adresse, in_language: nn, predicate: 
-          EXACT_SYNONYM}
-      - {literal_form: residency, in_language: en, predicate: EXACT_SYNONYM}
+      - literal_form: folkeregistrert adresse
+        in_language: nn
+        predicate: EXACT_SYNONYM
+      - literal_form: residency
+        in_language: en
+        predicate: EXACT_SYNONYM
     alt_descriptions:
-      nn: {description: "Jurisdiksjonen der personen har bustaden sin."}
-      en: {description: "Jurisdiction where the Person has their dwelling."}
+      nn:
+        description: "Jurisdiksjonen der personen har bustaden sin."
+      en:
+        description: "Jurisdiction where the Person has their dwelling."
     range: Jurisdiksjon
     todos:
       - >-
@@ -657,11 +762,17 @@ slots:
     title: bostedsadresse
     description: Stedet personen regner som sitt faste hjem.
     structured_aliases:
-      - {literal_form: bustadadresse, in_language: nn, predicate: EXACT_SYNONYM}
-      - {literal_form: domicile, in_language: en, predicate: EXACT_SYNONYM}
+      - literal_form: bustadadresse
+        in_language: nn
+        predicate: EXACT_SYNONYM
+      - literal_form: domicile
+        in_language: en
+        predicate: EXACT_SYNONYM
     alt_descriptions:
-      nn: {description: "Staden personen reknar som den faste heimen sin."}
-      en: {description: "The place that the Person treats as permanent home."}
+      nn:
+        description: "Staden personen reknar som den faste heimen sin."
+      en:
+        description: "The place that the Person treats as permanent home."
     range: Adresse
 
   kontaktpunkt:
@@ -670,11 +781,17 @@ slots:
     title: kontaktpunkt
     description: Den viktigste kontaktinformasjonen for ressursen.
     structured_aliases:
-      - {literal_form: kontaktpunkt, in_language: nn, predicate: EXACT_SYNONYM}
-      - {literal_form: contact point, in_language: en, predicate: EXACT_SYNONYM}
+      - literal_form: kontaktpunkt
+        in_language: nn
+        predicate: EXACT_SYNONYM
+      - literal_form: contact point
+        in_language: en
+        predicate: EXACT_SYNONYM
     alt_descriptions:
-      nn: {description: "Den viktigaste kontaktinformasjonen for ressursen."}
-      en: {description: "The main contact information of the resource."}
+      nn:
+        description: "Den viktigaste kontaktinformasjonen for ressursen."
+      en:
+        description: "The main contact information of the resource."
     range: Kontaktpunkt
 
   # --- Fysisk person: egne egenskaper ----------------------------------------
@@ -683,11 +800,17 @@ slots:
     title: sivilstand
     description: Personens stilling i forhold til ekteskap eller partnerskap.
     structured_aliases:
-      - {literal_form: sivilstand, in_language: nn, predicate: EXACT_SYNONYM}
-      - {literal_form: marital status, in_language: en, predicate: EXACT_SYNONYM}
+      - literal_form: sivilstand
+        in_language: nn
+        predicate: EXACT_SYNONYM
+      - literal_form: marital status
+        in_language: en
+        predicate: EXACT_SYNONYM
     alt_descriptions:
-      nn: {description: "Stillinga til personen i høve til ekteskap eller partnarskap."}
-      en: {description: "The person's status in relation to marriage or partnership."}
+      nn:
+        description: "Stillinga til personen i høve til ekteskap eller partnarskap."
+      en:
+        description: "The person's status in relation to marriage or partnership."
     range: Begrep
     source: 
       https://www.digdir.no/informasjonsforvaltning/felles-informasjonsmodell-person-og-enhet/2018
@@ -702,12 +825,18 @@ slots:
     title: opprinnelig navn
     description: Navn før navneendring av ulike årsaker, for eksempel pikenavn.
     structured_aliases:
-      - {literal_form: opphavleg namn, in_language: nn, predicate: EXACT_SYNONYM}
-      - {literal_form: original name, in_language: en, predicate: EXACT_SYNONYM}
+      - literal_form: opphavleg namn
+        in_language: nn
+        predicate: EXACT_SYNONYM
+      - literal_form: original name
+        in_language: en
+        predicate: EXACT_SYNONYM
     alt_descriptions:
-      nn: {description: "Namn før namneendring av ulike årsaker, til dømes jentenamn."}
-      en: {description: "Name before a change of name for various reasons, for example maiden
-          name."}
+      nn:
+        description: "Namn før namneendring av ulike årsaker, til dømes jentenamn."
+      en:
+        description: "Name before a change of name for various reasons, for example maiden
+          name."
     close_mappings:
       - person:birthName
     source: 
@@ -725,12 +854,18 @@ slots:
     description: En identifikator for organisasjonen, for eksempel et 
       organisasjonsnummer.
     structured_aliases:
-      - {literal_form: organisasjonsnummer, in_language: nn, predicate: EXACT_SYNONYM}
-      - {literal_form: identifier, in_language: en, predicate: EXACT_SYNONYM}
+      - literal_form: organisasjonsnummer
+        in_language: nn
+        predicate: EXACT_SYNONYM
+      - literal_form: identifier
+        in_language: en
+        predicate: EXACT_SYNONYM
     alt_descriptions:
-      nn: {description: "Ein identifikator for organisasjonen, til dømes eit organisasjonsnummer."}
-      en: {description: "Gives an identifier, such as a company registration number, that
-          can be used to uniquely identify the organization."}
+      nn:
+        description: "Ein identifikator for organisasjonen, til dømes eit organisasjonsnummer."
+      en:
+        description: "Gives an identifier, such as a company registration number, that
+          can be used to uniquely identify the organization."
     comments:
       - >-
         W3C ORG. org:identifier har en tekstverdi; for personer bruker vi dcterms:identifier
@@ -744,11 +879,17 @@ slots:
     title: navn
     description: Organisasjonens hovednavn.
     structured_aliases:
-      - {literal_form: namn, in_language: nn, predicate: EXACT_SYNONYM}
-      - {literal_form: name, in_language: en, predicate: EXACT_SYNONYM}
+      - literal_form: namn
+        in_language: nn
+        predicate: EXACT_SYNONYM
+      - literal_form: name
+        in_language: en
+        predicate: EXACT_SYNONYM
     alt_descriptions:
-      nn: {description: "Hovudnamnet til organisasjonen."}
-      en: {description: "The primary name of the organization."}
+      nn:
+        description: "Hovudnamnet til organisasjonen."
+      en:
+        description: "The primary name of the organization."
     comments:
       - W3C ORG anbefaler skos:prefLabel for organisasjonens navn.
   registrertOrganisasjonsnummer:
@@ -759,8 +900,12 @@ slots:
       Den entydige, strukturerte referansen som myndigheten som registrerte den
       juridiske enheten, har tildelt den.
     structured_aliases:
-      - {literal_form: organisasjonsnummer, in_language: nn, predicate: EXACT_SYNONYM}
-      - {literal_form: legal identifier, in_language: en, predicate: EXACT_SYNONYM}
+      - literal_form: organisasjonsnummer
+        in_language: nn
+        predicate: EXACT_SYNONYM
+      - literal_form: legal identifier
+        in_language: en
+        predicate: EXACT_SYNONYM
     alt_descriptions:
       nn:
         description:
@@ -779,11 +924,17 @@ slots:
     title: navn
     description: Navnet den juridiske enheten er rettslig registrert under.
     structured_aliases:
-      - {literal_form: namn, in_language: nn, predicate: EXACT_SYNONYM}
-      - {literal_form: legal name, in_language: en, predicate: EXACT_SYNONYM}
+      - literal_form: namn
+        in_language: nn
+        predicate: EXACT_SYNONYM
+      - literal_form: legal name
+        in_language: en
+        predicate: EXACT_SYNONYM
     alt_descriptions:
-      nn: {description: "Namnet den juridiske eininga er rettsleg registrert under."}
-      en: {description: "The name under which the Legal Entity is legally registered."}
+      nn:
+        description: "Namnet den juridiske eininga er rettsleg registrert under."
+      en:
+        description: "The name under which the Legal Entity is legally registered."
 
   organisasjonsform:
     slot_uri: legal:companyType
@@ -793,8 +944,12 @@ slots:
       Klassifiseringen av den juridiske enheten som medlem av en bestemt gruppe
       i forbindelse med rettslig registrering.
     structured_aliases:
-      - {literal_form: organisasjonsform, in_language: nn, predicate: EXACT_SYNONYM}
-      - {literal_form: legal form type, in_language: en, predicate: EXACT_SYNONYM}
+      - literal_form: organisasjonsform
+        in_language: nn
+        predicate: EXACT_SYNONYM
+      - literal_form: legal form type
+        in_language: en
+        predicate: EXACT_SYNONYM
     alt_descriptions:
       nn:
         description:
@@ -818,11 +973,17 @@ slots:
     title: næringskode
     description: Arbeidsområdet den juridiske enheten driver innenfor.
     structured_aliases:
-      - {literal_form: næringskode, in_language: nn, predicate: EXACT_SYNONYM}
-      - {literal_form: legal entity activity, in_language: en, predicate: EXACT_SYNONYM}
+      - literal_form: næringskode
+        in_language: nn
+        predicate: EXACT_SYNONYM
+      - literal_form: legal entity activity
+        in_language: en
+        predicate: EXACT_SYNONYM
     alt_descriptions:
-      nn: {description: "Arbeidsområdet den juridiske eininga driv innanfor."}
-      en: {description: "The area of work in which the Legal Entity is engaged."}
+      nn:
+        description: "Arbeidsområdet den juridiske eininga driv innanfor."
+      en:
+        description: "The area of work in which the Legal Entity is engaged."
     range: Begrep
     comments:
       - >-
@@ -836,11 +997,17 @@ slots:
     title: er rolle for
     description: Angir aktøren som har rollen.
     structured_aliases:
-      - {literal_form: er rolle for, in_language: nn, predicate: EXACT_SYNONYM}
-      - {literal_form: is role of, in_language: en, predicate: EXACT_SYNONYM}
+      - literal_form: er rolle for
+        in_language: nn
+        predicate: EXACT_SYNONYM
+      - literal_form: is role of
+        in_language: en
+        predicate: EXACT_SYNONYM
     alt_descriptions:
-      nn: {description: "Angir aktøren som har rolla."}
-      en: {description: "Indicates the agent that holds the role."}
+      nn:
+        description: "Angir aktøren som har rolla."
+      en:
+        description: "Indicates the agent that holds the role."
     range: Aktør
     comments:
       - >-
@@ -851,11 +1018,17 @@ slots:
     title: periode
     description: Perioden rollen gjelder for.
     structured_aliases:
-      - {literal_form: periode, in_language: nn, predicate: EXACT_SYNONYM}
-      - {literal_form: period, in_language: en, predicate: EXACT_SYNONYM}
+      - literal_form: periode
+        in_language: nn
+        predicate: EXACT_SYNONYM
+      - literal_form: period
+        in_language: en
+        predicate: EXACT_SYNONYM
     alt_descriptions:
-      nn: {description: "Perioden rolla gjeld for."}
-      en: {description: "The period for which the role applies."}
+      nn:
+        description: "Perioden rolla gjeld for."
+      en:
+        description: "The period for which the role applies."
     range: Periode
     inlined: true
     comments:
@@ -867,11 +1040,17 @@ slots:
     title: er foresatt for
     description: Angir barnet som rollen gjelder.
     structured_aliases:
-      - {literal_form: er føresett for, in_language: nn, predicate: EXACT_SYNONYM}
-      - {literal_form: is guardian of, in_language: en, predicate: EXACT_SYNONYM}
+      - literal_form: er føresett for
+        in_language: nn
+        predicate: EXACT_SYNONYM
+      - literal_form: is guardian of
+        in_language: en
+        predicate: EXACT_SYNONYM
     alt_descriptions:
-      nn: {description: "Angir barnet som rolla gjeld."}
-      en: {description: "Indicates the child to whom the role applies."}
+      nn:
+        description: "Angir barnet som rolla gjeld."
+      en:
+        description: "Indicates the child to whom the role applies."
     range: FysiskPerson
     comments:
       - >-
