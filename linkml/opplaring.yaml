@@ -33,7 +33,8 @@ annotations:
   dcterms:publisher: 
     https://organization-catalogue.fellesdatakatalog.digdir.no/organizations/991825827
 comments:
-    'Eierskap: Digdir er midlertidig eier. Mulig fremtidig eier: Utdanningsdirektoratet (Udir),
+  - >-
+    Eierskap: Digdir er midlertidig eier. Mulig fremtidig eier: Utdanningsdirektoratet (Udir),
     som forvalter Grep og de nasjonale skole- og barnehageregistrene. Eierskap avklares i
     forvaltningen.
 
@@ -42,8 +43,8 @@ comments:
     til paraplyklassen her og til den europeiske klassen der betydningen passer. Modulen importerer
     derfor ikke ELM.
 
-    Navneområdet https://samt-bu.no/ er å anse som midlertidig. Endelige IRI-er vil besluttes senere. 
-    Et alternativ kan være https://iri.norge.no/ dette avhenger av om en løsning for dette blir realisert eller ikke.'
+    Navneområdet https://samt-bu.no/ er å anse som midlertidig. Endelige IRI-er vil besluttes senere.
+    Et alternativ kan være https://iri.norge.no/ dette avhenger av om en løsning for dette blir realisert eller ikke.
 prefixes:
   linkml: https://w3id.org/linkml/
   opplaering: https://samt-bu.no/models/opplaering/
@@ -87,12 +88,13 @@ classes:
       erRolleFor:
         range: FysiskPerson
     comments:
+      - >-
         Subklasse av org:Membership (W3C ORG), fordi et ansettelsesforhold er et
         medlemskap i en organisasjon.
 
         Relasjonen fra Ansatt til Oppvekstvirksomhet heter foreløpig «arbeidsgiver» og peker på
         org:organization (beslutning 35).
- 
+
         Åpen beslutning Skal relasjonen peke på arbeidsgiver eller arbeidssted? For en lærer
         i en kommunal skole er arbeidsgiver kommunen (juridisk enhet), mens arbeidsstedet
         er skolen (oppvekstvirksomhet). Skissen peker på oppvekstvirksomhet. Trengs begge? Vi en oppvekstvirksomhet alltid være en juridisk enhet?
@@ -165,13 +167,14 @@ classes:
     slots:
       - tilbysAv
     comments:
-        'closeMatch, ikke subClassOf, mot elm:LearningOpportunity (ELM 3.2.0), fordi ELM forutsetter
+      - >-
+        closeMatch, ikke subClassOf, mot elm:LearningOpportunity (ELM 3.2.0), fordi ELM forutsetter
         læringsutbytte og paraplyen skal kunne romme tilbud der det ikke passer. Subklasser
         som fag og kurs kan være subklasser av elm:LearningOpportunity.
 
         Åpen beslutning: Hvilken egenskap skal koble tilbudet til fag, læreplan eller utdanningsprogram
         i Grep? Ikke vurdert ennå.
- 
+
         Åpen beslutning: Hører barnehagetilbud inn under pedagogisk tilbud? Avgjøres senere.
 
         Paraplyklasse. Underdomenene legger til subklasser for egne tilbud, for eksempel fagtilbud,
@@ -180,7 +183,7 @@ classes:
 
         Paraplyklasse. Underdomena legg til subklassar for eigne tilbod, til dømes fagtilbod,
         kurs eller SFO-tilbod. Det generelle (fag, læreplan, utdanningsprogram) er ikkje eit
-        tilbod og vert henta frå Grep.'
+        tilbod og vert henta frå Grep.
 
   # ---------------------------------------------------------------------------
   # Resultat
@@ -206,11 +209,11 @@ classes:
       gjelder:
         range: PedagogiskTilbud
     comments:
-  
+      - >-
         ELMs subklasser av elm:Claim (LearningAchievement, LearningAssessment, LearningEntitlement,
         LearningActivity) er gjensidig utelukkende. En subklasse av Resultat kan derfor bare
         kobles til én av dem.
- 
+
         Revurderes før produksjon: Resultat kan muligens være subklasse av elm:Claim i stedet
         for closeMatch, men det krever at modulen importerer ELM.
 
@@ -340,8 +343,9 @@ slots:
       nn: {description: "Organisasjonen den tilsette er tilsett i."}
       en: {description: "The organisation in which the employee is employed."}
     range: Virksomhet
-    comments: 
-        'Åpen beslutning: skal relasjonen peke på arbeidsgiver (ofte kommunen, en juridisk
+    comments:
+      - >-
+        Åpen beslutning: skal relasjonen peke på arbeidsgiver (ofte kommunen, en juridisk
         enhet) eller arbeidssted (skolen, en oppvekstvirksomhet)? Verdien er derfor foreløpig
         bare krevd å være en org:Organization.
   påmeldt:
@@ -379,8 +383,9 @@ slots:
     range: Oppvekstvirksomhet
     inverse: tilbyr
     comments:
-        'Åpen beslutning (utsatt): skal egenskapen ha skos:closeMatch mot elm:providedBy (som
-        krever juridisk person), og skal begge retningene (tilbyr/tilbysAv) beholdes?'
+      - >-
+        Åpen beslutning (utsatt): skal egenskapen ha skos:closeMatch mot elm:providedBy (som
+        krever juridisk person), og skal begge retningene (tilbyr/tilbysAv) beholdes?
   tilbyr:
     multivalued: true
     title: tilbyr
@@ -420,9 +425,10 @@ slots:
       en: {description: "Indicates whom or what something is about."}
     range: Ting
     comments:
-        'FORSLAG: Én generell egenskap for begge forekomstene i skissen; hvilke klasser den
+      - >-
+        FORSLAG: Én generell egenskap for begge forekomstene i skissen; hvilke klasser den
         kobler, står i formene.
 
         Åpen beslutning: Bør relasjonen fra opplaering:dokumentasjon peke til kjerne:person
-        i stedet for deltaker?'
+        i stedet for deltaker?
 
